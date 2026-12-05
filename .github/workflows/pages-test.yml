@@ -1,0 +1,20 @@
+name: Enable Pages (test)
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to enable GitHub Pages via API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
