@@ -85,11 +85,11 @@
     }).join("");
     var next = lang === "fa" ? "EN" : "فارسی";
     return '<header class="site-header"><div class="wrap header-inner">' +
-      '<a class="brand" href="index.html"><span class="brand-mark"><span>Ti</span></span>' +
+      '<a class="brand" href="index.html"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECK</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
       '<nav class="main-nav">' + links + "</nav>" +
       '<div class="header-tools">' +
-      '<a class="btn btn-gold btn-sm" href="rfq.html">' + t("getQuote") + "</a>" +
+      '<a class="btn btn-gold btn-sm btn-rfq" href="rfq.html">RFQ</a>' +
       '<button class="lang-toggle" id="langToggle" type="button">' +
       '<span class="lt-arrow">⇄</span>' + next + "</button>" +
       '<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><span></span></button>' +
@@ -100,7 +100,7 @@
     var yr = new Date().getFullYear();
     return '<footer class="site-footer"><div class="wrap">' +
       '<div class="footer-grid">' +
-      '<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark"><span>Ti</span></span>' +
+      '<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECK</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
       '<p>' + t("aboutShort") + '</p></div>' +
       '<div class="footer-col"><h5>' + t("products") + '</h5>' +
@@ -120,7 +120,7 @@
       '<a href="tel:+982100000000">+98 21 0000 0000</a></div>' +
       '</div>' +
       '<div class="footer-bottom"><span>BEHINTECK · تیتانیوم و آلیاژهای خاص · Reference catalogue © ' + yr + '</span>' +
-      '<span>Industrial Navy #173454 · Titanium Silver #AEB8C2</span></div>' +
+      '<span>Dark Navy #0B111C · Signal Red #E84032</span></div>' +
       '</div></footer>';
   }
 
@@ -163,7 +163,7 @@
 
   /* ---------- helpers ---------- */
   function find(kind, id) {
-    var arr = D[kind] || [];
+    var arr = (D && D[kind]) || [];
     for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
     return null;
   }
@@ -171,7 +171,7 @@
 
   function gradeById(id) { return find("grades", id); }
   function stdByCode(code) {
-    var st = (D.standards || []).filter(function (s) { return s.code === code; })[0];
+    var st = ((D && D.standards) || []).filter(function (s) { return s.code === code; })[0];
     return st ? ("standards.html#" + st.id) : "#";
   }
 
