@@ -2386,7 +2386,17 @@
       "TI-COIL-001": "products/ti-coil-001.jpg",
       "TI-BAR-001": "products/ti-bar-001.jpg",
       "TI-BAR-002": "products/ti-bar-002.jpg",
-      "TI-BAR-003": "products/ti-bar-003.jpg"
+      "TI-BAR-003": "products/ti-bar-003.jpg",
+      "TI-BILLET-001": "products/ti-billet-001.jpg",
+      "TI-INGOT-001": "products/ti-ingot-001.jpg",
+      "TI-TUBE-001": "products/ti-tube-001.jpg",
+      "TI-PIPE-001": "products/ti-pipe-001.jpg",
+      "TI-PIPE-002": "products/ti-pipe-002.jpg",
+      "TI-TUBE-002": "products/ti-tube-002.jpg",
+      "TI-WIRE-001": "products/ti-wire-001.jpg",
+      "TI-WELD-001": "products/ti-weld-001.jpg",
+      "TI-FORG-001": "products/ti-forg-001.jpg",
+      "TI-FORG-002": "products/ti-forg-002.jpg"
     };
     D.products_master.forEach(function(m) {
       if (have[m.id]) return;
