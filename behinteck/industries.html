@@ -28,7 +28,7 @@
   <div class="wrap" style="position:relative;z-index:2;">
     <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="industries">صنایع</span></div>
     <h1 data-i18n="indH1">صنایع و کاربردهای تیتانیوم</h1>
-    <pp data-i18n="indLead"> class="lead"</p>
+    <p class="lead" data-i18n="indLead">۸ صنعت کلیدی که در آن‌ها تیتانیوم و آلیاژهای آن نقش حیاتی ایفا می‌کند — با گریدهای متداول، استانداردها و کاربردها.</p>
   </div>
 </section>
 
@@ -48,10 +48,23 @@
 (function(){
   var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
   var grid = document.getElementById("indGrid");
+  var IMG = {
+    "IND-001": "images/ind-oilgas.jpg",
+    "IND-002": "images/engineering.jpg",
+    "IND-003": "images/ind-chemical.jpg",
+    "IND-004": "images/ind-marine.jpg",
+    "IND-005": "images/aerospace.jpg",
+    "IND-006": "images/lab-medical.jpg",
+    "IND-007": "images/ind-energy.jpg",
+    "IND-008": "images/material-mill.jpg"
+  };
   D.industries.forEach(function(i){
+    var media = IMG[i.id]
+      ? '<div class="card-media"><img src="' + IMG[i.id] + '" alt="' + (i.fa || i.name) + '" loading="lazy" decoding="async"></div>'
+      : '<div class="card-media" style="background:linear-gradient(135deg,#173454,#252C34);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
     grid.insertAdjacentHTML("beforeend",
       '<article class="card" style="cursor:pointer;" onclick="location.href=\'industry.html?id=' + i.id + '\'">' +
-      '<div class="card-media" style="background:linear-gradient(135deg,#173454,#252C34);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>" +
+      media +
       '<div class="card-body"><span class="card-index">' + i.id + " · " + i.name + "</span>" +
       '<h3 class="card-title">' + i.name + "</h3>" +
       '<p class="card-desc">' + i.desc_fa + "</p>" +
