@@ -405,7 +405,7 @@ window.BEHINTECK = {
    "fa": "فورژ تیتانیوم",
    "cat": "Forging",
    "cat_fa": "فورج",
-   "img": "hero-titanium.jpg",
+   "img": "products/prd-011.jpg",
    "std": "ASTM B381",
    "grades": [
     "GRD-005",
@@ -422,7 +422,7 @@ window.BEHINTECK = {
    "fa": "سیم تیتانیوم",
    "cat": "Wire",
    "cat_fa": "سیم",
-   "img": "lab-medical.jpg",
+   "img": "products/prd-012.jpg",
    "std": "ASTM B863",
    "grades": [
     "GRD-001",
@@ -441,7 +441,7 @@ window.BEHINTECK = {
    "fa": "پیچ‌ومهره تیتانیوم",
    "cat": "Fasteners",
    "cat_fa": "پیچ‌ومهره",
-   "img": "lab-medical.jpg",
+   "img": "products/prd-013.jpg",
    "std": "ASTM F67",
    "grades": [
     "GRD-002",

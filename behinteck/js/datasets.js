@@ -2379,6 +2379,15 @@
       {k:["tube","pipe","capillary","fitting","flange"], i:"aerospace.jpg"},
       {k:["wire","weld","powder","mesh","anode","clad","mach","niti","fastener","bolt","nut"], i:"lab-medical.jpg"}
     ];
+    var imgById = {
+      "TI-PLATE-001": "products/ti-plate-001.jpg",
+      "TI-SHEET-001": "products/ti-sheet-001.jpg",
+      "TI-STRIP-001": "products/ti-strip-001.jpg",
+      "TI-COIL-001": "products/ti-coil-001.jpg",
+      "TI-BAR-001": "products/ti-bar-001.jpg",
+      "TI-BAR-002": "products/ti-bar-002.jpg",
+      "TI-BAR-003": "products/ti-bar-003.jpg"
+    };
     D.products_master.forEach(function(m) {
       if (have[m.id]) return;
       have[m.id] = true;
@@ -2390,10 +2399,13 @@
           else if (gradesArr.indexOf(tok)<0) gradesArr.push(tok);
         });
       if (!gradesArr.length && m.grades) gradesArr.push(m.grades.trim());
-      var img = "material-mill.jpg";
-      for (var r=0;r<imgMap.length;r++){
-        for (var k=0;k<imgMap[r].k.length;k++){
-          if ((m.name+" "+m.subcategory+" "+m.form+" "+m.form_fa+" "+m.category).toLowerCase().indexOf(imgMap[r].k[k])>=0){ img=imgMap[r].i; break; }
+      var img = imgById[m.id];
+      if (!img) {
+        img = "material-mill.jpg";
+        for (var r=0;r<imgMap.length;r++){
+          for (var k=0;k<imgMap[r].k.length;k++){
+            if ((m.name+" "+m.subcategory+" "+m.form+" "+m.form_fa+" "+m.category).toLowerCase().indexOf(imgMap[r].k[k])>=0){ img=imgMap[r].i; break; }
+          }
         }
       }
       D.products.push({
