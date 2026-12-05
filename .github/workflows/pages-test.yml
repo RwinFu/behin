@@ -17,4 +17,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api -X POST "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
+          set +e
+          OUT=$(gh api --include -X POST "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow 2>&1)
+          CODE=$?
+          echo "exit_code=$CODE"
+          # Surface the real API response as an annotation so it is readable via the API
+          echo "::error::POST /pages response (exit=$CODE): ${OUT}"
+          exit 0
