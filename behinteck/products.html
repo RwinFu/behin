@@ -109,7 +109,7 @@
       ? '<span class="pill-status pill-ok">' + t("available") + "</span>"
       : '<span class="pill-status pill-wait">' + t("confirm") + "</span>";
     return '<article class="card mesh-card"><div class="card-media"><span class="card-badge">' + p.cat + "</span>" +
-      '<img src="images/' + p.img + '" alt="' + p.name + '"></div>' +
+      '<img src="images/' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' +
       '<div class="card-body"><span class="card-index">' + p.id + " · " + p.std + "</span>" +
       "<h3 class=\"card-title\">" + p.name + "</h3><p class=\"card-desc\">" + p.desc_en + "</p>" +
       '<div class="card-meta">' + p.grades.slice(0,4).map(function(g){ var gd=H.find("grades",g); return '<span class="chip">' + (gd?gd.code:g) + "</span>"; }).join("") + "</div>" +

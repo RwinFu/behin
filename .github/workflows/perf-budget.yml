@@ -1,0 +1,39 @@
+name: Perf budget (images)
+
+on:
+  pull_request:
+    paths:
+      - 'behinteck/images/**'
+
+permissions:
+  contents: read
+
+jobs:
+  image-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Enforce image size budget
+        run: |
+          fail=0
+          # Individual images: max 200 KB
+          while IFS= read -r f; do
+            size=$(stat -c%s "$f")
+            if [ "$size" -gt 204800 ]; then
+              echo "::error file=$f::Image exceeds 200 KB budget ($(( size / 1024 )) KB). Re-encode with: convert \"$f\" -resize '900x672>' -interlace Plane -strip -quality 82 \"$f\""
+              fail=1
+            fi
+          done < <(find behinteck/images -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.webp' \))
+          # Total weight: max 6 MB
+          total=$(find behinteck/images -type f -exec stat -c%s {} + | awk '{s+=$1} END {print s+0}')
+          echo "Total image weight: $(( total / 1024 )) KB"
+          if [ "$total" -gt 6291456 ]; then
+            echo "::error::Total image weight exceeds 6 MB budget ($(( total / 1024 )) KB)"
+            fail=1
+          fi
+          if [ "$fail" -eq 0 ]; then
+            echo "✅ All images within budget"
+          fi
+          exit $fail
