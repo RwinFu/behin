@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دیتابیس تأمین‌کنندگان | BEHINTECK — Suppliers</title>
+<title data-i18n-title="suppliersTitle">دیتابیس تأمین‌کنندگان | BEHINTECK — Suppliers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -26,14 +27,14 @@
     <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
   </div>
   <div class="wrap" style="position:relative;z-index:2;">
-    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="suppliers">تامین‌کنندگان</span></div>
-    <h1>دیتابیس کامل ۱۰۸ تأمین‌کننده تیتانیوم</h1>
-    <p class="lead">دیتابیس راستی‌آزمایی‌شده تأمین‌کنندگان، انبارداران و فروشندگان تیتانیوم در  ۱۹ کشور — با کشور، شهر، نام شرکت، نقش در زنجیره، تلفن، ایمیل، وب‌سایت و محصولات/گریدهای ارائه‌شده.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="suppliers">تامین‌کنندگان</span></div>
+    <h1 data-i18n="supH1">دیتابیس کامل ۱۰۸ تأمین‌کننده تیتانیوم</h1>
+    <pp data-i18n="supLead"> class="lead"</p>
     <div class="hero-specs" style="margin-top:36px;">
-      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">108<small> SUPP</small></div><div class="hs-label">تامین‌کننده تأییدشده</div></div>
-      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">19<small> CNT</small></div><div class="hs-label">کشور در دیتابیس</div></div>
-      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">16<small> IR</small></div><div class="hs-label">تامین‌کننده ایران</div></div>
-      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">28<small> EU</small></div><div class="hs-label">انباردار اروپا</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">108<small> SUPP</small></div><div class="hs-label" data-i18n="hsSupp">تامین‌کننده تأییدشده</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">19<small> CNT</small></div><div class="hs-label" data-i18n="hsCnt">کشور در دیتابیس</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">16<small> IR</small></div><div class="hs-label" data-i18n="hsIr">تامین‌کننده ایران</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">28<small> EU</small></div><div class="hs-label" data-i18n="hsEu">انباردار اروپا</div></div>
     </div>
   </div>
 </section>
@@ -47,19 +48,19 @@
       </div>
       <div class="filter-divider"></div>
       <div class="filter-group">
-        <label>منطقه</label>
+        <label data-i18n="supLabelRegion">منطقه</label>
         <select class="select" id="fRegion">
           <option value="all" data-i18n="all">همه</option>
         </select>
       </div>
       <div class="filter-group">
-        <label>کشور</label>
+        <label data-i18n="supLabelCountry">کشور</label>
         <select class="select" id="fCountry">
           <option value="all" data-i18n="all">همه</option>
         </select>
       </div>
       <div class="filter-group">
-        <label>تخصص محصول</label>
+        <label data-i18n="supLabelSpec">تخصص محصول</label>
         <select class="select" id="fProd">
           <option value="all" data-i18n="all">همه</option>
         </select>
@@ -69,15 +70,15 @@
     <div class="flex justify-between align-center mb-3" style="flex-wrap:wrap;gap:12px;">
       <p class="eyebrow" id="resultCount" style="color:var(--steel);"></p>
       <div class="flex gap-2" style="gap:10px;">
-        <span class="form-note">تغییر فیلترها، دیتابیس را به‌صورت لحظه‌ای فیلتر می‌کند.</span>
+        <span class="form-note" data-i18n="supFormNote">تغییر فیلترها، دیتابیس را به‌صورت لحظه‌ای فیلتر می‌کند.</span>
       </div>
     </div>
 
     <div class="ttable-scroll" data-aos="fade-up">
       <table class="ttable">
         <thead><tr>
-          <th>#</th><th>کشور / شهر</th><th>نام تأمین‌کننده</th><th>نقش در زنجیره</th>
-          <th>تلفن</th><th>ایمیل</th><th>وب‌سایت</th><th>محصولات / گریدهای تیتانیوم</th>
+          <th>#</th><th data-i18n="supThCity">کشور / شهر</th><th data-i18n="supThName">نام تأمین‌کننده</th><th data-i18n="supThRole">نقش در زنجیره</th>
+          <th data-i18n="supThPhone">تلفن</th><th data-i18n="supThEmail">ایمیل</th><th data-i18n="supThWeb">وب‌سایت</th><th data-i18n="supThProducts">محصولات / گریدهای تیتانیوم</th>
         </tr></thead>
         <tbody id="supBody"></tbody>
       </table>
@@ -156,7 +157,7 @@
           '<td style="font-size:.82rem;color:var(--txt-soft);max-width:280px;">' + (s.products || "—") + "</td></tr>");
       }
     });
-    document.getElementById("resultCount").textContent = "نتایج: " + shown + " / " + S.length + " تأمین‌کننده";
+    document.getElementById("resultCount").textContent = t("resultsPrefix") + shown + " / " + S.length + t("supSuffix");
     document.getElementById("noResults").style.display = shown ? "none" : "block";
   }
   ["fSearch","fRegion","fCountry","fProd"].forEach(function(id){

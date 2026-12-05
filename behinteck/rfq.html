@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درخواست استعلام قیمت | BEHINTECK — RFQ</title>
+<title data-i18n-title="rfqPageTitle">درخواست استعلام قیمت | BEHINTECK — RFQ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -20,7 +21,7 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="rfq">استعلام قیمت</span></div>
+    <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="rfq">استعلام قیمت</span></div>
     <h1 data-i18n="rfqTitle">فرم درخواست استعلام قیمت</h1>
     <p class="lead" data-i18n="rfqNote">بررسی تمام درخواست‌ها ظرف ۲۴ ساعت کاری پاسخ داده می‌شود. با ارائه MTC 3.1 و تست PMI/XRF هر سفارش، اعتماد کامل ایجاد می‌کنیم.</p>
   </div>
@@ -33,7 +34,7 @@
       <!-- LEFT: form -->
       <div>
         <div class="plate" data-aos="fade-up">
-          <div class="plate-head"><span class="ph-title">استعلام · فرم</span><span class="ph-tag">EN 10204 3.1</span></div>
+          <div class="plate-head"><span class="ph-title" data-i18n="rfqFormTag">استعلام · فرم</span><span class="ph-tag">EN 10204 3.1</span></div>
           <div class="plate-body" style="padding:26px;">
             <form id="rfqForm">
               <div class="form-grid">
@@ -44,7 +45,7 @@
                 <div class="field"><label data-i18n="country">کشور</label><input type="text" placeholder="Iran / UAE / Turkey / ..."></div>
                 <div class="field"><label data-i18n="selectGrade">گرید / استاندارد</label>
                   <select class="select" id="rfqGrade">
-                    <option value="">— انتخاب کنید —</option>
+                    <option value="" data-i18n="rfqSelectPh">— انتخاب کنید —</option>
                   </select>
                 </div>
                 <div class="field full"><label data-i18n="message">پیام / شرح درخواست</label>
@@ -52,7 +53,7 @@
                 </div>
               </div>
               <div class="alert mt-3">
-                <span><strong>احتمال تقلب را دورى کنید:</strong> در شرح درخواست، حتماً استاندارد مرجع (ASTM/AMS)، گرید، ابعاد و سطح گواهی را دقیق بنویسید. هر درخواست باهای شفاف و مدرک‌های معتبر پاسخ داده می‌شود.</span>
+                <span data-i18n-html="rfqFraud"><strong>احتمال تقلب را دورى کنید:</strong> در شرح درخواست، حتماً استاندارد مرجع (ASTM/AMS)، گرید، ابعاد و سطح گواهی را دقیق بنویسید. هر درخواست باهای شفاف و مدرک‌های معتبر پاسخ داده می‌شود.</span>
               </div>
               <button class="btn btn-gold btn-block mt-3" type="button" id="rfqSend" data-i18n="submitRfq">ارسال درخواست</button>
               <p id="rfqResult" style="display:none;color:#1E7A46;font-weight:600;margin-top:14px;font-family:var(--ff-mono);font-size:.9rem;"></p>
@@ -64,10 +65,10 @@
       <!-- RIGHT: draft + calculator -->
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="rfq-draft" data-aos="fade-up" id="rfqDraft"></div>
-        <button class="btn magnetic ripple btn-outline btn-sm" type="button" id="rfqClear" style="align-self:flex-start;">پاک کردن درخواست</button>
+        <button class="btn magnetic ripple btn-outline btn-sm" type="button" id="rfqClear" data-i18n="rfqClearBtn" style="align-self:flex-start;">پاک کردن درخواست</button>
 
         <div class="plate" data-aos="fade-up">
-          <div class="plate-head"><span class="ph-title">افزودن سریع · برآورد وزن</span><span class="ph-tag">REV 2026</span></div>
+          <div class="plate-head"><span class="ph-title" data-i18n="rfqQuick">افزودن سریع · برآورد وزن</span><span class="ph-tag">REV 2026</span></div>
           <div class="plate-body" style="padding:20px;">
             <div class="filter-group" style="margin-bottom:12px;">
               <label data-i18n="selectGrade">انتخاب آلیاژ و گرید</label>
@@ -76,14 +77,14 @@
             <div class="filter-group" style="margin-bottom:12px;">
               <label data-i18n="selectForm">شکل مقطع</label>
               <select class="select" id="calcForm">
-                <option value="round">میلگرد (Round Bar)</option>
-                <option value="sheet">ورق / صفحه (Sheet/Plate)</option>
-                <option value="tube">لوله (Pipe / Tube)</option>
+                <option value="round" data-i18n="rfqOptRound">میلگرد (Round Bar)</option>
+                <option value="sheet" data-i18n="rfqOptSheet">ورق / صفحه (Sheet/Plate)</option>
+                <option value="tube" data-i18n="rfqOptTube">لوله (Pipe / Tube)</option>
               </select>
             </div>
             <div class="grid-2" style="gap:12px;">
               <div class="filter-group"><label data-i18n="selectSize">ابعاد (میلی‌متر)</label><input class="field-input" id="calcD" type="number" placeholder="قطر / ضخامت"></div>
-              <div class="filter-group"><label>طول / تعداد</label><input class="field-input" id="calcL" type="number" placeholder="mm / عدد"></div>
+              <div class="filter-group"><label data-i18n="rfqLen">طول / تعداد</label><input class="field-input" id="calcL" type="number" placeholder="mm / عدد"></div>
             </div>
             <div class="plate-row" style="margin-top:14px;"><span class="pr-key" data-i18n="totalWeight">وزن کل</span><span class="pr-val" id="calcWeightOut" style="color:var(--steel);">—</span></div>
             <div class="plate-row"><span class="pr-key" data-i18n="estPrice">بازه تخمینی بازار</span><span class="pr-val" id="calcPriceOut" style="color:var(--steel);">—</span></div>
@@ -92,13 +93,13 @@
         </div>
 
         <div class="plate" data-aos="fade-up">
-          <div class="plate-head"><span class="ph-title">چک‌لیست</span><span class="ph-tag">پیش از استعلام</span></div>
+          <div class="plate-head"><span class="ph-title" data-i18n="rfqCheck">چک‌لیست</span><span class="ph-tag" data-i18n="rfqCheckPh">پیش از استعلام</span></div>
           <div class="plate-body">
             <ul style="font-size:.88rem;color:var(--txt-soft);display:flex;flex-direction:column;gap:9px;list-style:none;">
-              <li>·<span> استاندارد مرجع و گرید را دقیق مشخص کنید (ASTM B265/B348/B338...)</span></li>
-              <li>·<span> ابعاد، طول و مقدار درخواستی (MOQ) را درج کنید</span></li>
-              <li>·<span> پیش‌پرداخت، تسویه و گزینه بازرسی (SGS/BV/PMI) را بپرسید</span></li>
-              <li>·<span> گواهی MTC 3.1 و تست XRF را الزامی کنید</span></li>
+              <li>·<span data-i18n="rfqChk1"> استاندارد مرجع و گرید را دقیق مشخص کنید (ASTM B265/B348/B338...)</span></li>
+              <li>·<span data-i18n="rfqChk2"> ابعاد، طول و مقدار درخواستی (MOQ) را درج کنید</span></li>
+              <li>·<span data-i18n="rfqChk3"> پیش‌پرداخت، تسویه و گزینه بازرسی (SGS/BV/PMI) را بپرسید</span></li>
+              <li>·<span data-i18n="rfqChk4"> گواهی MTC 3.1 و تست XRF را الزامی کنید</span></li>
             </ul>
           </div>
         </div>

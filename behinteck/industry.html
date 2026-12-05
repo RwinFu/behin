@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صنعت | BEHINTECK — Industry</title>
+<title data-i18n-title="industryTitle">صنعت | BEHINTECK — Industry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -32,7 +33,7 @@
   var app = document.getElementById("app");
 
   if (!i) {
-    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>موردی یافت نشد</h1><p class="lead mt-2"><a href="industries.html" style="color:var(--navy);font-weight:700;">بازگشت به صنایع</a></p></div></section>';
+    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>' + t("notFound") + '</h1><p class="lead mt-2"><a href="industries.html" style="color:var(--navy);font-weight:700;">' + t("backToIndustries") + '</a></p></div></section>';
     return;
   }
   document.title = i.name + " | BEHINTECK";
@@ -54,26 +55,26 @@
 
   app.innerHTML =
   '<section class="page-head" style="padding-bottom:52px;"><div class="wrap">' +
-  '<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><a href="industries.html">' + t("industries") + '</a><span>/</span><span>' + i.id + "</span></div>" +
+  '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="industries.html">' + t("industries") + '</a><span>/</span><span>' + i.id + "</span></div>" +
   '<div class="flex align-center gap-2" style="gap:20px;"><span style="font-size:3.6rem;">' + i.icon + '</span>' +
   "<div><h1 style=\"font-size:2.6rem;\">" + i.name + '</h1><p class="lead" style="max-width:58ch;margin-top:10px;">' + i.desc_fa + "</p></div></div>" +
   "</div></section>" +
 
   '<section data-aos="fade-up" class="section" style="padding-top:44px;"><div class="wrap">' +
   '<div class="grid-2" style="gap:44px;align-items:start;">' +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">گریدهای معمول</span><span class="ph-tag">' + i.grades.length + "</span></div><div class=\"plate-body\">" + gLinks + "</div></div>" +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("typicalGrades") + '</span><span class="ph-tag">' + i.grades.length + "</span></div><div class=\"plate-body\">" + gLinks + "</div></div>" +
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("governingStandard") + '</span><span class="ph-tag">' + i.stds.length + "</span></div><div class=\"plate-body\">" + stdLinks + "</div></div>" +
   "</div>" +
 
   '<div class="mt-4"><h3>' + t("related") + ' — ' + t("products") + "</h3><div class=\"card-grid mt-2\">" + prodCards + "</div></div>" +
 
   '<div class="grid-2 mt-4">' +
-  '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("rfq") + '</span><span class="ph-tag">بعدی</span></div><div class="plate-body">' +
-  '<p style="font-size:.92rem;color:var(--txt-soft);margin-bottom:14px;">برای تأمین مواد تیتانیوم در این صنعت، درخواست استعلام خود را با اشاره به کاربرد و استانداردهای مورد نیاز ارسال کنید.</p>' +
+  '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("rfq") + '</span><span class="ph-tag">' + t("nextTag") + '</span></div><div class="plate-body">' +
+  '<p style="font-size:.92rem;color:var(--txt-soft);margin-bottom:14px;">' + t("indRfqNote") + '</p>' +
   '<a class="btn magnetic ripple btn-gold " href="rfq.html">' + t("requestQuote") + ' <span class="arrow">→</span></a>' +
   "</div></div>" +
-  '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("documentsLibrary") + '</span><span class="ph-tag">مدرک</span></div><div class="plate-body">' +
-  '<p style="font-size:.92rem;color:var(--txt-soft);margin-bottom:14px;">برای مطالعه عمیق‌تر، brochur و دیتاشیتها مرتبط را از مدرک‌خانه دانلود کنید.</p>' +
+  '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("documentsLibrary") + '</span><span class="ph-tag">' + t("docsTag") + '</span></div><div class="plate-body">' +
+  '<p style="font-size:.92rem;color:var(--txt-soft);margin-bottom:14px;">' + t("indDocsNote") + '</p>' +
   '<a class="btn magnetic ripple btn-outline " href="documents.html">' + t("documentsLibrary") + ' <span class="arrow">→</span></a>' +
   "</div></div></div>" +
   "</div></section>";

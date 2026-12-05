@@ -1299,3 +1299,175 @@ option { background: #0B111C; color: #EEF2F7; }
   .eng-list { grid-template-columns: 1fr; }
   .mat-grid, .ind-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
+
+/* ==========================================================================
+   THEME TOGGLE button (header, next to language toggle)
+   ========================================================================== */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; flex: none;
+  color: var(--titanium);
+  border: 1px solid rgba(174, 184, 194, .4);
+  border-radius: var(--radius);
+  background: transparent; cursor: pointer; transition: all .18s;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.theme-toggle svg { width: 16px; height: 16px; display: block; }
+
+/* ==========================================================================
+   DAY MODE — light theme (html[data-theme="light"]) per light mockup
+   Light surfaces: header, hero, page-head, trust bar, cards, plates,
+   tables, filters, forms. Dark bands stay dark: #engineering,
+   .section.dark, .cta-banner, .site-footer, media-card overlays.
+   ========================================================================== */
+html[data-theme="light"] {
+  --navy: #16283F;
+  --line: rgba(22, 40, 63, .16);
+  --line-dark: rgba(22, 40, 63, .14);
+  --txt: #12171F;
+  --txt-soft: #454F5C;
+  --txt-mute: #66707D;
+  --steel: #5A6675;
+  --txt-inv: #12171F;            /* default sections sit on light bg */
+  --txt-inv-mute: rgba(18, 23, 31, .66);
+  --shadow-1: 0 1px 0 rgba(22, 40, 63, .06), 0 8px 24px -14px rgba(22, 40, 63, .25);
+  --shadow-2: 0 2px 0 rgba(22, 40, 63, .08), 0 20px 48px -28px rgba(22, 40, 63, .35);
+}
+html[data-theme="light"] body { background: #F5F7FA; color: var(--txt-inv); }
+
+/* dark bands keep white text in day mode */
+html[data-theme="light"] .section.dark,
+html[data-theme="light"] .cta-banner,
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] #engineering {
+  --txt-inv: #EEF2F7;
+  --txt-inv-mute: rgba(238, 242, 247, .64);
+  --line-dark: rgba(255, 255, 255, .12);
+}
+html[data-theme="light"] #engineering { background: var(--graphite); }
+
+/* header */
+html[data-theme="light"] .site-header { background: rgba(255, 255, 255, .94); }
+html[data-theme="light"] .brand-name { color: #12171F; }
+html[data-theme="light"] .brand-sub { color: var(--steel); }
+html[data-theme="light"] .main-nav a:hover { color: #12171F; background: rgba(22, 40, 63, .06); }
+html[data-theme="light"] .main-nav a.active { color: #12171F; }
+html[data-theme="light"] .lang-toggle,
+html[data-theme="light"] .theme-toggle {
+  border-color: rgba(22, 40, 63, .28); color: var(--txt-soft);
+}
+html[data-theme="light"] .lang-toggle:hover,
+html[data-theme="light"] .theme-toggle:hover { background: rgba(22, 40, 63, .07); color: #12171F; }
+html[data-theme="light"] .menu-btn span { background: #12171F; }
+
+/* hero (light per mockup) */
+html[data-theme="light"] .hero { background: #F5F7FA; }
+html[data-theme="light"] .hero-media img { opacity: .9; filter: none; }
+html[data-theme="light"] .hero-media::after {
+  background:
+    linear-gradient(180deg, rgba(245, 247, 250, .55) 0%, rgba(245, 247, 250, .12) 45%, rgba(245, 247, 250, .78) 100%),
+    linear-gradient(270deg, rgba(245, 247, 250, .96) 0%, rgba(245, 247, 250, .62) 40%, rgba(245, 247, 250, .04) 72%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(174, 184, 194, .06) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(174, 184, 194, .06) 39px 40px);
+}
+html[data-theme="light"][dir="ltr"] .hero-media::after {
+  background:
+    linear-gradient(180deg, rgba(245, 247, 250, .55) 0%, rgba(245, 247, 250, .12) 45%, rgba(245, 247, 250, .78) 100%),
+    linear-gradient(90deg, rgba(245, 247, 250, .96) 0%, rgba(245, 247, 250, .62) 40%, rgba(245, 247, 250, .04) 72%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(174, 184, 194, .06) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(174, 184, 194, .06) 39px 40px);
+}
+html[data-theme="light"] .hero h1 { color: #10151C; }
+html[data-theme="light"] .hero-spec .hs-num { color: #10151C; }
+html[data-theme="light"] .hero-spec .hs-num small { color: var(--steel); }
+html[data-theme="light"] .hero .btn-outline-light { border-color: rgba(22, 40, 63, .5); color: #16283F; }
+html[data-theme="light"] .hero .btn-outline-light:hover { background: rgba(22, 40, 63, .08); border-color: #16283F; color: #16283F; }
+
+/* page head (inner pages) */
+html[data-theme="light"] .page-head {
+  background: #FFFFFF; color: var(--txt);
+  border-bottom-color: var(--line);
+}
+html[data-theme="light"] .page-head h1 { color: #10151C; }
+html[data-theme="light"] .page-head .btn-outline-light { border-color: rgba(22, 40, 63, .5); color: #16283F; }
+html[data-theme="light"] .page-head .btn-outline-light:hover { background: rgba(22, 40, 63, .08); border-color: #16283F; color: #16283F; }
+html[data-theme="light"] .breadcrumb { color: var(--steel); }
+html[data-theme="light"] .breadcrumb a:hover { color: var(--accent); }
+
+/* trust bar */
+html[data-theme="light"] .trust-bar {
+  background: #FFFFFF; border-block-color: var(--line);
+}
+html[data-theme="light"] .trust-item .ti-icon { border-color: var(--line); background: rgba(22, 40, 63, .04); }
+html[data-theme="light"] .trust-item h4 { color: #10151C; }
+
+/* eyebrows read red on light surfaces (mockup) */
+html[data-theme="light"] .eyebrow { color: var(--accent-text); }
+
+/* buttons on light surfaces */
+html[data-theme="light"] .btn-outline { border-color: rgba(22, 40, 63, .5); color: #16283F; background: transparent; }
+html[data-theme="light"] .btn-outline:hover { background: #16283F; border-color: #16283F; color: #fff; }
+html[data-theme="light"] .section.white .btn-outline,
+html[data-theme="light"] .section.white .btn-outline:hover {
+  border-color: #0F141B; color: #0F141B; background: transparent;
+}
+html[data-theme="light"] .section.white .btn-outline:hover { background: #0F141B; color: #fff; }
+html[data-theme="light"] .section.dark .btn-outline,
+html[data-theme="light"] .cta-banner .btn-outline,
+html[data-theme="light"] #engineering .btn-outline,
+html[data-theme="light"] .site-footer .btn-outline {
+  border-color: rgba(255, 255, 255, .45); color: #fff; background: transparent;
+}
+html[data-theme="light"] .section.dark .btn-outline:hover,
+html[data-theme="light"] .cta-banner .btn-outline:hover,
+html[data-theme="light"] #engineering .btn-outline:hover,
+html[data-theme="light"] .site-footer .btn-outline:hover {
+  background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff;
+}
+
+/* cards */
+html[data-theme="light"] .card { background: #FFFFFF; border-color: var(--line); }
+html[data-theme="light"] .card-title { color: #12171F; }
+html[data-theme="light"] .card-desc { color: var(--txt-soft); }
+html[data-theme="light"] .card-index { color: var(--steel); }
+html[data-theme="light"] .card-foot { border-top-color: var(--line); }
+html[data-theme="light"] .chip { background: rgba(22, 40, 63, .06); color: var(--txt-soft); border-color: rgba(22, 40, 63, .14); }
+
+/* data plates */
+html[data-theme="light"] .plate { background: #FFFFFF; border-color: var(--line); color: var(--txt); }
+html[data-theme="light"] .plate-head .ph-tag { color: var(--steel); border-color: var(--line); }
+
+/* tables */
+html[data-theme="light"] .ttable { background: #FFFFFF; border-color: var(--line); }
+html[data-theme="light"] .ttable .tt-head { background: #EEF2F6; color: var(--txt); }
+html[data-theme="light"] .ttable th { background: #EEF2F6; color: var(--txt-soft); border-color: var(--line); }
+html[data-theme="light"] .ttable td { color: var(--txt); border-color: var(--line); }
+html[data-theme="light"] .ttable tbody tr:nth-child(even) { background: #F6F8FA; }
+html[data-theme="light"] .ttable tbody tr:hover { background: #EDF2F8; }
+html[data-theme="light"] .ttable td .mono { color: var(--navy); }
+
+/* filters + forms */
+html[data-theme="light"] .filter-bar { background: #FFFFFF; border-color: var(--line); }
+html[data-theme="light"] .filter-group label,
+html[data-theme="light"] .field label { color: var(--steel); }
+html[data-theme="light"] .select, html[data-theme="light"] .field-input,
+html[data-theme="light"] .field input, html[data-theme="light"] .field select,
+html[data-theme="light"] .field textarea {
+  background: #FFFFFF; border-color: var(--line); color: #12171F;
+}
+html[data-theme="light"] .search-box input { color: #12171F; }
+html[data-theme="light"] .search-box svg { color: var(--steel); }
+html[data-theme="light"] option { background: #FFFFFF; color: #12171F; }
+
+/* misc surfaces */
+html[data-theme="light"] .rfq-draft { background: #FFFFFF; border-color: var(--line); }
+html[data-theme="light"] .rfq-draft h4 { color: var(--navy); }
+html[data-theme="light"] .doc-card { background: #FFFFFF; border-color: var(--line); }
+html[data-theme="light"] .doc-icon { background: #EEF2F6; border-color: var(--line); color: var(--steel); }
+html[data-theme="light"] .stat .st-num { color: var(--navy); }
+
+/* engineering split sits on light bg by default — keep it a dark band only
+   via #engineering (above); its children already re-scoped. */
+
+/* mobile nav */
+html[data-theme="light"] .main-nav { background: #FFFFFF; border-bottom-color: var(--line); }
