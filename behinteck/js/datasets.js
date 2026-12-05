@@ -2396,7 +2396,17 @@
       "TI-WIRE-001": "products/ti-wire-001.jpg",
       "TI-WELD-001": "products/ti-weld-001.jpg",
       "TI-FORG-001": "products/ti-forg-001.jpg",
-      "TI-FORG-002": "products/ti-forg-002.jpg"
+      "TI-FORG-002": "products/ti-forg-002.jpg",
+      "TI-CAST-001": "products/ti-cast-001.jpg",
+      "TI-FIT-001": "products/ti-fit-001.jpg",
+      "TI-FLANG-001": "products/ti-flang-001.jpg",
+      "TI-FAST-001": "products/ti-fast-001.jpg",
+      "TI-FAST-002": "products/ti-fast-002.jpg",
+      "TI-POW-001": "products/ti-pow-001.jpg",
+      "TI-POW-002": "products/ti-pow-002.jpg",
+      "TI-MESH-001": "products/ti-mesh-001.jpg",
+      "TI-ANODE-001": "products/ti-anode-001.jpg",
+      "TI-CLAD-001": "products/ti-clad-001.jpg"
     };
     D.products_master.forEach(function(m) {
       if (have[m.id]) return;
