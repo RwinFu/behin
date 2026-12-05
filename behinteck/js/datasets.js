@@ -2379,6 +2379,37 @@
       {k:["tube","pipe","capillary","fitting","flange"], i:"aerospace.jpg"},
       {k:["wire","weld","powder","mesh","anode","clad","mach","niti","fastener","bolt","nut"], i:"lab-medical.jpg"}
     ];
+    var imgById = {
+      "TI-PLATE-001": "products/ti-plate-001.jpg",
+      "TI-SHEET-001": "products/ti-sheet-001.jpg",
+      "TI-STRIP-001": "products/ti-strip-001.jpg",
+      "TI-COIL-001": "products/ti-coil-001.jpg",
+      "TI-BAR-001": "products/ti-bar-001.jpg",
+      "TI-BAR-002": "products/ti-bar-002.jpg",
+      "TI-BAR-003": "products/ti-bar-003.jpg",
+      "TI-BILLET-001": "products/ti-billet-001.jpg",
+      "TI-INGOT-001": "products/ti-ingot-001.jpg",
+      "TI-TUBE-001": "products/ti-tube-001.jpg",
+      "TI-PIPE-001": "products/ti-pipe-001.jpg",
+      "TI-PIPE-002": "products/ti-pipe-002.jpg",
+      "TI-TUBE-002": "products/ti-tube-002.jpg",
+      "TI-WIRE-001": "products/ti-wire-001.jpg",
+      "TI-WELD-001": "products/ti-weld-001.jpg",
+      "TI-FORG-001": "products/ti-forg-001.jpg",
+      "TI-FORG-002": "products/ti-forg-002.jpg",
+      "TI-CAST-001": "products/ti-cast-001.jpg",
+      "TI-FIT-001": "products/ti-fit-001.jpg",
+      "TI-FLANG-001": "products/ti-flang-001.jpg",
+      "TI-FAST-001": "products/ti-fast-001.jpg",
+      "TI-FAST-002": "products/ti-fast-002.jpg",
+      "TI-POW-001": "products/ti-pow-001.jpg",
+      "TI-POW-002": "products/ti-pow-002.jpg",
+      "TI-MESH-001": "products/ti-mesh-001.jpg",
+      "TI-ANODE-001": "products/ti-anode-001.jpg",
+      "TI-CLAD-001": "products/ti-clad-001.jpg",
+      "TI-MACH-001": "products/ti-mach-001.jpg",
+      "TI-NITI-001": "products/ti-niti-001.jpg"
+    };
     D.products_master.forEach(function(m) {
       if (have[m.id]) return;
       have[m.id] = true;
@@ -2390,10 +2421,13 @@
           else if (gradesArr.indexOf(tok)<0) gradesArr.push(tok);
         });
       if (!gradesArr.length && m.grades) gradesArr.push(m.grades.trim());
-      var img = "material-mill.jpg";
-      for (var r=0;r<imgMap.length;r++){
-        for (var k=0;k<imgMap[r].k.length;k++){
-          if ((m.name+" "+m.subcategory+" "+m.form+" "+m.form_fa+" "+m.category).toLowerCase().indexOf(imgMap[r].k[k])>=0){ img=imgMap[r].i; break; }
+      var img = imgById[m.id];
+      if (!img) {
+        img = "material-mill.jpg";
+        for (var r=0;r<imgMap.length;r++){
+          for (var k=0;k<imgMap[r].k.length;k++){
+            if ((m.name+" "+m.subcategory+" "+m.form+" "+m.form_fa+" "+m.category).toLowerCase().indexOf(imgMap[r].k[k])>=0){ img=imgMap[r].i; break; }
+          }
         }
       }
       D.products.push({
