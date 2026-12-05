@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
 <meta name="description" data-i18n-content="homeDesc" content="BEHINTECK پلتفرم تخصصی B2B برای تیتانیوم و آلیاژهای خاص — محصولات، گریدها، استانداردها، تأمین‌کنندگان و استعلام قیمت با گواهي MTC 3.1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
 <link rel="stylesheet" href="css/style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
@@ -15,7 +15,6 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -57,71 +56,68 @@
   </div>
 </section>
 
-<!-- ============ EXPLORE OUR MATERIALS ============ -->
+<!-- ============ MATERIAL FAMILIES ============ -->
 <section class="section white" id="materials">
   <div class="wrap">
     <div class="split-head">
       <div class="section-head">
-        <span class="eyebrow">Explore Our Materials</span>
-        <h2 class="mt-2" data-i18n="matHead">مواد فلزی پرمیوم برای صنایع پیشرفته</h2>
+        <span class="eyebrow">Our Materials</span>
+        <h2 class="mt-2" data-i18n="famHead">خانواده‌های مواد</h2>
+        <p class="lead mt-2" data-i18n="famLead">دسته‌های مواد پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.</p>
       </div>
-      <a class="btn magnetic ripple btn-outline" data-i18n-html="matViewAll" href="products.html">مشاهده همه مواد <span class="arrow">→</span></a>
+      <a class="btn magnetic ripple btn-outline" data-i18n-html="matViewAll" href="materials.html">مشاهده همه مواد <span class="arrow">→</span></a>
     </div>
-    <div class="mat-grid">
-      <a class="media-card" href="products.html" data-aos="fade-up">
+    <div class="fam-grid">
+      <a class="fam-card" href="material-titanium.html" data-aos="fade-up">
         <img src="images/products/ti-bar-001.jpg" alt="میلگرد تیتانیوم" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="matTi">تیتانیوم</h3><p data-i18n="matTiSub">سبکی · استحکام</p></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="matTi">تیتانیوم</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="rfq.html" data-aos="fade-up">
+      <a class="fam-card" href="materials.html#aluminium" data-aos="fade-up">
         <img src="images/mat-aluminum.jpg" alt="آلومینیوم" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="matAl">آلومینیوم</h3><p data-i18n="matAlSub">تنوع · عملکرد</p></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="matAl">آلومینیوم</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="rfq.html" data-aos="fade-up">
+      <a class="fam-card" href="materials.html#nickel" data-aos="fade-up">
         <img src="images/mat-nickel.jpg" alt="آلیاژهای نیکل" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="matNi">آلیاژهای نیکل</h3><p data-i18n="matNiSub">مقاومت خوردگی</p></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="matNi">آلیاژهای نیکل</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="rfq.html" data-aos="fade-up">
+      <a class="fam-card" href="materials.html#stainless" data-aos="fade-up">
         <img src="images/mat-stainless.jpg" alt="فولاد ضدزنگ" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="matSs">فولاد ضدزنگ</h3><p data-i18n="matSsSub">دوپایگی · قابلیت اطمینان</p></div>
-        <span class="mc-arrow">←</span>
-      </a>
-      <a class="media-card" href="rfq.html" data-aos="fade-up">
-        <img src="images/mat-copper.jpg" alt="مس" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="matCu">مس</h3><p data-i18n="matCuSub">هدایت · کارایی</p></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="matSs">فولاد ضدزنگ</span><span class="arrow">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ============ ENGINEERING BEYOND LIMITS ============ -->
-<section class="section" id="engineering">
+<!-- ============ STATS BAND ============ -->
+<section class="section tight" style="padding-bottom:24px;">
+  <div class="wrap">
+    <div class="stat-band" data-aos="fade-up">
+      <div class="sb-item"><div class="sb-num">25+</div><div class="sb-label" data-i18n="statYears">سال تجربه</div></div>
+      <div class="sb-item"><div class="sb-num">1000+</div><div class="sb-label" data-i18n="statProducts">محصول و گرید</div></div>
+      <div class="sb-item"><div class="sb-num">50+</div><div class="sb-label" data-i18n="statCountries">کشور</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNICAL INTELLIGENCE ============ -->
+<section class="section" id="engineering" style="padding:70px 0;">
   <div class="wrap">
     <div class="eng-grid">
-      <div class="eng-media" data-aos="fade-up">
-        <img src="images/engineering.jpg" alt="مجتمع پتروشیمی در شب" loading="lazy" decoding="async">
-      </div>
       <div data-aos="fade-up">
-        <span class="eyebrow">Capabilities</span>
-        <h2 class="mt-2" data-i18n="engHead">فراتر از محدودیت‌های مهندسی</h2>
-        <p class="lead mt-2" data-i18n="engLead">از انتخاب ماده و مهندسی ساخت تا بازرسی و آزمون — پلتفرم BEHINTECK در تمام مسیر نوآوری صنعتی شما همراهیتان می‌کند.</p>
-        <div class="mt-3"><a class="btn magnetic ripple btn-outline-light" data-i18n-html="engMore" href="about.html">بیشتر درباره ما <span class="arrow">→</span></a></div>
-        <div class="eng-list">
-          <div class="el" data-i18n-html="el1"><i>01</i> طراحی و مهندسی</div>
-          <div class="el" data-i18n-html="el2"><i>02</i> ساخت و تولید</div>
-          <div class="el" data-i18n-html="el3"><i>03</i> بازرسی و آزمون</div>
-          <div class="el" data-i18n-html="el4"><i>04</i> پشتیبانی فنی</div>
-        </div>
+        <span class="eyebrow">Technical Intelligence</span>
+        <h2 class="mt-2" data-i18n="tiHead">هوش فنی</h2>
+        <p class="lead mt-2" data-i18n="tiLead">داده‌های عمیق مواد، استانداردها، خواص و بینش‌های مهندسی برای انتخاب و کاربرد مطمئن.</p>
+        <div class="mt-3"><a class="btn btn-gold" href="engineering.html"><span data-i18n="tiBtn">کاوش در هوش فنی</span> <span class="arrow">→</span></a></div>
+      </div>
+      <div class="eng-media" data-aos="fade-up">
+        <img src="images/engineering.jpg" alt="هوش فنی مواد" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ MATERIALS ACROSS INDUSTRIES ============ -->
-<section class="section" id="industriesHome" style="padding-top:20px;">
+<!-- ============ INDUSTRIES ============ -->
+<section class="section" id="industriesHome">
   <div class="wrap">
     <div class="split-head">
       <div class="section-head">
@@ -130,46 +126,42 @@
       </div>
       <a class="btn magnetic ripple btn-outline" data-i18n-html="indViewAll" href="industries.html">مشاهده همه صنایع <span class="arrow">→</span></a>
     </div>
-    <div class="ind-grid">
-      <a class="media-card" href="industries.html?id=IND-005" data-aos="fade-up">
+    <div class="fam-grid five">
+      <a class="fam-card" href="industry.html?id=IND-005" data-aos="fade-up">
         <img src="images/aerospace.jpg" alt="صنعت هوافضا" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="indAero">هوافضا</h3></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="indAero">هوافضا</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="industries.html?id=IND-001" data-aos="fade-up">
+      <a class="fam-card" href="industry.html?id=IND-001" data-aos="fade-up">
         <img src="images/ind-oilgas.jpg" alt="صنعت نفت و گاز" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="indOil">نفت و گاز</h3></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="indOil">نفت و گاز</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="industries.html?id=IND-003" data-aos="fade-up">
+      <a class="fam-card" href="industry.html?id=IND-003" data-aos="fade-up">
         <img src="images/engineering.jpg" alt="صنعت پتروشیمی" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="indChem">پتروشیمی</h3></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="indChem">پتروشیمی</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="industries.html?id=IND-006" data-aos="fade-up">
+      <a class="fam-card" href="industry.html?id=IND-006" data-aos="fade-up">
         <img src="images/lab-medical.jpg" alt="صنعت پزشکی" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="indMed">پزشکی</h3></div>
-        <span class="mc-arrow">←</span>
+        <span class="fc-label"><span data-i18n="indMed">پزشکی</span><span class="arrow">→</span></span>
       </a>
-      <a class="media-card" href="industries.html?id=IND-007" data-aos="fade-up">
-        <img src="images/ind-energy.jpg" alt="صنعت انرژی" loading="lazy" decoding="async">
-        <div class="mc-info"><h3 data-i18n="indEnergy">انرژی</h3></div>
-        <span class="mc-arrow">←</span>
+      <a class="fam-card" href="industry.html?id=IND-017" data-aos="fade-up">
+        <img src="images/ind-automotive.jpg" alt="صنعت خودرو" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indAuto">خودرو</span><span class="arrow">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ============ CTA BANNER ============ -->
+<!-- ============ CTA BAND ============ -->
 <section class="cta-banner">
   <img src="images/cta-pipes.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <div class="wrap cta-inner">
-    <span class="eyebrow" style="justify-content:center;">RFQ · Request for Quotation</span>
-    <h2 class="mt-2" data-i18n-html="ctaHead">مسیر تأمین صنعتی شما<br>اینجا آغاز می‌شود</h2>
-    <p class="lead mt-2" data-i18n="ctaLead" style="margin-inline:auto;max-width:560px;">مواد مناسب را انتخاب کنید، استعلام را ارسال کنید — پاسخ در ۲۴ ساعت کاری با بازه قیمت شفاف و گواهی‌های معتبر.</p>
-    <div class="hero-cta">
-      <a class="btn magnetic ripple btn-primary" data-i18n-html="ctaStart" href="rfq.html">شروع استعلام <span class="arrow">→</span></a>
-      <a class="btn magnetic ripple btn-outline-light" data-i18n="ctaContact" href="contact.html">تماس با تیم فنی</a>
+  <div class="wrap cta-split">
+    <div class="cta-copy" data-aos="fade-up">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="mt-2" data-i18n="ctaBandHead">مواد یا نیاز تأمین دارید؟</h2>
+      <p class="lead mt-2" data-i18n="ctaBandLead">از تیم ما پشتیبانی تخصصی، تأمین رقابتی و پاسخ سریع بگیرید.</p>
+    </div>
+    <div class="cta-action" data-aos="fade-up">
+      <a class="btn btn-primary" href="rfq.html"><span data-i18n="ctaBandBtn">ارسال استعلام شما</span> <span class="arrow">→</span></a>
     </div>
   </div>
 </section>

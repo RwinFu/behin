@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n-title="gsPageTitle">گریدها و استانداردها | BEHINTECK</title>
+<meta name="description" data-i18n-content="gsPageTitle" content="گریدها و استانداردها | BEHINTECK">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Grades & Standards</span>
+    <h1 class="mt-2" data-i18n="gsHead">گریدها و استانداردها</h1>
+    <p class="lead mt-2" data-i18n="gsLead">جستجوی گرید، مشاهده خواص و دسترسی به استانداردهای مرتبط ASTM، EN و ISO.</p>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0;">
+  <div class="wrap">
+    <label class="field">
+      <input type="search" id="gsSearch" data-i18n-ph="gsSearchPh" placeholder="جستجوی گرید… مثلاً Gr.2، 316، Inconel 625">
+    </label>
+    <div class="grid-3 mt-3" id="gsList">
+      <a class="card p-4" href="grade.html?id=GRD-001" data-search="grade 1 grd-001 titanium" data-aos="fade-up">
+        <strong>Grade 1</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-002" data-search="grade 2 grd-002 titanium" data-aos="fade-up">
+        <strong>Grade 2</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-003" data-search="grade 3 grd-003 titanium" data-aos="fade-up">
+        <strong>Grade 3</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-004" data-search="grade 4 grd-004 titanium" data-aos="fade-up">
+        <strong>Grade 4</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-005" data-search="grade 5 grd-005 titanium" data-aos="fade-up">
+        <strong>Grade 5</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-006" data-search="grade 7 grd-006 titanium" data-aos="fade-up">
+        <strong>Grade 7</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-007" data-search="grade 9 grd-007 titanium" data-aos="fade-up">
+        <strong>Grade 9</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-008" data-search="grade 12 grd-008 titanium" data-aos="fade-up">
+        <strong>Grade 12</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+      <a class="card p-4" href="grade.html?id=GRD-009" data-search="grade 23 grd-009 titanium" data-aos="fade-up">
+        <strong>Grade 23</strong>
+        <p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
+        <span class="caption" data-i18n="viewDetail">مشاهده جزئیات →</span>
+      </a>
+    </div>
+    <p class="mt-3" id="gsEmpty" hidden data-i18n="gsNoRes">موردی یافت نشد.</p>
+  </div>
+</section>
+<section class="section white" id="standards">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Standards</span>
+      <h2 class="mt-2" data-i18n="gsStdHead">استانداردهای مرجع</h2>
+    </div>
+    <div class="mt-3" style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="chip" href="standard.html?id=STD-001">ASTM B265</a>
+        <a class="chip" href="standard.html?id=STD-002">ASTM B348</a>
+        <a class="chip" href="standard.html?id=STD-003">ASTM B338</a>
+        <a class="chip" href="standard.html?id=STD-004">ASTM B861</a>
+        <a class="chip" href="standard.html?id=STD-005">ASTM B862</a>
+        <a class="chip" href="standard.html?id=STD-006">ASTM B363</a>
+        <a class="chip" href="standard.html?id=STD-007">ASTM B381</a>
+        <a class="chip" href="standard.html?id=STD-008">ASTM B863</a>
+        <a class="chip" href="standard.html?id=STD-009">ASTM F67</a>
+    </div>
+  </div>
+</section>
+</main>
+<div id="footer-slot"></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function () {
+  var q = document.getElementById('gsSearch');
+  if (!q) return;
+  q.addEventListener('input', function () {
+    var v = q.value.toLowerCase().trim(), any = false;
+    document.querySelectorAll('#gsList .card').forEach(function (c) {
+      var hit = !v || (c.dataset.search || '').indexOf(v) >= 0;
+      c.hidden = !hit;
+      if (hit) any = true;
+    });
+    document.getElementById('gsEmpty').hidden = any;
+  });
+})();
+</script>
+</body>
+</html>

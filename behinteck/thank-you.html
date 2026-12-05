@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n-title="tyTitle">استعلام دریافت شد | BEHINTECK</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+
+<main>
+<section class="page-head" style="text-align:center;">
+  <div class="wrap" style="max-width:640px;">
+    <span class="eyebrow">Request Submitted</span>
+    <div class="ty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+    </div>
+    <h1 class="mt-3" data-i18n="tyHead">استعلام شما دریافت شد!</h1>
+    <p class="lead mt-2" data-i18n="tyLead">از ارسال استعلام شما متشکریم. کارشناسان ما ظرف ۲۴ ساعت کاری با شما تماس خواهند گرفت.</p>
+
+    <div class="ty-ref card p-4 mt-4" data-aos="fade-up">
+      <span class="caption" data-i18n="tyRef">شماره پیگیری</span>
+      <button type="button" class="ref-code" id="refCode" title="copy">RFQ-…</button>
+      <p class="caption mt-2" id="tyCopyNote" data-i18n="tyCopy">برای کپی روی شماره کلیک کنید.</p>
+    </div>
+
+    <div class="hero-cta mt-4" style="justify-content:center;">
+      <a class="btn btn-primary" href="rfq.html"><span data-i18n="tyNew">ارسال استعلام جدید</span> <span class="arrow">→</span></a>
+      <a class="btn btn-outline" href="index.html" data-i18n="tyHome">بازگشت به خانه</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="footer-slot"></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script defer src="js/site.js"></script>
+<script>
+(function () {
+  var ref = null;
+  try {
+    var m = location.search.match(/[?&]ref=([^&]+)/);
+    if (m) ref = decodeURIComponent(m[1]);
+    if (!ref) {
+      var s = sessionStorage.getItem('rfqSubmit');
+      if (s) ref = JSON.parse(s).ref;
+    }
+  } catch (e) {}
+  if (!ref) ref = 'RFQ-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') +
+                  '-' + String(Math.floor(1000 + Math.random() * 9000));
+  var btn = document.getElementById('refCode');
+  btn.textContent = ref;
+  btn.addEventListener('click', function () {
+    var note = document.getElementById('tyCopyNote');
+    try {
+      navigator.clipboard.writeText(ref).then(function () {
+        var t = document.querySelector('html').dataset.lang || 'fa';
+        note.textContent = t === 'en' ? 'Copied!' : 'کپی شد!';
+        setTimeout(function () {
+          note.textContent = t === 'en' ? 'Click the code to copy.' : 'برای کپی روی شماره کلیک کنید.';
+        }, 2000);
+      });
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

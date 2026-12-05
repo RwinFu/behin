@@ -6,7 +6,6 @@
 
   var D = window.BEHINTECK;
   var lang = localStorage.getItem("bh-lang") || "fa";
-  var theme = localStorage.getItem("bh-theme") || "dark";
 
   /* ---------- i18n dictionaries ---------- */
   var T = {
@@ -63,7 +62,7 @@
       trust3p: "شبکه‌ی شرکای قابل اعتماد در ۱۹ کشور دنیا",
       trust4t: "تضمین کیفیت",
       trust4p: "منابع راستی‌آزمایی‌شده با گواهی MTC 3.1 و PMI/XRF",
-      matHead: "مواد فلزی پرمیوم برای صنایع پیشرفته",
+      matHead: "خانواده‌های مواد",
       matViewAll: "مشاهده همه مواد <span class=\"arrow\">→</span>",
       matTi: "تیتانیوم",
       matTiSub: "سبکی · استحکام",
@@ -75,7 +74,7 @@
       matSsSub: "دوپایگی · قابلیت اطمینان",
       matCu: "مس",
       matCuSub: "هدایت · کارایی",
-      engHead: "فراتر از محدودیت‌های مهندسی",
+      engHead: "مهندسی",
       engLead: "از انتخاب ماده و مهندسی ساخت تا بازرسی و آزمون — پلتفرم BEHINTECK در تمام مسیر نوآوری صنعتی شما همراهیتان می‌کند.",
       engMore: "بیشتر درباره ما <span class=\"arrow\">→</span>",
       el1: "<i>01</i> طراحی و مهندسی",
@@ -267,7 +266,212 @@
       abEyeAct: "90-Day Action Plan · برنامه ۹۰‌روزها",
       abEyeData: "Data Integrity · اعتبارسنجی دیتابیس",
       grEyeMarket: "Market 2026 · نرخ مرجع بازار",
-      grEyeSpecial: "Specialty Alloys · آلیاژهای ویژه"
+      grEyeSpecial: "Specialty Alloys · آلیاژهای ویژه",
+      navMaterials: "مواد",
+      navGradesStd: "گریدها و استانداردها",
+      navSearch: "جستجوی پیشرفته",
+      navEngineering: "مهندسی",
+      navManufacturing: "فرآیند تولید",
+      navQuality: "کیفیت و آزمون",
+      navResources: "منابع",
+      navCompany: "شرکت",
+      navCapabilities: "توانمندی‌ها",
+      navCareers: "فرصت‌های شغلی",
+      ftCompany: "شرکت",
+      ftMaterialsProducts: "مواد و محصولات",
+      ftResources: "منابع",
+      ftNewsletter: "مشترک خبرنامه شوید",
+      ftEmailPh: "ایمیل شما",
+      ftSubscribed: "عضویت شما ثبت شد ✓",
+      ftPrivacy: "حریم خصوصی",
+      ftTerms: "شرایط و ضوابط",
+      ftDisclaimer: "سلب مسئولیت",
+      ftRights: "تمامی حقوق محفوظ است.",
+      ftArticles: "مقالات فنی",
+      ftDatasheets: "دیتاشیتها",
+      ftStandardsLib: "کتابخانه استانداردها",
+      ftCatalogues: "کاتالوگ‌ها",
+      ftGuides: "راهنماها",
+      statYears: "سال تجربه",
+      statProducts: "محصول و گرید",
+      statCountries: "کشور",
+      tiHead: "هوش فنی",
+      tiLead: "داده‌های عمیق مواد، استانداردها، خواص و بینش‌های مهندسی برای انتخاب و کاربرد مطمئن.",
+      tiBtn: "کاوش در هوش فنی",
+      ctaBandHead: "مواد یا نیاز تأمین دارید؟",
+      ctaBandLead: "از تیم ما پشتیبانی تخصصی، تأمین رقابتی و پاسخ سریع بگیرید.",
+      ctaBandBtn: "ارسال استعلام شما",
+      famHead: "خانواده‌های مواد",
+      famLead: "دسته‌های مواد پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.",
+      indAuto: "خودرو",
+      rfqStep1: "مشخصات",
+      rfqStep2: "بازبینی",
+      rfqStep3: "ارسال",
+      rfqCatLabel: "دسته محصول",
+      rfqCatPh: "انتخاب کنید…",
+      rfqCatTi: "تیتانیوم",
+      rfqCatAl: "آلومینیوم",
+      rfqCatNi: "آلیاژ نیکل",
+      rfqCatSs: "فولاد ضدزنگ",
+      rfqCatCu: "مس و برنز",
+      rfqCatOther: "سایر",
+      rfqGradeLabel: "گرید / ماده",
+      rfqQtyLabel: "تعداد / مقدار",
+      rfqDetailsLabel: "جزئیات",
+      rfqAttach: "پیوست فایل",
+      rfqDrop: "درگ فایل‌ها یا برای انتخاب کلیک کنید",
+      rfqDropHint: "PDF، JPG، PNG — حداکثر ۱۰ مگابایت هر فایل",
+      rfqNote: "فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.",
+      rfqContinue: "ادامه: بازبینی",
+      rfqBack: "بازگشت",
+      rfqErrCat: "دسته محصول را انتخاب کنید.",
+      rfqErrQty: "مقدار را وارد کنید.",
+      rfqDraftNote: "استعلام ذخیره‌شده از صفحه محصولات بازیابی شد.",
+      tyTitle: "استعلام دریافت شد | BEHINTECK",
+      tyHead: "استعلام شما دریافت شد!",
+      tyLead: "از ارسال استعلام شما متشکریم. کارشناسان ما ظرف ۲۴ ساعت کاری با شما تماس خواهند گرفت.",
+      tyRef: "شماره پیگیری",
+      tyCopy: "برای کپی روی شماره کلیک کنید.",
+      tyNew: "ارسال استعلام جدید",
+      tyHome: "بازگشت به خانه",
+      navMatEng: "مهندسی مواد",
+      navAudit: "ممیزی زنجیره تأمین",
+      navDocs: "مستندات فنی",
+      matCuDesc: "مس و برنزهای صنعتی با رسانایی بالا برای الکتروتکنیک و تجهیزات.",
+      mtiFormsP: "میلگرد • ورق و صفحه • لوله و تیوب • سیم • فورج • پودر",
+      mtiAppsP: "هوافضا (ساختار و موتور)، پزشکی (ایمپلنت و ابزار جراحی)، شیمیایی و پتروشیمی، نفت و گاز، تجهیزات ورزشی و دریایی.",
+      engDocsH: "مستندات فنی",
+      engDocsP: "MTC 3.1، گزارش PMI/XRF، گزارش NDT، دیتاشیت‌ها و بسته‌های مستندات تحویل برای هر سفارش.",
+      resCatP: "کاتالوگ‌های محصولات و بروشورهای فنی BEHINTECK برای دانلود.",
+      spVal1: "۱۹ کشور — شبکه تأمین آسیا، اروپا و خاورمیانه",
+      spVal2: "اسفنج و بلوم تیتانیوم، ورق و میلگرد آلیاژهای خاص",
+      spVal3: "ISO 9001، AS9100، PED، MTC 3.1",
+      spVal4: "۲۵+ سال — ۱۰۰۰+ سفارش موفق",
+      matPageTitle: "خانواده‌های مواد | BEHINTECK",
+      mtiPageTitle: "تیتانیوم | BEHINTECK",
+      gsPageTitle: "گریدها و استانداردها | BEHINTECK",
+      engPageTitle: "مهندسی | BEHINTECK",
+      resPageTitle: "منابع | BEHINTECK",
+      coPageTitle: "درباره ما | BEHINTECK",
+      carPageTitle: "فرصت‌های شغلی | BEHINTECK",
+      manPageTitle: "زنجیره تأمین و تولید | BEHINTECK",
+      qPageTitle: "کیفیت و گواهی | BEHINTECK",
+      spPageTitle: "نمایه تأمین‌کننده | BEHINTECK",
+      termsPageTitle: "شرایط استفاده | BEHINTECK",
+      privacyPageTitle: "حریم خصوصی | BEHINTECK",
+      discPageTitle: "سلب مسئولیت | BEHINTECK",
+      smPageTitle: "نقشه سایت | BEHINTECK",
+      rfqHead: "ارسال استعلام",
+      rfqLead: "مشخصات مواد و نیازمندی‌های خود را ارسال کنید؛ کارشناسان ما با بهترین قیمت و زمان تحویل پاسخ می‌دهند.",
+      rfqSubmit: "ارسال استعلام",
+      rfqDesc: "ارسال استعلام خرید مواد در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی.",
+      rfqDetailsPh: "شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…",
+      navSuppliers: "نمایه تأمین‌کننده",
+      matLead: "چهار خانواده اصلی مواد BEHINTECK با پوشش کامل اشکال، گریدها و استانداردهای بین‌المللی.",
+      matTiDesc: "تیتانیوم خالص و آلیاژهای آن برای هوافضا، پزشکی و صنایع شیمیایی — با MTC 3.1 و PMI.",
+      matAlDesc: "آلیاژهای آلومینیوم ۶xxx و ۷xxx با استحکام بالا برای ساختار و حمل‌ونقل.",
+      matNiDesc: "اینکانل، هاستلی و مونل برای محیط‌های خورنده و دمای بالا.",
+      matSsDesc: "فولادهای ضدزنگ آستنیتی، فریتی و دوپلکس برای فرآیند، غذا و دریا.",
+      mtiHead: "تیتانیوم",
+      mtiLead: "میلگرد، ورق، لوله، سیم و فورج تیتانیوم از گریدهای CP تا Ti-6Al-4V — تأمین با گواهی و بازرسی.",
+      mtiGradesHead: "گریدهای پرکاربرد",
+      mtiThGrade: "گرید",
+      mtiThUns: "UNS",
+      mtiThUse: "کاربرد شاخص",
+      mtiUse1: "مهندسی عمومی و خورندگی",
+      mtiUse2: "شیمیایی و دریایی",
+      mtiUse3: "هوافضا و ساختار",
+      mtiUse4: "پزشکی (ایمپلنت)",
+      mtiUse5: "نفت و گاز",
+      mtiFormsHead: "اشکال عرضه",
+      mtiAppsHead: "کاربردها",
+      mtiCta: "درخواست قیمت تیتانیوم",
+      gsHead: "گریدها و استانداردها",
+      gsLead: "جستجوی گرید، مشاهده خواص و دسترسی به استانداردهای مرتبط ASTM، EN و ISO.",
+      gsSearchPh: "جستجوی گرید… مثلاً Gr.2، 316، Inconel 625",
+      gsNoRes: "موردی یافت نشد.",
+      gsStdHead: "استانداردهای مرجع",
+      engLead: "پشتیبانی فنی BEHINTECK در انتخاب ماده، انطباق استاندارد و راستی‌آزمایی زنجیره تأمین.",
+      engC1t: "انتخاب ماده",
+      engC1p: "مقایسه گریدها بر اساس خواص، دما، خوردگی و بودجه.",
+      engC2t: "انطباق استاندارد",
+      engC2p: "تأیید ASTM، EN، ISO و دامنه‌های اجرایی قبل از سفارش.",
+      engC3t: "تحلیل شکست",
+      engC3p: "بررسی علت شکست قطعات و پیشنهاد جایگزین.",
+      engC4t: "ممیزی تأمین",
+      engC4p: "ارزیابی تأمین‌کنندگان و شفافیت زنجیره مواد.",
+      resHead: "منابع",
+      resLead: "مقالات، دیتاشیت‌ها، کتابخانه استانداردها و راهنماهای فنی BEHINTECK.",
+      resC1t: "مقالات فنی",
+      resC1p: "تحلیل‌های تخصصی مواد و صنایع.",
+      resC2t: "دیتاشیت‌ها",
+      resC2p: "خواص، ابعاد و مشخصات فنی گریدها.",
+      resC3t: "کتابخانه استانداردها",
+      resC3p: "استانداردهای ASTM، EN و ISO مواد.",
+      coHead: "درباره ما",
+      coLead: "BEHINTECK پلتفرم تخصصی مواد پیشرفته و آلیاژهای خاص است؛ متصل‌کننده هوش فنی مواد به زنجیره تأمین صنایع.",
+      coStory: "با بیش از ۲۵ سال تجربه در تأمین تیتانیوم و آلیاژهای خاص، به شرکای صنعتی در ۵۰+ کشور کمک می‌کنیم تا ماده درست را با گواهی معتبر و زمان تحویل قابل اتکا تهیه کنند.",
+      coStatsHead: "در یک نگاه",
+      carHead: "فرصت‌های شغلی",
+      carLead: "به تیم BEHINTECK بپیوندید و در صنعت مواد پیشرفته اثر بگذارید.",
+      carNoOpen: "فعلاً موقعیت شغلی خالی نداریم؛ رزومه خود را برای همکاری آینده بفرستید.",
+      carMail: "ارسال رزومه",
+      manHead: "زنجیره تأمین و تولید",
+      manLead: "از کارخانه تا تحویل: شبکه تولید و تأمین BEHINTECK با کنترل کیفی در هر مرحله.",
+      manP1t: "ذوب و نورد",
+      manP1p: "تأمین از کارخانه‌های دارای گواهی ISO با کنترل ترکیب شیمیایی.",
+      manP2t: "فورج و آنیل",
+      manP2p: "شکل‌دهی و عملیات حرارتی بر اساس مشخصه سفارش.",
+      manP3t: "ماشین‌کاری",
+      manP3p: "برش، تراش و سوراخکاری قطعات نیمه‌ساخته.",
+      manP4t: "پوشش و پرداخت",
+      manP4p: "پولیش، پسیو و پوشش‌های محافظ برای کاربردهای خاص.",
+      manP5t: "بازرسی",
+      manP5p: "PMI، اولتراسونیک، مایع‌نافذ و صدور MTC 3.1.",
+      qHead: "کیفیت و گواهی",
+      qLead: "کیفیت BEHINTECK مستند، قابل ردیابی و مطابق استانداردهای بین‌المللی است.",
+      qC1t: "ISO 9001",
+      qC1p: "سیستم مدیریت کیفیت در تمام فرآیندها.",
+      qC2t: "گواهی MTC 3.1",
+      qC2p: "گواهی آزمون مطابق EN 10204 برای هر بار تحویل.",
+      qC3t: "بازرسی PMI/XRF",
+      qC3p: "تأیید ترکیب شیمیایی در انبار و محل پروژه.",
+      qC4t: "NDT",
+      qC4p: "آزمون‌های غیرمخرب اولتراسونیک و مایع‌نافذ.",
+      spHead: "نمایه تأمین‌کننده",
+      spLead: "پروفایل تأمین‌کنندگان راستی‌آزمایی‌شده با سوابق عملکرد، ظرفیت و گواهی‌ها.",
+      spVerified: "تأمین‌کننده راستی‌آزمایی‌شده",
+      spCat1: "کشور و حوزه فعالیت",
+      spCat2: "محصولات کلیدی",
+      spCat3: "گواهی‌ها",
+      spCat4: "سابقه عملکرد",
+      smHead: "نقشه سایت",
+      smLead: "همه صفحات BEHINTECK در یک نگاه.",
+      smProducts: "محصولات",
+      smTechnical: "فنی",
+      smCompanyCol: "شرکت",
+      smLegal: "قانونی",
+      termsHead: "شرایط استفاده",
+      termsLead: "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+      termsS1h: "پذیرش شرایط",
+      termsS1p: "با استفاده از وب‌سایت BEHINTECK این شرایط را می‌پذیرید. در صورت موافق نبود، لطفاً از وب‌سایت استفاده نکنید.",
+      termsS2h: "محتوای فنی",
+      termsS2p: "اطلاعات گریدها و استانداردها جنبه عمومی دارد و جایگزین مشخصه فنی رسمی یا مشاوره مهندسی نیست؛ تصمیم نهایی با خریدار است.",
+      termsS3h: "سفارش‌ها",
+      termsS3p: "استعلام‌ها غیرالزام‌آورند؛ قرارداد پس از تأیید پیش‌فاکتور و شرایط پرداخت منعقد می‌شود.",
+      privacyHead: "حریم خصوصی",
+      privacyLead: "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+      privacyS1h: "داده‌های جمع‌آوری‌شده",
+      privacyS1p: "فقط اطلاعاتی را که خودتان در فرم استعلام وارد می‌کنید (نام، تماس، جزئیات سفارش) نگه می‌داریم. فایل‌های پیوست آپلود نمی‌شوند.",
+      privacyS2h: "استفاده از داده‌ها",
+      privacyS2p: "داده‌های شما صرفاً برای پاسخ به استعلام و بهبود خدمات استفاده می‌شود و در اختیار اشخاص ثالث فروخته نمی‌شود.",
+      privacyS3h: "حقوق شما",
+      privacyS3p: "می‌توانید درخواست دسترسی، اصلاح یا حذف داده‌های خود را از طریق صفحه تماس ثبت کنید.",
+      discHead: "سلب مسئولیت",
+      discLead: "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+      discS1p: "محتوای این وب‌سایت «به‌صورت همانند» ارائه می‌شود؛ BEHINTECK دقت، کامل بودن یا به‌روز بودن آن را تضمین نمی‌کند.",
+      discS2p: "لینک‌های خارجی برای راحتی شماست؛ مسئولیت محتوای سایت‌های ثالث بر عهده صاحبان آن‌هاست.",
+      discS3p: "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید."
     },
     en: {
       products: "Products", standards: "Standards", grades: "Grades", industries: "Industries",
@@ -322,7 +526,7 @@
       trust3p: "Trusted partner network across 19 countries",
       trust4t: "Quality Assurance",
       trust4p: "Verified sources with MTC 3.1 certification and PMI/XRF",
-      matHead: "Premium metal materials for advanced industries",
+      matHead: "Material Families",
       matViewAll: "View All Materials <span class=\"arrow\">→</span>",
       matTi: "Titanium",
       matTiSub: "Strength. Lightweight.",
@@ -334,7 +538,7 @@
       matSsSub: "Durability. Reliability.",
       matCu: "Copper Alloys",
       matCuSub: "Conductivity. Efficiency.",
-      engHead: "Engineering Beyond Limits",
+      engHead: "Engineering",
       engLead: "From material selection and manufacturing engineering to inspection and testing — the BEHINTECK platform supports your industrial innovation journey.",
       engMore: "Learn More <span class=\"arrow\">→</span>",
       el1: "<i>01</i> Design & Engineering",
@@ -526,7 +730,212 @@
       abEyeAct: "90-Day Action Plan",
       abEyeData: "Data Integrity",
       grEyeMarket: "Market 2026",
-      grEyeSpecial: "Specialty Alloys"
+      grEyeSpecial: "Specialty Alloys",
+      navMaterials: "Materials",
+      navGradesStd: "Grades & Standards",
+      navSearch: "Advanced Search",
+      navEngineering: "Engineering",
+      navManufacturing: "Manufacturing",
+      navQuality: "Quality & Testing",
+      navResources: "Resources",
+      navCompany: "Company",
+      navCapabilities: "Capabilities",
+      navCareers: "Careers",
+      ftCompany: "Company",
+      ftMaterialsProducts: "Materials & Products",
+      ftResources: "Resources",
+      ftNewsletter: "Subscribe to our newsletter",
+      ftEmailPh: "Your email address",
+      ftSubscribed: "You're subscribed ✓",
+      ftPrivacy: "Privacy Policy",
+      ftTerms: "Terms & Conditions",
+      ftDisclaimer: "Disclaimer",
+      ftRights: "All rights reserved.",
+      ftArticles: "Technical Articles",
+      ftDatasheets: "Datasheets",
+      ftStandardsLib: "Standards Library",
+      ftCatalogues: "Product Catalogues",
+      ftGuides: "Guides",
+      statYears: "Years Experience",
+      statProducts: "Products & Grades",
+      statCountries: "Countries",
+      tiHead: "Technical Intelligence",
+      tiLead: "In-depth material data, standards, properties and engineering insights for confident selection and application.",
+      tiBtn: "Explore Technical Intelligence",
+      ctaBandHead: "Have a Material or Sourcing Requirement?",
+      ctaBandLead: "Get expert support, competitive supply and fast response from our team.",
+      ctaBandBtn: "Submit Your RFQ",
+      famHead: "Material Families",
+      famLead: "Explore our premium material categories for industrial applications.",
+      indAuto: "Automotive",
+      rfqStep1: "Specifications",
+      rfqStep2: "Review",
+      rfqStep3: "Submit",
+      rfqCatLabel: "Product Category",
+      rfqCatPh: "Select…",
+      rfqCatTi: "Titanium",
+      rfqCatAl: "Aluminium",
+      rfqCatNi: "Nickel Alloys",
+      rfqCatSs: "Stainless Steel",
+      rfqCatCu: "Copper & Bronze",
+      rfqCatOther: "Other",
+      rfqGradeLabel: "Grade / Material",
+      rfqQtyLabel: "Quantity",
+      rfqDetailsLabel: "Details",
+      rfqAttach: "Attachments",
+      rfqDrop: "Drag & drop files or click to browse",
+      rfqDropHint: "PDF, JPG, PNG — max 10 MB per file",
+      rfqNote: "Files are checked in your browser only; nothing is uploaded.",
+      rfqContinue: "Continue to Review",
+      rfqBack: "Back",
+      rfqErrCat: "Please select a product category.",
+      rfqErrQty: "Please enter a quantity.",
+      rfqDraftNote: "A saved inquiry from the products pages was restored.",
+      tyTitle: "Request Received | BEHINTECK",
+      tyHead: "Your request has been received!",
+      tyLead: "Thank you for your submission. Our team will contact you within 24 business hours.",
+      tyRef: "Reference number",
+      tyCopy: "Click the code to copy it.",
+      tyNew: "Submit another RFQ",
+      tyHome: "Back to home",
+      navMatEng: "Materials Engineering",
+      navAudit: "Supply Chain Audit",
+      navDocs: "Technical Documentation",
+      matCuDesc: "Industrial copper and bronzes with high conductivity for electronics and equipment.",
+      mtiFormsP: "Round bar • Sheet & plate • Tube & pipe • Wire • Forgings • Powder",
+      mtiAppsP: "Aerospace (structures & engines), medical (implants & surgical tools), chemical & petrochemical, oil & gas, sports equipment and marine.",
+      engDocsH: "Technical Documentation",
+      engDocsP: "MTC 3.1, PMI/XRF reports, NDT reports, datasheets and delivery documentation packs for every order.",
+      resCatP: "BEHINTECK product catalogues and technical brochures available for download.",
+      spVal1: "19 countries — supply network across Asia, Europe and the Middle East",
+      spVal2: "Titanium sponge & billet, specialty alloy plate and bar",
+      spVal3: "ISO 9001, AS9100, PED, MTC 3.1",
+      spVal4: "25+ years — 1000+ successful orders",
+      matPageTitle: "Material Families | BEHINTECK",
+      mtiPageTitle: "Titanium | BEHINTECK",
+      gsPageTitle: "Grades & Standards | BEHINTECK",
+      engPageTitle: "Engineering | BEHINTECK",
+      resPageTitle: "Resources | BEHINTECK",
+      coPageTitle: "About Us | BEHINTECK",
+      carPageTitle: "Careers | BEHINTECK",
+      manPageTitle: "Supply Chain & Manufacturing | BEHINTECK",
+      qPageTitle: "Quality & Certification | BEHINTECK",
+      spPageTitle: "Supplier Profile | BEHINTECK",
+      termsPageTitle: "Terms of Use | BEHINTECK",
+      privacyPageTitle: "Privacy Policy | BEHINTECK",
+      discPageTitle: "Disclaimer | BEHINTECK",
+      smPageTitle: "Sitemap | BEHINTECK",
+      rfqHead: "Request a Quote",
+      rfqLead: "Send us your material specs and requirements; our team replies with the best price and lead time.",
+      rfqSubmit: "Submit RFQ",
+      rfqDesc: "Submit a material inquiry in three steps: specifications, review and submit — with technical file attachments.",
+      rfqDetailsPh: "Product form, dimensions, standard, certificates, delivery time…",
+      navSuppliers: "Supplier Profile",
+      matLead: "BEHINTECK's four core material families with full coverage of forms, grades and international standards.",
+      matTiDesc: "Commercially pure titanium and its alloys for aerospace, medical and chemical industries — with MTC 3.1 and PMI.",
+      matAlDesc: "High-strength 6xxx and 7xxx aluminium alloys for structures and transportation.",
+      matNiDesc: "Inconel, Hastelloy and Monel for corrosive and high-temperature environments.",
+      matSsDesc: "Austenitic, ferritic and duplex stainless steels for process, food and marine duty.",
+      mtiHead: "Titanium",
+      mtiLead: "Titanium bar, plate, tube, wire and forgings from CP grades to Ti-6Al-4V — supplied with certification and inspection.",
+      mtiGradesHead: "Common Grades",
+      mtiThGrade: "Grade",
+      mtiThUns: "UNS",
+      mtiThUse: "Typical Use",
+      mtiUse1: "General engineering & corrosion",
+      mtiUse2: "Chemical & marine",
+      mtiUse3: "Aerospace & structures",
+      mtiUse4: "Medical (implants)",
+      mtiUse5: "Oil & gas",
+      mtiFormsHead: "Supply Forms",
+      mtiAppsHead: "Applications",
+      mtiCta: "Request Titanium Pricing",
+      gsHead: "Grades & Standards",
+      gsLead: "Search grades, view properties and access related ASTM, EN and ISO standards.",
+      gsSearchPh: "Search grades… e.g. Gr.2, 316, Inconel 625",
+      gsNoRes: "No results found.",
+      gsStdHead: "Reference Standards",
+      engLead: "BEHINTECK technical support in material selection, standards compliance and supply-chain verification.",
+      engC1t: "Material Selection",
+      engC1p: "Grade comparison by properties, temperature, corrosion and budget.",
+      engC2t: "Standards Compliance",
+      engC2p: "ASTM, EN, ISO and execution-range checks before ordering.",
+      engC3t: "Failure Analysis",
+      engC3p: "Root-cause review of failed parts with replacement guidance.",
+      engC4t: "Supply Audit",
+      engC4p: "Supplier assessment and materials supply-chain transparency.",
+      resHead: "Resources",
+      resLead: "Articles, datasheets, standards library and technical guides from BEHINTECK.",
+      resC1t: "Technical Articles",
+      resC1p: "Expert analysis of materials and industries.",
+      resC2t: "Datasheets",
+      resC2p: "Properties, dimensions and specifications of grades.",
+      resC3t: "Standards Library",
+      resC3p: "ASTM, EN and ISO material standards.",
+      coHead: "About Us",
+      coLead: "BEHINTECK is a specialized platform for advanced materials and specialty alloys — connecting materials intelligence with industrial supply chains.",
+      coStory: "With over 25 years of experience supplying titanium and specialty alloys, we help industrial partners in 50+ countries source the right material with valid certification and reliable lead times.",
+      coStatsHead: "At a Glance",
+      carHead: "Careers",
+      carLead: "Join the BEHINTECK team and make an impact in the advanced materials industry.",
+      carNoOpen: "No open positions right now — send us your CV for future collaboration.",
+      carMail: "Send your CV",
+      manHead: "Supply Chain & Manufacturing",
+      manLead: "From mill to delivery: BEHINTECK's production and supply network with quality control at every stage.",
+      manP1t: "Melting & Rolling",
+      manP1p: "Sourced from ISO-certified mills with chemistry control.",
+      manP2t: "Forging & Annealing",
+      manP2p: "Forming and heat treatment to order specification.",
+      manP3t: "Machining",
+      manP3p: "Cutting, turning and drilling of semi-finished parts.",
+      manP4t: "Coating & Finishing",
+      manP4p: "Polishing, passivation and protective coatings.",
+      manP5t: "Inspection",
+      manP5p: "PMI, ultrasonic, dye-penetrant and MTC 3.1 issuance.",
+      qHead: "Quality & Certification",
+      qLead: "BEHINTECK quality is documented, traceable and aligned with international standards.",
+      qC1t: "ISO 9001",
+      qC1p: "Quality management system across all processes.",
+      qC2t: "MTC 3.1 Certification",
+      qC2p: "EN 10204 test certificate with every delivery.",
+      qC3t: "PMI/XRF Inspection",
+      qC3p: "Chemistry verification in warehouse and on site.",
+      qC4t: "NDT",
+      qC4p: "Ultrasonic and dye-penetrant non-destructive testing.",
+      spHead: "Supplier Profile",
+      spLead: "Verified supplier profiles with performance records, capacity and certifications.",
+      spVerified: "Verified Supplier",
+      spCat1: "Country & Coverage",
+      spCat2: "Key Products",
+      spCat3: "Certifications",
+      spCat4: "Performance Record",
+      smHead: "Sitemap",
+      smLead: "Every BEHINTECK page at a glance.",
+      smProducts: "Products",
+      smTechnical: "Technical",
+      smCompanyCol: "Company",
+      smLegal: "Legal",
+      termsHead: "Terms of Use",
+      termsLead: "Last updated: December 2025",
+      termsS1h: "Acceptance",
+      termsS1p: "By using the BEHINTECK website you accept these terms. If you do not agree, please refrain from using the site.",
+      termsS2h: "Technical Content",
+      termsS2p: "Grade and standards information is general in nature and does not replace an official specification or engineering advice; the buyer makes the final decision.",
+      termsS3h: "Orders",
+      termsS3p: "Inquiries are non-binding; a contract is formed after proforma and payment terms are confirmed.",
+      privacyHead: "Privacy Policy",
+      privacyLead: "Last updated: December 2025",
+      privacyS1h: "Data We Collect",
+      privacyS1p: "We only keep what you enter in the inquiry form (name, contact, order details). Attached files are not uploaded.",
+      privacyS2h: "Use of Data",
+      privacyS2p: "Your data is used solely to answer your inquiry and improve our services; it is never sold to third parties.",
+      privacyS3h: "Your Rights",
+      privacyS3p: "You may request access, correction or deletion of your data via the contact page.",
+      discHead: "Disclaimer",
+      discLead: "Last updated: December 2025",
+      discS1p: "This website is provided 'as is'; BEHINTECK does not warrant its accuracy, completeness or freshness.",
+      discS2p: "External links are provided for convenience; the content of third-party sites is the responsibility of their owners.",
+      discS3p: "Use of the technical information on this site is at your own risk; seek specialized engineering advice for critical decisions."
     }
   };
 
@@ -535,33 +944,67 @@
 
   /* ---------- header ---------- */
   var navItems = [
-    { href: "index.html", key: "home" },
-    { href: "products.html", key: "products" },
-    { href: "grades.html", key: "grades" },
-    { href: "standards.html", key: "standards" },
-    { href: "industries.html", key: "industries" },
-    { href: "suppliers.html", key: "suppliers" },
-    { href: "documents.html", key: "documents" },
-    { href: "articles.html", key: "articles" },
-    { href: "about.html", key: "about" },
-    { href: "contact.html", key: "contact" }
+    { href: "materials.html", key: "navMaterials", match: ["material-titanium.html"], children: [
+      { href: "material-titanium.html", key: "matTi" },
+      { href: "materials.html#nickel", key: "matNi" },
+      { href: "materials.html#aluminium", key: "matAl" },
+      { href: "materials.html#copper", key: "matCu" },
+      { href: "materials.html#stainless", key: "matSs" },
+      { href: "suppliers.html", key: "suppliers" }
+    ]},
+    { href: "products.html", key: "products", match: ["product.html"] },
+    { href: "grades-standards.html", key: "navGradesStd", match: ["grade.html", "standard.html", "grades.html", "standards.html"], children: [
+      { href: "grades.html", key: "grades" },
+      { href: "standards.html", key: "standards" }
+    ]},
+    { href: "industries.html", key: "industries", match: ["industry.html"] },
+    { href: "engineering.html", key: "navEngineering", match: ["engineering.html"], children: [
+      { href: "engineering.html", key: "navEngineering" },
+      { href: "engineering.html#selection", key: "navMatEng" },
+      { href: "engineering.html#audit", key: "navAudit" },
+      { href: "engineering.html#docs", key: "navDocs" }
+    ]},
+    { href: "resources.html", key: "navResources", match: ["documents.html", "articles.html", "article.html"], children: [
+      { href: "resources.html#datasheets", key: "ftDatasheets" },
+      { href: "resources.html#standards-lib", key: "ftStandardsLib" },
+      { href: "resources.html#catalogues", key: "ftCatalogues" },
+      { href: "articles.html", key: "articles" }
+    ]},
+    { href: "company.html", key: "navCompany", match: ["about.html", "contact.html", "careers.html", "manufacturing.html", "quality.html", "supplier-profile.html"], children: [
+      { href: "about.html", key: "about" },
+      { href: "about.html#capabilities", key: "navCapabilities" },
+      { href: "careers.html", key: "navCareers" },
+      { href: "manufacturing.html", key: "navManufacturing" },
+      { href: "quality.html", key: "navQuality" },
+      { href: "supplier-profile.html", key: "navSuppliers" },
+      { href: "contact.html", key: "contact" }
+    ]}
   ];
+
+  var SUBDIR = /\/(rfq|legal)\//.test(location.pathname);
+  function hp(u) { return SUBDIR ? "../" + u : u; }
 
   function headerHTML() {
     var path = location.pathname.split("/").pop() || "index.html";
     var links = navItems.map(function (n) {
-      return '<a href="' + n.href + '"' + (path === n.href ? ' class="active"' : "") + '>' + t(n.key) + "</a>";
+      var active = path === n.href || (n.match && n.match.indexOf(path) >= 0);
+      if (!n.children) {
+        return '<a href="' + hp(n.href) + '"' + (active ? ' class="active"' : "") + ">" + t(n.key) + "</a>";
+      }
+      var kids = n.children.map(function (c) {
+        return '<a href="' + hp(c.href) + '"' + (path === c.href.split("#")[0] ? ' class="active"' : "") + ">" + t(c.key) + "</a>";
+      }).join("");
+      return '<div class="nav-item' + (active ? " active" : "") + '"><a href="' + hp(n.href) + '">' + t(n.key) + ' <span class="caret">\u25BE</span></a><div class="nav-drop">' + kids + "</div></div>";
     }).join("");
-    var next = lang === "fa" ? "EN" : "فارسی";
+    var next = lang === "fa" ? "EN" : "\u0641\u0627\u0631\u0633\u06CC";
     return '<header class="site-header"><div class="wrap header-inner">' +
-      '<a class="brand" href="index.html"><span class="brand-mark"><span>B</span></span>' +
+      '<a class="brand" href="' + hp("index.html") + '"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECK</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
       '<nav class="main-nav">' + links + "</nav>" +
       '<div class="header-tools">' +
-      '<a class="btn btn-gold btn-sm btn-rfq" href="rfq.html">RFQ</a>' +
-      '<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">' + (theme === "dark" ? SUN : MOON) + '</button>' +
-      '<button class="lang-toggle" id="langToggle" type="button">' +
-      '<span class="lt-arrow">⇄</span>' + next + "</button>" +
+      '<a class="hdr-search" href="' + hp("grades-standards.html") + '" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>' +
+      '<button class="lang-toggle" id="langToggle" type="button"><span class="lt-arrow">\u21C4</span>' + next + "</button>" +
+      '<a class="btn btn-gold btn-sm btn-rfq" href="' + hp("rfq.html") + '">' + t("getQuote") + ' <span class="arrow">\u2192</span></a>' +
       '<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><span></span></button>' +
       "</div></div></header>";
   }
@@ -570,28 +1013,38 @@
     var yr = new Date().getFullYear();
     return '<footer class="site-footer"><div class="wrap">' +
       '<div class="footer-grid">' +
-      '<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark"><span>B</span></span>' +
+      '<div class="footer-brand"><a class="brand" href="' + hp("index.html") + '"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECK</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
-      '<p>' + t("aboutShort") + '</p></div>' +
-      '<div class="footer-col"><h5>' + t("products") + '</h5>' +
-      '<a href="products.html">' + t("products") + '</a>' +
-      '<a href="grades.html">' + t("grades") + '</a>' +
-      '<a href="standards.html">' + t("standards") + '</a>' +
-      '<a href="suppliers.html">' + t("suppliers") + '</a></div>' +
-      '<div class="footer-col"><h5>' + t("industries") + '</h5>' +
-      '<a href="industries.html">' + t("industries") + '</a>' +
-      '<a href="documents.html">' + t("documents") + '</a>' +
-      '<a href="articles.html">' + t("articles") + '</a>' +
-      '<a href="rfq.html">' + t("rfq") + '</a></div>' +
-      '<div class="footer-col"><h5>' + t("contact") + '</h5>' +
-      '<a href="contact.html">' + t("contact") + '</a>' +
-      '<a href="about.html">' + t("about") + '</a>' +
-      '<a href="mailto:rfq@behinteck.com">rfq@behinteck.com</a>' +
-      '<a href="tel:+982100000000">+98 21 0000 0000</a></div>' +
+      '<p>' + t("aboutShort") + '</p>' +
+      '<div class="footer-social">' +
+      '<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5A2.49 2.49 0 1 1 0 3.5a2.49 2.49 0 0 1 4.98 0zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.06c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg></a>' +
+      '<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>' +
+      '<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>' +
+      '</div></div>' +
+      '<div class="footer-col"><h5>' + t("ftCompany") + '</h5>' +
+      '<a href="' + hp("about.html") + '">' + t("about") + '</a>' +
+      '<a href="' + hp("about.html#capabilities") + '">' + t("navCapabilities") + '</a>' +
+      '<a href="' + hp("contact.html") + '">' + t("contact") + '</a>' +
+      '<a href="' + hp("careers.html") + '">' + t("navCareers") + '</a></div>' +
+      '<div class="footer-col"><h5>' + t("ftMaterialsProducts") + '</h5>' +
+      '<a href="' + hp("material-titanium.html") + '">' + t("matTi") + '</a>' +
+      '<a href="' + hp("materials.html#aluminium") + '">' + t("matAl") + '</a>' +
+      '<a href="' + hp("materials.html#nickel") + '">' + t("matNi") + '</a>' +
+      '<a href="' + hp("materials.html#stainless") + '">' + t("matSs") + '</a></div>' +
+      '<div class="footer-col"><h5>' + t("ftResources") + '</h5>' +
+      '<a href="' + hp("articles.html") + '">' + t("ftArticles") + '</a>' +
+      '<a href="' + hp("resources.html#datasheets") + '">' + t("ftDatasheets") + '</a>' +
+      '<a href="' + hp("standards.html") + '">' + t("standards") + '</a>' +
+      '<a href="' + hp("resources.html") + '">' + t("ftGuides") + '</a></div>' +
+      '<div class="footer-news"><h5>' + t("ftNewsletter") + '</h5>' +
+      '<form id="nlForm" class="nl-form"><input type="email" required data-i18n-ph="ftEmailPh" placeholder="ایمیل شما"><button type="submit" aria-label="Subscribe">\u2192</button></form></div>' +
       '</div>' +
-      '<div class="footer-bottom"><span>BEHINTECK · تیتانیوم و آلیاژهای خاص · Reference catalogue © ' + yr + '</span>' +
-      '<span>Dark Navy #0B111C · Signal Red #E84032</span></div>' +
-      '</div></footer>';
+      '<div class="footer-bottom"><span class="fb-links">' +
+      '<a href="' + hp("privacy.html") + '">' + t("ftPrivacy") + '</a><i>\u00B7</i>' +
+      '<a href="' + hp("terms.html") + '">' + t("ftTerms") + '</a><i>\u00B7</i>' +
+      '<a href="' + hp("disclaimer.html") + '">' + t("ftDisclaimer") + '</a></span>' +
+      '<span>\u00A9 ' + yr + ' BEHINTECK. ' + t("ftRights") + '</span>' +
+      '</div></div></footer>';
   }
 
   function injectLayout() {
@@ -607,12 +1060,6 @@
       applyLang();
       location.reload();
     });
-    var themeBtn = document.getElementById("themeToggle");
-    if (themeBtn) themeBtn.addEventListener("click", function () {
-      theme = theme === "dark" ? "light" : "dark";
-      localStorage.setItem("bh-theme", theme);
-      applyTheme();
-    });
     var menuBtn = document.getElementById("menuBtn");
     if (menuBtn) menuBtn.addEventListener("click", function () {
       document.body.classList.toggle("menu-open");
@@ -621,6 +1068,24 @@
     navLinks.forEach(function (a) {
       a.addEventListener("click", function () { document.body.classList.remove("menu-open"); });
     });
+    var nl = document.getElementById("nlForm");
+    if (nl) nl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = document.createElement("p");
+      ok.className = "nl-ok";
+      ok.setAttribute("data-i18n", "ftSubscribed");
+      ok.textContent = t("ftSubscribed");
+      nl.parentNode.replaceChild(ok, nl);
+    });
+    if (!document.getElementById("mobileRfq")) {
+      var mr = document.createElement("a");
+      mr.className = "mobile-rfq";
+      mr.id = "mobileRfq";
+      mr.href = hp("rfq.html");
+      mr.setAttribute("data-i18n", "getQuote");
+      mr.textContent = t("getQuote");
+      document.body.appendChild(mr);
+    }
   }
 
   function applyLang() {
@@ -644,20 +1109,6 @@
     var md = document.querySelector('meta[name="description"][data-i18n-content]');
     if (md) md.setAttribute("content", t(md.getAttribute("data-i18n-content")));
   }
-
-  /* ---------- theme (day / night) ---------- */
-  var SUN = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>';
-  var MOON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a7 7 0 0 0 10 10z"/></svg>';
-  function applyTheme() {
-    document.documentElement.setAttribute("data-theme", theme);
-    var btn = document.getElementById("themeToggle");
-    if (btn) btn.innerHTML = theme === "dark" ? SUN : MOON;
-  }
-  window.BEHINTECK_THEME = {
-    get: function () { return theme; },
-    set: function (v) { theme = v; localStorage.setItem("bh-theme", theme); applyTheme(); },
-    apply: applyTheme
-  };
 
   /* ---------- helpers ---------- */
   function find(kind, id) {
@@ -778,7 +1229,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     injectLayout();
     applyLang();
-    applyTheme();
     renderDraft();
     calcWeight();
     var sendBtn = document.getElementById("rfqSend");
