@@ -206,7 +206,7 @@ window.BEHINTECK = {
    "fa": "میلگرد تیتانیوم",
    "cat": "Bar / Rod",
    "cat_fa": "میلگرد",
-   "img": "material-mill.jpg",
+   "img": "products/prd-001.jpg",
    "std": "ASTM B348",
    "grades": [
     "GRD-001",
@@ -229,7 +229,7 @@ window.BEHINTECK = {
    "fa": "میلگرد چهارگوش تیتانیوم",
    "cat": "Bar / Rod",
    "cat_fa": "میلگرد",
-   "img": "material-mill.jpg",
+   "img": "products/prd-002.jpg",
    "std": "ASTM B348",
    "grades": [
     "GRD-002",
@@ -246,7 +246,7 @@ window.BEHINTECK = {
    "fa": "میلگرد تخت تیتانیوم",
    "cat": "Bar / Rod",
    "cat_fa": "میلگرد",
-   "img": "material-mill.jpg",
+   "img": "products/prd-003.jpg",
    "std": "ASTM B348",
    "grades": [
     "GRD-002",
@@ -264,7 +264,7 @@ window.BEHINTECK = {
    "fa": "ورق تیتانیوم",
    "cat": "Sheet / Plate",
    "cat_fa": "ورق و صفحه",
-   "img": "material-mill.jpg",
+   "img": "products/prd-004.jpg",
    "std": "ASTM B265",
    "grades": [
     "GRD-001",
@@ -286,7 +286,7 @@ window.BEHINTECK = {
    "fa": "صفحه تیتانیوم",
    "cat": "Sheet / Plate",
    "cat_fa": "ورق و صفحه",
-   "img": "material-mill.jpg",
+   "img": "products/prd-005.jpg",
    "std": "ASTM B265",
    "grades": [
     "GRD-002",
@@ -305,7 +305,7 @@ window.BEHINTECK = {
    "fa": "لوله بی‌درز تیتانیوم",
    "cat": "Pipe / Tube",
    "cat_fa": "لوله و پيپ",
-   "img": "aerospace.jpg",
+   "img": "products/prd-006.jpg",
    "std": "ASTM B338",
    "grades": [
     "GRD-001",
@@ -328,7 +328,7 @@ window.BEHINTECK = {
    "fa": "لوله جوش‌داده تیتانیوم",
    "cat": "Pipe / Tube",
    "cat_fa": "لوله و پيپ",
-   "img": "aerospace.jpg",
+   "img": "products/prd-007.jpg",
    "std": "ASTM B338",
    "grades": [
     "GRD-001",
@@ -347,7 +347,7 @@ window.BEHINTECK = {
    "fa": "پيپ بی‌درز تیتانیوم",
    "cat": "Pipe / Tube",
    "cat_fa": "لوله و پيپ",
-   "img": "aerospace.jpg",
+   "img": "products/prd-008.jpg",
    "std": "ASTM B861",
    "grades": [
     "GRD-002",
@@ -368,7 +368,7 @@ window.BEHINTECK = {
    "fa": "پيپ جوش‌داده تیتانیوم",
    "cat": "Pipe / Tube",
    "cat_fa": "لوله و پيپ",
-   "img": "aerospace.jpg",
+   "img": "products/prd-009.jpg",
    "std": "ASTM B862",
    "grades": [
     "GRD-002",
@@ -386,7 +386,7 @@ window.BEHINTECK = {
    "fa": "شمش تیتانیوم",
    "cat": "Billet / Ingot",
    "cat_fa": "شمش",
-   "img": "hero-titanium.jpg",
+   "img": "products/prd-010.jpg",
    "std": "ASTM B348",
    "grades": [
     "GRD-001",
