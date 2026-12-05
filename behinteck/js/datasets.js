@@ -2406,7 +2406,9 @@
       "TI-POW-002": "products/ti-pow-002.jpg",
       "TI-MESH-001": "products/ti-mesh-001.jpg",
       "TI-ANODE-001": "products/ti-anode-001.jpg",
-      "TI-CLAD-001": "products/ti-clad-001.jpg"
+      "TI-CLAD-001": "products/ti-clad-001.jpg",
+      "TI-MACH-001": "products/ti-mach-001.jpg",
+      "TI-NITI-001": "products/ti-niti-001.jpg"
     };
     D.products_master.forEach(function(m) {
       if (have[m.id]) return;
