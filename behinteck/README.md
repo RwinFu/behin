@@ -123,6 +123,12 @@ Lenis and ScrollToPlugin via CDN.
 - **Scroll progress bar**, **back-to-top** (ScrollToPlugin), shimmer title
 - Respects `prefers-reduced-motion` and `(hover: none)` everywhere
 
+## Live site
+
+Published via GitHub Pages (deployed automatically on every push to `main`):
+
+**https://rwinfu.github.io/behin/**
+
 ## Run locally
 
 ```bash
