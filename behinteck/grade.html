@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گرید | BEHINTECK — Titanium Grade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<main id="app" style="min-height:70vh;"></main>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="footer-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
+  var id = new URLSearchParams(location.search).get("id") || "GRD-005";
+  var g = H.find("grades", id);
+  var app = document.getElementById("app");
+
+  if (!g) {
+    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>موردی یافت نشد</h1><p class="lead mt-2"><a href="grades.html" style="color:var(--navy);font-weight:700;">بازگشت به لیست گریدها</a></p></div></section>';
+    return;
+  }
+  document.title = g.code + " — " + g.designation + " | BEHINTECK";
+
+  var utsPct = Math.min(100, Math.round((g.uts / 895) * 100));
+  var R = 80, C = 2 * Math.PI * R;
+  var ring = '<svg width="240" height="240" viewBox="0 0 240 240">' +
+    '<circle cx="120" cy="120" r="' + R + '" fill="none" stroke="rgba(174,184,194,.18)" stroke-width="16"/>' +
+    '<circle cx="120" cy="120" r="' + R + '" fill="none" stroke="' + g.color + '" stroke-width="16" stroke-dasharray="' + (C * utsPct / 100) + " " + C +
+    '" transform="rotate(-90 120 120)" stroke-linecap="round"/>' +
+    '<text x="120" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700" fill="#173454">' + g.uts + "</text>" +
+    '<text x="120" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#697784">MPa · UTS</text></svg>';
+
+  var relatedProducts = D.products.filter(function(p){ return p.grades.indexOf(g.id) >= 0; });
+  var relatedInd = D.industries.filter(function(i){ return i.grades.indexOf(g.id) >= 0; });
+
+  var productLinks = relatedProducts.map(function(p){
+    return '<a class="card" href="product.html?id=' + p.id + '" style="text-decoration:none;"><div class="card-body" style="padding:18px;gap:8px;"><span class="card-index">' + p.id + "</span><h3 class=\"card-title\" style=\"font-size:1rem;\">" + p.name + "</h3><p class=\"card-desc\" style=\"font-size:.85rem;\">" + p.desc_fa + "</p></div></a>";
+  }).join("");
+
+  var priceBlock = g.price
+    ? '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">شاخص قیمت · ۲۰۲۶</span><span class="ph-tag">چین FOB</span></div><div class="plate-body"><div class="plate-row"><span class="pr-key">بازه مرجع</span><span class="pr-val">' + g.price + '</span></div><div class="plate-row"><span class="pr-key">Status</span><span class="pr-val" style="color:var(--steel);">Indicator — not a confirmed quotation</span></div></div></div>'
+    : '<div class="alert" data-aos="fade-up">قیمت مرجع برای این گرید در گزارش منابع درج نشده است — برای استعلام دقیق با تیم فنی در تماس باشید.</div>';
+
+  app.innerHTML =
+  '<section class="page-head" style="padding-bottom:52px;"><div class="wrap">' +
+  '<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><a href="grades.html">' + t("grades") + '</a><span>/</span><span>' + g.id + "</span></div>" +
+  '<div class="grade-hero" style="grid-template-columns:1fr auto;align-items:center;">' +
+  "<div><span class=\"grade-code\">" + g.code.replace("Grade ", "Gr.") + "</span>" +
+  '<h1 class="mt-2" style="font-size:2.4rem;">' + g.designation + ' <span style="font-size:.5em;color:var(--titanium);font-family:var(--ff-mono);">' + g.uns + "</span></h1>" +
+  '<p class="lead mt-2" style="max-width:56ch;">' + g.apps_fa + "</p>" +
+  '<div class="hero-cta mt-3"><a class="btn magnetic ripple btn-gold " href="rfq.html">' + t("requestQuote") + ' <span class="arrow">→</span></a>' +
+  '<a class="btn magnetic ripple btn-outline-light " href="grades.html">' + t("backToList") + "</a></div></div>" +
+  '<div class="density-ring">' + ring + "</div>" +
+  "</div></div></section>" +
+
+  '<section data-aos="fade-up" class="section" style="padding-top:44px;"><div class="wrap">' +
+  '<div class="grid-2" style="gap:44px;align-items:start;">' +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">داده‌های مکانیکی</span><span class="ph-tag">' + g.type + "</span></div><div class=\"plate-body\">" +
+    '<div class="plate-row"><span class="pr-key" data-i18n="density">چگالی</span><span class="pr-val">' + g.density + " g/cm³</span></div>" +
+    '<div class="plate-row"><span class="pr-key" data-i18n="tensile">کشش نهایی</span><span class="pr-val">≥ ' + g.uts + " MPa</span></div>" +
+    '<div class="plate-row"><span class="pr-key" data-i18n="yield">حداکثر تناسل</span><span class="pr-val">≥ ' + g.ys + " MPa</span></div>" +
+    '<div class="plate-row"><span class="pr-key" data-i18n="elongation">شکست‌پذیری</span><span class="pr-val">≥ ' + g.elong + " %</span></div>" +
+    '<div class="plate-row"><span class="pr-key">فرآیند حرارتی</span><span class="pr-val">' + g.heat + "</span></div>" +
+    "</div></div>" +
+
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">ترکیب شیمیایی</span><span class="ph-tag">' + g.id + "</span></div><div class=\"plate-body\">" +
+    '<div class="plate-row"><span class="pr-key" data-i18n="composition">ترکیب شیمیایی</span><span class="pr-val">' + g.composition + "</span></div>" +
+    '<div class="plate-row"><span class="pr-key">نوع</span><span class="pr-val">' + g.type + "</span></div>" +
+    '<div class="plate-row"><span class="pr-key">UNS</span><span class="pr-val">' + g.uns + "</span></div>" +
+    "</div></div></div>" +
+
+  '<div class="mt-4"><h3>' + t("applications") + "</h3><div class=\"grid-2 mt-2\">" +
+  '<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;"><p style="font-size:.95rem;">' + g.apps_en + "</p></div></div>" +
+  '<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;"><p style="font-size:.95rem;">' + g.apps_fa + "</p></div></div>" +
+  "</div></div>" +
+
+  '<div class="grid-3 mt-4">' +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("governingStandard") + '</span><span class="ph-tag">' + g.stds.length + "</span></div><div class=\"plate-body\">" +
+    g.stds.map(function(s){ return '<a class="plate-row" style="color:inherit;" href="standards.html"><span class="pr-key">' + s + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>"; }).join("") +
+    "</div></div>" +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">PRICE</span><span class="ph-tag">INDICATOR</span></div><div class="plate-body" style="padding:16px;">' +
+    (g.price ? '<p style="font-size:1.3rem;font-weight:700;color:var(--navy);font-family:var(--ff-mono);">' + g.price + "</p><p style=\"font-size:.8rem;color:var(--steel);\">China FOB 2026 reference band</p>" : '<p style="color:var(--steel);font-size:.9rem;">—</p>') +
+    "</div></div>" +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">وضعیت داده‌ها</span><span class="ph-tag">REF</span></div><div class="plate-body" style="padding:16px;">' +
+    '<p style="font-size:.82rem;color:var(--txt-soft);">مقادیر مرجع منتشره استاندارد (حداقل/معمول). این صفحه تضمین مواد یا موجودی نیست؛ برای تعهد قطعی با تیم فنی تماس بگیرید.</p>' +
+    "</div></div></div>" +
+  "</div>" +
+
+  '<div class="mt-4"><h3>' + t("related") + ' — ' + t("products") + "</h3><div class=\"card-grid mt-2\">" + productLinks + "</div></div>" +
+
+  (relatedInd.length ? '<div class="mt-4"><h3>' + t("exploreIndustries") + "</h3><div class=\"flex gap-2 mt-2\" style=\"flex-wrap:wrap;\">" +
+    relatedInd.map(function(i){ return '<a class="btn magnetic ripple btn-outline btn-sm" href="industry.html?id=' + i.id + '">' + i.icon + " " + i.name + "</a>"; }).join("") + "</div></div>" : "") +
+  priceBlock +
+  "</div></section>";
+
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+})();
+</script>
+</body>
+</html>

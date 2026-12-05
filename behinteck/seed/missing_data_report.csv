@@ -1,0 +1,8 @@
+﻿report_id,file,entity,field,value,reason,status,notes
+M-001,seed_grades.csv,GRD-001..GRD-009,heat_treatment_condition,—,Per-grade heat treatment condition table not populated,pending_verification,Requires certified mill datasheets
+M-002,seed_grades.csv,GRD-001..GRD-009,hardness_hrb_hv,—,Hardness values not populated,pending_verification,Requires certified mill datasheets
+M-003,seed_grades.csv,GRD-001..GRD-009,corrosion_data_specific_media,—,Media-specific corrosion rates not populated,pending_verification,Requires per-medium test data
+M-004,seed_products.csv,PRD-001..PRD-013,certified_inventory,—,No inventory data — catalogue is a technical reference,not_applicable,"BEHINTECK policy: reference catalogue, not inventory declaration"
+M-005,seed_products.csv,PRD-010 (Billet),pricing,—,Semi-finished billet pricing not offered,not_applicable,Made-to-order semi-finished material
+M-006,seed_standards.csv,STD-001..STD-008,clause_level_requirements,—,Full clause text not reproduced (proprietary standards),not_applicable,Standards referenced by code only; full text must be licensed from ASTM
+M-007,seed_industries.csv,IND-001..IND-008,case_studies,—,Industry case studies not yet populated,pending_verification,Content to be added to industry pages

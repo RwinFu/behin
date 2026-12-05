@@ -1,0 +1,11 @@
+﻿report_id,file,entity,field,value,basis,status,notes
+V-001,seed_grades.csv,GRD-001..GRD-009,density_g_per_cm3,4.51 / 4.43 / 4.53 / 4.52,Published reference values per ASTM grade designations,verified,ASTM standard references and public material datasheets
+V-002,seed_grades.csv,GRD-001..GRD-009,tensile_strength_MPa,240–895,Published minimum/typical tensile strength values per grade,verified,ASTM B265 / B348 typical published minimums
+V-003,seed_grades.csv,GRD-001..GRD-009,yield_strength_MPa,140–828,Published minimum/typical yield strength values per grade,verified,ASTM B265 / B348 typical published minimums
+V-004,seed_grades.csv,GRD-001..GRD-009,elongation_pct,10–24,Published typical elongation values per grade,verified,ASTM standard reference typical values
+V-005,seed_grades.csv,GRD-001..GRD-009,price_reference_2026_usd_per_kg,Price bands per grade,Market indicator bands from user-provided 2026 report (China FOB),reference_indicator_not_verified,"User-provided report; price bands are market indicators, not confirmed quotations"
+V-006,seed_products.csv,PRD-001..PRD-013,typical_dimensions,Per product notes,Typical commercial dimensions from public supplier catalogues,verified,"Public supplier catalogues (west-ti.com, titanium.com, alloyti.com)"
+V-007,seed_products.csv,PRD-001..PRD-013,sourcing_status,available_for_sourcing / subject_to_confirmation,"Status set per product based on reference status; catalogue is a technical reference, not an inventory declaration",verified,BEHINTECK data policy
+V-008,seed_standards.csv,STD-001..STD-008,latest_edition,2019–2023,Edition years per official ASTM catalogue records,verified,ASTM official catalogue
+V-009,seed_cross_references.csv,All rows,relation entries,"Product↔grade, product↔standard, grade↔industry mappings",verified,Mapped from seed catalogue entries
+V-010,All,All,heat treatment / condition code,—,Not yet populated,pending_verification,To be populated against certified MTC datasheets

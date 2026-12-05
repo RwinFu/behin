@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گریدهای تیتانیوم | BEHINTECK — Titanium Grades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+
+<section class="page-head">
+
+  <div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+    <div class="float-shape fs-2" style="top:10%;right:8%;" data-depth="0.4"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(255,255,255,.06)" stroke="rgba(201,162,39,.6)" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9A227" font-weight="700">Ti</text></svg></div>
+    <div class="float-shape fs-3" style="bottom:14%;left:5%;" data-depth="0.6"><svg width="54" height="54" viewBox="0 0 54 54"><rect x="7" y="7" width="40" height="40" rx="4" fill="none" stroke="rgba(174,184,194,.5)" stroke-width="1.5"/><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"/></svg></div>
+    <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2;">
+    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="grades">گریدها</span></div>
+    <h1>گریدهای تیتانیوم</h1>
+    <p class="lead">۹ گرید مرجع تیتانیوم — ترکیب شیمیایی، خواص مکانیکی، کاربرد و استانداردهای مرتبط. داده‌های فنی بر اساس مقادیر مرجع منتشره استانداردهای ASTM.</p>
+  </div>
+</section>
+
+<section data-aos="fade-up" class="section" style="padding-top:40px;">
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"/></svg>
+        <input class="field-input" id="fSearch" type="text" data-i18n-ph="search">
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select class="select" id="fType">
+          <option value="all" data-i18n="all">همه</option>
+          <option value="C.P.">Commercially Pure (C.P.)</option>
+          <option value="α+β">Alpha-Beta (α+β)</option>
+        </select>
+      </div>
+    </div>
+    <div class="card-grid stagger" id="gradeGrid" data-aos="fade-up"></div>
+    <div class="center mt-3" id="noResults" style="display:none;">
+      <p class="eyebrow" style="justify-content:center;" data-i18n="noResults">موردی یافت نشد. لطفاً فیلترها را تغییر دهید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2026 PRICE REFERENCE TABLE ============ -->
+<section data-aos="fade-up" class="section navy" style="padding:70px 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#C9A227;">Market 2026 · نرخ مرجع بازار</span>
+      <h2 class="mt-2">جدول مرجع قیمت گریدهای تیتانیوم (۲۰۲۶)</h2>
+      <p class="lead" style="color:var(--txt-inv-mute);">بازه‌های قیمتی مرجع با واکس FOB چین برای سال ۲۰۲۶ — شاخص‌های market research، **نه قیمت قطعی**. قیمت نهایی بر اساس استعلام، گرید، شکل محصول و شرایط بازار تأیید می‌شود.</p>
+    </div>
+    <div class="ttable-scroll" data-aos="fade-up">
+      <table class="ttable" id="priceTable">
+        <thead><tr>
+          <th>گرید / آلیاژ</th><th>نام فنی</th><th>کاربرد اصلی</th>
+          <th>بازه مرجع ۲۰۲۶</th><th>استاندارد پرکاربرد</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="mt-3" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);">منبع: تحلیل بازار ۲۰۲۶ · مقادیر مرجع، صحت‌سنجش با ASTM · هدف راهنمایی مهندسی است.</p>
+  </div>
+</section>
+
+<!-- ============ SPECIALTY ALLOYS ============ -->
+<section data-aos="fade-up" class="section" style="padding:70px 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Specialty Alloys · آلیاژهای ویژه</span>
+      <h2 class="mt-2">آلیاژهای ویژه و آلیاژهای هوافضایی / پزشکی</h2>
+      <p class="lead">به‌علاوه‌ی ۹ گرید مرجع اصلی، خانواده‌ی وسیعی از آلیاژهای ویژه وجود دارد که کاربردهای خاص (هوافضای دماهای بالا، ایمپلنتی، حافظه‌دار) را پوشش می‌دهند. هر آلیاژ به‌صورت مستقل با استاندارد مخصوص خود بررسی شده است.</p>
+    </div>
+    <div class="card-grid stagger" id="alloyGrid" data-aos="fade-up"></div>
+  </div>
+</section>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="footer-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK;
+  var grid = document.getElementById("gradeGrid");
+
+  function ringSVG(color, pct) {
+    var R = 54, C = 2 * Math.PI * R;
+    return '<svg width="130" height="130" viewBox="0 0 130 130">' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="rgba(174,184,194,.25)" stroke-width="9"/>' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="' + color + '" stroke-width="9" stroke-dasharray="' + (C * pct / 100) + " " + C +
+      '" transform="rotate(-90 65 65)" stroke-linecap="round"/>' +
+      '<text x="65" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#173454">' + pct + "%</text>" +
+      '<text x="65" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#697784">DENSITY</text></svg>';
+  }
+
+  function card(g) {
+    var utsPct = Math.min(100, Math.round((g.uts / 895) * 100));
+    return '<article class="card" style="cursor:pointer;" onclick="location.href=\'grade.html?id=' + g.id + '\'">' +
+      '<div class="card-body" style="padding:26px;gap:16px;">' +
+      '<div class="flex justify-between align-center"><h3 class="card-title">' + g.code + "</h3>" +
+      '<span class="card-index">' + g.uns + "</span></div>" +
+      '<p class="card-desc" style="font-size:.92rem;">' + g.designation + "<br><span style=\"color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;\">" + g.type + "</span></p>" +
+      '<div class="flex gap-2 align-center" style="gap:18px;flex-wrap:wrap;">' +
+      '<div style="text-align:center;">' + ringSVG(g.color, utsPct) + "</div>" +
+      '<div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem;">' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">UTS</span><b>≥ ' + g.uts + ' MPa</b></div>' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">YS</span><b>≥ ' + g.ys + ' MPa</b></div>' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">ρ</span><b>' + g.density + ' g/cm³</b></div>' +
+      "</div></div>" +
+      '<p class="card-desc" style="font-size:.85rem;border-top:1px solid var(--line);padding-top:12px;">' + g.apps_fa + "</p>" +
+      '<div class="card-foot"><span class="card-meta">' + g.stds.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("") + "</span>" +
+      '<span style="color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;">' + t("viewDetail") + " →</span></div>" +
+      "</div></article>";
+  }
+
+  function render() {
+    var q = document.getElementById("fSearch").value.trim().toLowerCase();
+    var ty = document.getElementById("fType").value;
+    grid.innerHTML = "";
+    var shown = 0;
+    D.grades.forEach(function(g){
+      var ok = (!q || (g.code + " " + g.designation + " " + g.apps_en + " " + g.uns).toLowerCase().indexOf(q) >= 0)
+        && (ty === "all" || (ty === "C.P." ? g.type.indexOf("C.P.") >= 0 : g.type.indexOf("α+β") >= 0));
+      if (ok) { grid.insertAdjacentHTML("beforeend", card(g)); shown++; }
+    });
+    grid.style.display = shown ? "grid" : "none";
+    document.getElementById("noResults").style.display = shown ? "none" : "block";
+  }
+  document.getElementById("fSearch").addEventListener("input", render);
+  document.getElementById("fType").addEventListener("change", render);
+  render();
+
+  // ---- 2026 price reference table ----
+  (function () {
+    var body = document.querySelector("#priceTable tbody");
+    if (!body || !D.grade_pricing) return;
+    body.innerHTML = D.grade_pricing.map(function (p) {
+      return "<tr><td><b>" + p.grade + "</b></td><td>" + p.tech + "</td><td>" + p.apps +
+        "</td><td style=\"color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;\">" + p.price +
+        "</td><td>" + p.std + "</td></tr>";
+    }).join("");
+  })();
+
+  // ---- specialty alloys grid ----
+  (function () {
+    var grid = document.getElementById("alloyGrid");
+    if (!grid || !D.alloys) return;
+    grid.innerHTML = D.alloys.map(function (a) {
+      return '<article class="card mesh-card">' +
+        '<div class="card-body" style="padding:24px;gap:12px;">' +
+        '<div class="flex justify-between align-center"><h3 class="card-title">' + a.name +
+        '</h3><span class="card-index">' + (a.uns || "—") + "</span></div>" +
+        '<p class="card-desc" style="font-size:.9rem;">' + (a.designation || a.family) +
+        '<br><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">' +
+        (a.family || "") + "</span></p>" +
+        '<p class="card-desc" style="font-size:.85rem;">' + a.characteristics + "</p>" +
+        '<div class="card-foot"><span class="card-meta">' +
+        '<span class="chip">' + (a.fa || a.name) + "</span></span></div>" +
+        "</div></article>";
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>
