@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دیتابیس تأمین‌کنندگان | BEHINTECK — Suppliers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+
+<section class="page-head">
+
+  <div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+    <div class="float-shape fs-2" style="top:10%;right:8%;" data-depth="0.4"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(255,255,255,.06)" stroke="rgba(201,162,39,.6)" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9A227" font-weight="700">Ti</text></svg></div>
+    <div class="float-shape fs-3" style="bottom:14%;left:5%;" data-depth="0.6"><svg width="54" height="54" viewBox="0 0 54 54"><rect x="7" y="7" width="40" height="40" rx="4" fill="none" stroke="rgba(174,184,194,.5)" stroke-width="1.5"/><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"/></svg></div>
+    <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2;">
+    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="suppliers">تامین‌کنندگان</span></div>
+    <h1>دیتابیس کامل ۱۰۸ تأمین‌کننده تیتانیوم</h1>
+    <p class="lead">دیتابیس راستی‌آزمایی‌شده تأمین‌کنندگان، انبارداران و فروشندگان تیتانیوم در  ۱۹ کشور — با کشور، شهر، نام شرکت، نقش در زنجیره، تلفن، ایمیل، وب‌سایت و محصولات/گریدهای ارائه‌شده.</p>
+    <div class="hero-specs" style="margin-top:36px;">
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">108<small> SUPP</small></div><div class="hs-label">تامین‌کننده تأییدشده</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">19<small> CNT</small></div><div class="hs-label">کشور در دیتابیس</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">16<small> IR</small></div><div class="hs-label">تامین‌کننده ایران</div></div>
+      <div class="hero-spec" data-aos="fade-up"><div class="hs-num">28<small> EU</small></div><div class="hs-label">انباردار اروپا</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-aos="fade-up" class="section" style="padding-top:40px;">
+  <div class="wrap">
+    <div class="filter-bar" style="flex-wrap:wrap;">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"/></svg>
+        <input class="field-input" id="fSearch" type="text" data-i18n-ph="search">
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <label>منطقه</label>
+        <select class="select" id="fRegion">
+          <option value="all" data-i18n="all">همه</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>کشور</label>
+        <select class="select" id="fCountry">
+          <option value="all" data-i18n="all">همه</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>تخصص محصول</label>
+        <select class="select" id="fProd">
+          <option value="all" data-i18n="all">همه</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex justify-between align-center mb-3" style="flex-wrap:wrap;gap:12px;">
+      <p class="eyebrow" id="resultCount" style="color:var(--steel);"></p>
+      <div class="flex gap-2" style="gap:10px;">
+        <span class="form-note">تغییر فیلترها، دیتابیس را به‌صورت لحظه‌ای فیلتر می‌کند.</span>
+      </div>
+    </div>
+
+    <div class="ttable-scroll" data-aos="fade-up">
+      <table class="ttable">
+        <thead><tr>
+          <th>#</th><th>کشور / شهر</th><th>نام تأمین‌کننده</th><th>نقش در زنجیره</th>
+          <th>تلفن</th><th>ایمیل</th><th>وب‌سایت</th><th>محصولات / گریدهای تیتانیوم</th>
+        </tr></thead>
+        <tbody id="supBody"></tbody>
+      </table>
+    </div>
+    <div class="center mt-3" id="noResults" style="display:none;">
+      <p class="eyebrow" style="justify-content:center;" data-i18n="noResults">موردی یافت نشد. لطفاً فیلترها را تغییر دهید.</p>
+    </div>
+  </div>
+</section>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="footer-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var D = window.BEHINTECK;
+  var body = document.getElementById("supBody");
+  var S = D.suppliers;
+
+  var regions = [], countries = [], prods = [];
+  S.forEach(function(s){
+    if (regions.indexOf(s.region) < 0) regions.push(s.region);
+    if (countries.indexOf(s.country) < 0) countries.push(s.country);
+    var words = ["میلگرد","ورق","صفحه","لوله","پيپ","پیچ","سیم","پودر","آند","اسفنج","شمش","فورج","Medical","ELI","Fastener","CNC","MMO","Anode","Sponge","Ingot","Bar","Sheet","Plate","Tube","Pipe","Wire","Powder","3D","F136"];
+    words.forEach(function(w){
+      if (s.products && s.products.indexOf(w) >= 0 && prods.indexOf(w) < 0) prods.push(w);
+    });
+  });
+
+  function fill(el, arr) {
+    arr.forEach(function(v){
+      var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o);
+    });
+  }
+  fill(document.getElementById("fRegion"), regions);
+  fill(document.getElementById("fCountry"), countries);
+  fill(document.getElementById("fProd"), prods);
+
+  function emailHtml(s) {
+    if (!s.email) return "—";
+    var emails = s.email.split("|").map(function(e){ return e.trim(); });
+    return emails.slice(0,2).map(function(e){ return '<a href="mailto:' + e.replace(/\s/g,"") + '" style="color:var(--navy);font-weight:600;">' + e + "</a>"; }).join("<br>");
+  }
+  function webHtml(s) {
+    if (!s.website) return "—";
+    var w = s.website.replace(/^https?:\/\//,"").replace(/^www\./,"");
+    return '<a href="' + s.website + '" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;">' + w + "</a>";
+  }
+
+  function render() {
+    var q = document.getElementById("fSearch").value.trim().toLowerCase();
+    var r = document.getElementById("fRegion").value;
+    var c = document.getElementById("fCountry").value;
+    var p = document.getElementById("fProd").value;
+    body.innerHTML = "";
+    var shown = 0;
+    S.forEach(function(s, idx){
+      var hay = (s.name + " " + s.city + " " + s.country + " " + s.role + " " + s.products + " " + s.website).toLowerCase();
+      var ok = (!q || hay.indexOf(q) >= 0)
+        && (r === "all" || s.region === r)
+        && (c === "all" || s.country === c)
+        && (p === "all" || (s.products || "").indexOf(p) >= 0);
+      if (ok) {
+        shown++;
+        body.insertAdjacentHTML("beforeend",
+          '<tr><td style="font-family:var(--ff-mono);color:var(--steel);">' + s.id + "</td>" +
+          '<td><b>' + s.country + '</b><br><span style="color:var(--steel);font-size:.85rem;">' + s.city + "</span></td>" +
+          "<td><b>" + s.name + "</b></td>" +
+          '<td style="font-size:.85rem;color:var(--txt-soft);">' + s.role + "</td>" +
+          '<td style="font-size:.85rem;font-family:var(--ff-mono);">' + (s.phone || "—") + "</td>" +
+          '<td style="font-size:.85rem;">' + emailHtml(s) + "</td>" +
+          '<td style="font-size:.85rem;">' + webHtml(s) + "</td>" +
+          '<td style="font-size:.82rem;color:var(--txt-soft);max-width:280px;">' + (s.products || "—") + "</td></tr>");
+      }
+    });
+    document.getElementById("resultCount").textContent = "نتایج: " + shown + " / " + S.length + " تأمین‌کننده";
+    document.getElementById("noResults").style.display = shown ? "none" : "block";
+  }
+  ["fSearch","fRegion","fCountry","fProd"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

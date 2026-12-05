@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استانداردهای ASTM | BEHINTECK — Standards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+
+<section class="page-head">
+
+  <div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+    <div class="float-shape fs-2" style="top:10%;right:8%;" data-depth="0.4"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="rgba(255,255,255,.06)" stroke="rgba(201,162,39,.6)" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9A227" font-weight="700">Ti</text></svg></div>
+    <div class="float-shape fs-3" style="bottom:14%;left:5%;" data-depth="0.6"><svg width="54" height="54" viewBox="0 0 54 54"><rect x="7" y="7" width="40" height="40" rx="4" fill="none" stroke="rgba(174,184,194,.5)" stroke-width="1.5"/><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"/></svg></div>
+    <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2;">
+    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="standards">استانداردها</span></div>
+    <h1>استانداردهای ASTM مرجع</h1>
+    <p class="lead">۸ استاندارد فنی ASTM که تولید و بازرسی محصولات تیتانیوم را حکم‌رانی می‌کنند — با حیطه ارائه، نسخه‌آخر و محصولات قابل‌اجرا.</p>
+  </div>
+</section>
+
+<section data-aos="fade-up" class="section" style="padding-top:40px;">
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"/></svg>
+        <input class="field-input" id="fSearch" type="text" data-i18n-ph="search">
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <label>Edition</label>
+        <select class="select" id="fEd">
+          <option value="all" data-i18n="all">همه</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2" id="stdGrid" style="gap:22px;"></div>
+    <div class="center mt-3" id="noResults" style="display:none;">
+      <p class="eyebrow" style="justify-content:center;" data-i18n="noResults">موردی یافت نشد. لطفاً فیلترها را تغییر دهید.</p>
+    </div>
+  </div>
+</section>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="footer-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
+  var grid = document.getElementById("stdGrid");
+
+  // Merge existing standards with the master database (26 total)
+  var ALL = D.standards.slice();
+  var have = {}; ALL.forEach(function(s){ have[s.code] = true; });
+  if (D.standards_master) {
+    D.standards_master.forEach(function(s) {
+      if (have[s.code]) return;
+      have[s.code] = true;
+      ALL.push({ id: "STD-" + s.code, code: s.code, title: s.title, scope: s.scope,
+        edition: s.edition || "—", publisher: s.publisher, url: s.url, fa: s.fa, products: [] });
+    });
+  }
+  var eds = [];
+  ALL.forEach(function(s){ if (eds.indexOf(s.edition) < 0 && s.edition && s.edition !== "—") eds.push(s.edition); });
+  eds.sort().reverse().forEach(function(e){
+    var o = document.createElement("option"); o.value = e; o.textContent = e;
+    document.getElementById("fEd").appendChild(o);
+  });
+
+  function card(s) {
+    var prods = s.products.map(function(id){ return H.find("products", id); }).filter(Boolean);
+    return '<article class="card" style="cursor:pointer;" onclick="location.href=\'standard.html?id=' + s.id + '\'">' +
+      '<div class="card-body" style="padding:26px;gap:14px;">' +
+      '<div class="flex justify-between align-center"><span class="card-index">' + s.code + ' · ' + s.edition + "</span>" +
+      '<span class="card-badge" style="position:static;">ASTM</span></div>' +
+      '<h3 class="card-title">' + s.code + "</h3>" +
+      '<p class="card-desc">' + s.title + "</p>" +
+      '<p class="card-desc" style="font-size:.85rem;">' + s.scope + "</p>" +
+      '<div class="card-meta">' + prods.map(function(p){ return '<span class="chip">' + p.name + "</span>"; }).join("") + "</div>" +
+      '<div class="card-foot"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;">' + t("viewDetail") + " →</span></div>" +
+      "</div></article>";
+  }
+
+  function render() {
+    var q = document.getElementById("fSearch").value.trim().toLowerCase();
+    var e = document.getElementById("fEd").value;
+    grid.innerHTML = "";
+    var shown = 0;
+    ALL.forEach(function(s){
+      var ok = (!q || (s.code + " " + s.title + " " + s.scope).toLowerCase().indexOf(q) >= 0)
+        && (e === "all" || s.edition === e);
+      if (ok) { grid.insertAdjacentHTML("beforeend", card(s)); shown++; }
+    });
+    grid.style.display = shown ? "grid" : "none";
+    document.getElementById("noResults").style.display = shown ? "none" : "block";
+  }
+  document.getElementById("fSearch").addEventListener("input", render);
+  document.getElementById("fEd").addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>
