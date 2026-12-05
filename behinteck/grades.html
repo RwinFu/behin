@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>گریدهای تیتانیوم | BEHINTECK — Titanium Grades</title>
+<title data-i18n-title="gradesTitle">گریدهای تیتانیوم | BEHINTECK — Titanium Grades</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -26,9 +27,9 @@
     <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
   </div>
   <div class="wrap" style="position:relative;z-index:2;">
-    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="grades">گریدها</span></div>
-    <h1>گریدهای تیتانیوم</h1>
-    <p class="lead">۹ گرید مرجع تیتانیوم — ترکیب شیمیایی، خواص مکانیکی، کاربرد و استانداردهای مرتبط. داده‌های فنی بر اساس مقادیر مرجع منتشره استانداردهای ASTM.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="grades">گریدها</span></div>
+    <h1 data-i18n="grH1">گریدهای تیتانیوم</h1>
+    <pp data-i18n="grLead"> class="lead"</p>
   </div>
 </section>
 
@@ -60,20 +61,20 @@
 <section data-aos="fade-up" class="section navy" style="padding:70px 0;">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" style="color:#C9A227;">Market 2026 · نرخ مرجع بازار</span>
-      <h2 class="mt-2">جدول مرجع قیمت گریدهای تیتانیوم (۲۰۲۶)</h2>
-      <p class="lead" style="color:var(--txt-inv-mute);">بازه‌های قیمتی مرجع با واکس FOB چین برای سال ۲۰۲۶ — شاخص‌های market research، **نه قیمت قطعی**. قیمت نهایی بر اساس استعلام، گرید، شکل محصول و شرایط بازار تأیید می‌شود.</p>
+      <span class="eyebrow" style="color:#C9A227;" data-i18n="grEyeMarket">Market 2026 · نرخ مرجع بازار</span>
+      <h2 class="mt-2" data-i18n="priceSecH2">جدول مرجع قیمت گریدهای تیتانیوم (۲۰۲۶)</h2>
+      <pp data-i18n="priceSecLead"> class="lead" style="color:var(--txt-inv-mute);"</p>
     </div>
     <div class="ttable-scroll" data-aos="fade-up">
       <table class="ttable" id="priceTable">
         <thead><tr>
-          <th>گرید / آلیاژ</th><th>نام فنی</th><th>کاربرد اصلی</th>
-          <th>بازه مرجع ۲۰۲۶</th><th>استاندارد پرکاربرد</th>
+          <th data-i18n="thGrade">گرید / آلیاژ</th><th data-i18n="thTechName">نام فنی</th><th data-i18n="thMainApp">کاربرد اصلی</th>
+          <th data-i18n="thRange">بازه مرجع ۲۰۲۶</th><th data-i18n="thStd">استاندارد پرکاربرد</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="mt-3" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);">منبع: تحلیل بازار ۲۰۲۶ · مقادیر مرجع، صحت‌سنجش با ASTM · هدف راهنمایی مهندسی است.</p>
+    <p class="mt-3" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);" data-i18n="priceSecNote">منبع: تحلیل بازار ۲۰۲۶ · مقادیر مرجع، صحت‌سنجش با ASTM · هدف راهنمایی مهندسی است.</p>
   </div>
 </section>
 
@@ -81,9 +82,9 @@
 <section data-aos="fade-up" class="section" style="padding:70px 0;">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Specialty Alloys · آلیاژهای ویژه</span>
-      <h2 class="mt-2">آلیاژهای ویژه و آلیاژهای هوافضایی / پزشکی</h2>
-      <p class="lead">به‌علاوه‌ی ۹ گرید مرجع اصلی، خانواده‌ی وسیعی از آلیاژهای ویژه وجود دارد که کاربردهای خاص (هوافضای دماهای بالا، ایمپلنتی، حافظه‌دار) را پوشش می‌دهند. هر آلیاژ به‌صورت مستقل با استاندارد مخصوص خود بررسی شده است.</p>
+      <span class="eyebrow" data-i18n="grEyeSpecial">Specialty Alloys · آلیاژهای ویژه</span>
+      <h2 class="mt-2" data-i18n="specSecH2">آلیاژهای ویژه و آلیاژهای هوافضایی / پزشکی</h2>
+      <pp data-i18n="specSecLead"> class="lead"</p>
     </div>
     <div class="card-grid stagger" id="alloyGrid" data-aos="fade-up"></div>
   </div>

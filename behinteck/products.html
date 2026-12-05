@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محصولات تیتانیوم | BEHINTECK — Titanium Products</title>
+<title data-i18n-title="productsTitle">محصولات تیتانیوم | BEHINTECK — Titanium Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -26,9 +27,9 @@
     <div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
   </div>
   <div class="wrap" style="position:relative;z-index:2;">
-    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="products">محصولات</span></div>
-    <h1>کاتالوگ محصولات تیتانیوم</h1>
-    <p class="lead"> ۱۳ شکل محصول با ساختار فنی مرجع — فیلتر بر اساس دسته، گرید، استاندارد و وضعیت عرضه. هر محصول با استاندارد غالب، گریدهای معمول و مشخصات فنی تکمیل شده است.</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="products">محصولات</span></div>
+    <h1 data-i18n="prodH1">کاتالوگ محصولات تیتانیوم</h1>
+    <pp data-i18n="prodLead"> class="lead"</p>
   </div>
 </section>
 
@@ -131,7 +132,7 @@
         && (g === "all" || p.grades.indexOf(g) >= 0);
       if (ok) { grid.insertAdjacentHTML("beforeend", card(p)); shown++; }
     });
-    document.getElementById("resultCount").textContent = "نتایج: " + shown + " / " + D.products.length + " محصول";
+    document.getElementById("resultCount").textContent = t("resultsPrefix") + shown + " / " + D.products.length + t("resultsSuffix");
     document.getElementById("noResults").style.display = shown ? "none" : "block";
     grid.style.display = shown ? "grid" : "none";
   }

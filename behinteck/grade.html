@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>گرید | BEHINTECK — Titanium Grade</title>
+<title data-i18n-title="gradeTitle">گرید | BEHINTECK — Titanium Grade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -32,7 +33,7 @@
   var app = document.getElementById("app");
 
   if (!g) {
-    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>موردی یافت نشد</h1><p class="lead mt-2"><a href="grades.html" style="color:var(--navy);font-weight:700;">بازگشت به لیست گریدها</a></p></div></section>';
+    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>' + t("notFound") + '</h1><p class="lead mt-2"><a href="grades.html" style="color:var(--navy);font-weight:700;">' + t("backToGrades") + '</a></p></div></section>';
     return;
   }
   document.title = g.code + " — " + g.designation + " | BEHINTECK";
@@ -54,12 +55,12 @@
   }).join("");
 
   var priceBlock = g.price
-    ? '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">شاخص قیمت · ۲۰۲۶</span><span class="ph-tag">چین FOB</span></div><div class="plate-body"><div class="plate-row"><span class="pr-key">بازه مرجع</span><span class="pr-val">' + g.price + '</span></div><div class="plate-row"><span class="pr-key">Status</span><span class="pr-val" style="color:var(--steel);">Indicator — not a confirmed quotation</span></div></div></div>'
-    : '<div class="alert" data-aos="fade-up">قیمت مرجع برای این گرید در گزارش منابع درج نشده است — برای استعلام دقیق با تیم فنی در تماس باشید.</div>';
+    ? '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("priceTag") + '</span><span class="ph-tag">' + t("fobTag") + '</span></div><div class="plate-body"><div class="plate-row"><span class="pr-key">' + t("refRange") + '</span><span class="pr-val">' + g.price + '</span></div><div class="plate-row"><span class="pr-key">Status</span><span class="pr-val" style="color:var(--steel);">Indicator — not a confirmed quotation</span></div></div></div>'
+    : '<div class="alert" data-aos="fade-up">' + t("priceAlert") + '</div>';
 
   app.innerHTML =
   '<section class="page-head" style="padding-bottom:52px;"><div class="wrap">' +
-  '<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><a href="grades.html">' + t("grades") + '</a><span>/</span><span>' + g.id + "</span></div>" +
+  '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="grades.html">' + t("grades") + '</a><span>/</span><span>' + g.id + "</span></div>" +
   '<div class="grade-hero" style="grid-template-columns:1fr auto;align-items:center;">' +
   "<div><span class=\"grade-code\">" + g.code.replace("Grade ", "Gr.") + "</span>" +
   '<h1 class="mt-2" style="font-size:2.4rem;">' + g.designation + ' <span style="font-size:.5em;color:var(--titanium);font-family:var(--ff-mono);">' + g.uns + "</span></h1>" +
@@ -71,17 +72,17 @@
 
   '<section data-aos="fade-up" class="section" style="padding-top:44px;"><div class="wrap">' +
   '<div class="grid-2" style="gap:44px;align-items:start;">' +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">داده‌های مکانیکی</span><span class="ph-tag">' + g.type + "</span></div><div class=\"plate-body\">" +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("mechTitle") + '</span><span class="ph-tag">' + g.type + "</span></div><div class=\"plate-body\">" +
     '<div class="plate-row"><span class="pr-key" data-i18n="density">چگالی</span><span class="pr-val">' + g.density + " g/cm³</span></div>" +
     '<div class="plate-row"><span class="pr-key" data-i18n="tensile">کشش نهایی</span><span class="pr-val">≥ ' + g.uts + " MPa</span></div>" +
     '<div class="plate-row"><span class="pr-key" data-i18n="yield">حداکثر تناسل</span><span class="pr-val">≥ ' + g.ys + " MPa</span></div>" +
     '<div class="plate-row"><span class="pr-key" data-i18n="elongation">شکست‌پذیری</span><span class="pr-val">≥ ' + g.elong + " %</span></div>" +
-    '<div class="plate-row"><span class="pr-key">فرآیند حرارتی</span><span class="pr-val">' + g.heat + "</span></div>" +
+    '<div class="plate-row"><span class="pr-key">' + t("heatKey") + '</span><span class="pr-val">' + g.heat + "</span></div>" +
     "</div></div>" +
 
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">ترکیب شیمیایی</span><span class="ph-tag">' + g.id + "</span></div><div class=\"plate-body\">" +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("chemTitle") + '</span><span class="ph-tag">' + g.id + "</span></div><div class=\"plate-body\">" +
     '<div class="plate-row"><span class="pr-key" data-i18n="composition">ترکیب شیمیایی</span><span class="pr-val">' + g.composition + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key">نوع</span><span class="pr-val">' + g.type + "</span></div>" +
+    '<div class="plate-row"><span class="pr-key">' + t("typeKey") + '</span><span class="pr-val">' + g.type + "</span></div>" +
     '<div class="plate-row"><span class="pr-key">UNS</span><span class="pr-val">' + g.uns + "</span></div>" +
     "</div></div></div>" +
 
@@ -97,8 +98,8 @@
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">PRICE</span><span class="ph-tag">INDICATOR</span></div><div class="plate-body" style="padding:16px;">' +
     (g.price ? '<p style="font-size:1.3rem;font-weight:700;color:var(--navy);font-family:var(--ff-mono);">' + g.price + "</p><p style=\"font-size:.8rem;color:var(--steel);\">China FOB 2026 reference band</p>" : '<p style="color:var(--steel);font-size:.9rem;">—</p>') +
     "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">وضعیت داده‌ها</span><span class="ph-tag">REF</span></div><div class="plate-body" style="padding:16px;">' +
-    '<p style="font-size:.82rem;color:var(--txt-soft);">مقادیر مرجع منتشره استاندارد (حداقل/معمول). این صفحه تضمین مواد یا موجودی نیست؛ برای تعهد قطعی با تیم فنی تماس بگیرید.</p>' +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("dataTitle") + '</span><span class="ph-tag">REF</span></div><div class="plate-body" style="padding:16px;">' +
+    '<p style="font-size:.82rem;color:var(--txt-soft);">' + t("dataNote") + '</p>' +
     "</div></div></div>" +
   "</div>" +
 

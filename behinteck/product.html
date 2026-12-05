@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محصول | BEHINTECK — Titanium Product</title>
+<title data-i18n-title="productTitle">محصول | BEHINTECK — Titanium Product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -32,7 +33,7 @@
   var app = document.getElementById("app");
 
   if (!p) {
-    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>مورد یافت نشد</h1><p class="lead mt-2">كد محصول معتبر نیست. <a href="products.html" style="color:var(--navy);font-weight:700;">بازگشت به کاتالوگ</a></p></div></section>';
+    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>' + t("notFound") + '</h1><p class="lead mt-2">' + t("productInvalid") + ' <a href="products.html" style="color:var(--navy);font-weight:700;">' + t("backToCatalog") + '</a></p></div></section>';
     return;
   }
   document.title = p.name + " | BEHINTECK";
@@ -47,7 +48,7 @@
       var al = (D.alloys||[]).filter(function(a){ return a.name.toLowerCase().indexOf(g.toLowerCase())>=0 || g.toLowerCase().indexOf(a.name.toLowerCase())>=0; })[0];
       return '<tr><td><span class="mono">' + g + "</span></td><td>" + (al?al.designation:g) + "</td>" +
         '<td style="font-family:var(--ff-mono);font-size:.85rem;">' + (al?al.uns:"—") + "</td>" +
-        '<td>' + (al?"خاص":"—") + '</td><td>—</td><td>' + (al?al.fa:g) + "</td></tr>";
+        '<td>' + (al?t("special"):"—") + '</td><td>—</td><td>' + (al?al.fa:g) + "</td></tr>";
     }
     return '<tr style="cursor:pointer;" onclick="location.href=\'grade.html?id=' + g + '\'">' +
       '<td><span class="mono">' + gd.code + "</span></td><td>" + gd.designation + "</td>" +
@@ -60,7 +61,7 @@
 
   app.innerHTML =
   '<section class="page-head" style="padding-bottom:56px;"><div class="wrap">' +
-  '<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><a href="products.html">' + t("products") + '</a><span>/</span><span>' + p.id + "</span></div>" +
+  '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="products.html">' + t("products") + '</a><span>/</span><span>' + p.id + "</span></div>" +
   '<h1>' + p.name + " <span style=\"font-size:.45em;color:var(--titanium);font-family:var(--ff-mono);letter-spacing:.1em;\">" + p.id + "</span></h1>" +
   '<p class="lead mt-2">' + p.desc_fa + "</p>" +
   "</div></section>" +
@@ -75,14 +76,14 @@
     '<div class="plate-row"><span class="pr-key" data-i18n="governingStandard">استاندارد غالب</span><span class="pr-val">' + p.std + "</span></div>" +
     "</div></div></div>" +
 
-    '<div><span class="eyebrow">مرجع فنی</span>' +
+    '<div><span class="eyebrow">' + t("refEyebrow") + '</span>' +
     '<h2 class="mt-2">' + p.name + " — " + t("specifications") + "</h2>" +
     '<p class="lead mt-2">' + p.desc_en + "</p>" +
     '<div class="mt-3" style="display:flex;gap:12px;flex-wrap:wrap;">' +
     '<a class="btn magnetic ripple btn-gold " href="rfq.html">' + t("requestQuote") + ' <span class="arrow">→</span></a>' +
     '<a class="btn magnetic ripple btn-outline " href="products.html">' + t("backToList") + "</a>" +
     "</div>" +
-    '<div class="alert mt-3"><strong>فهرست مرجع فنی:</strong> این صفحه جزء کاتالوگ مرجع فنی است و بیان‌کننده موجودی یا تضمین تأمین نیست. وضعیت عرضه پس از تأیید نهایی اعلام می‌شود.</div>' +
+    '<div class="alert mt-3">' + t("alertRef") + '</div>' +
     stdHtml +
     "</div></div>" +
 
@@ -93,22 +94,21 @@
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("technicalData") + '</span><span class="ph-tag">REF</span></div><div class="plate-body">' +
     '<div class="plate-row"><span class="pr-key">' + p.id + '</span><span class="pr-val">' + p.id + '</span></div>' +
     '<div class="plate-row"><span class="pr-key">' + t("category") + "</span><span class=\"pr-val\">" + p.cat + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key">' + t("grade") + "</span><span class=\"pr-val\">" + p.grades.length + " گرید</span></div>" +
+    '<div class="plate-row"><span class="pr-key">' + t("grade") + "</span><span class=\"pr-val\">" + p.grades.length + " " + t("gradesUnit") + "</span</div>" +
     '<div class="plate-row"><span class="pr-key">' + t("governingStandard") + '</span><span class="pr-val">' + p.std + "</span></div>" +
     "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("sourcingStatus") + '</span><span class="ph-tag">سياست</span></div><div class="plate-body">' +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("sourcingStatus") + '</span><span class="ph-tag">' + t("policyTag") + '</span></div><div class="plate-body">' +
     '<div class="plate-row"><span class="pr-key">' + t("status") + '</span><span class="pr-val">' + st + "</span></div>" +
     '<div class="plate-row"><span class="pr-key">MTC</span><span class="pr-val">EN 10204 3.1</span></div>' +
-    '<div class="plate-row"><span class="pr-key">تاییدسازی</span><span class="pr-val">PMI / XRF</span></div>' +
+    '<div class="plate-row"><span class="pr-key">' + t("verificationTag") + '</span><span class="pr-val">PMI / XRF</span></div>' +
     "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("related") + '</span><span class="ph-tag">لینک‌ها</span></div><div class="plate-body">' +
+    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("related") + '</span><span class="ph-tag">' + t("linksTag") + '</span></div><div class="plate-body">' +
     '<a class="plate-row" style="color:inherit;" href="grades.html"><span class="pr-key">' + t("grades") + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>" +
     '<a class="plate-row" style="color:inherit;" href="standards.html"><span class="pr-key">' + t("standards") + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>" +
     '<a class="plate-row" style="color:inherit;" href="rfq.html"><span class="pr-key">' + t("rfq") + '</span><span class="pr-val" style="color:var(--navy);">' + t("requestNow") + " →</span></a>" +
     "</div></div></div>" +
   "</div></section>";
 
-  window.BEHINTECK_I18N.t("x"); // ensure applyLang picks up data-i18n
   document.querySelectorAll("[data-i18n]").forEach(function(el){
     el.textContent = t(el.getAttribute("data-i18n"));
   });

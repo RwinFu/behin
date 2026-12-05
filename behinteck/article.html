@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> مقاله فنی | BEHINTECK — Technical Article</title>
+<title data-i18n-title="articleTitle"> مقاله فنی | BEHINTECK — Technical Article</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -34,7 +35,7 @@
   var app = document.getElementById("app");
 
   if (!a || !body) {
-    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>مقاله یافت نشد</h1><p class="lead mt-2"><a href="articles.html" style="color:var(--navy);font-weight:700;">بازگشت به مقالات</a></p></div></section>';
+    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>' + t("artNotFound") + '</h1><p class="lead mt-2"><a href="articles.html" style="color:var(--navy);font-weight:700;">' + t("backToArticles") + '</a></p></div></section>';
     return;
   }
   document.title = a.title + " | BEHINTECK";
@@ -46,7 +47,7 @@
 
   app.innerHTML =
   '<section class="page-head" style="padding-bottom:52px;"><div class="wrap">' +
-  '<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><a href="articles.html">' + t("articles") + "</a></div>" +
+  '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="articles.html">' + t("articles") + "</a></div>" +
   '<span class="card-badge" style="position:static;display:inline-block;">' + a.cat + "</span>" +
   '<h1 class="mt-2">' + a.title + '</h1>' +
   '<p class="lead mt-2" style="max-width:64ch;">' + a.excerpt + "</p>" +
@@ -58,7 +59,7 @@
     '<article class="article-body" id="articleBody"></article>' +
     '<aside style="position:sticky;top:100px;display:flex;flex-direction:column;gap:18px;">' +
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">NEXT STEP</span><span class="ph-tag">RFQ</span></div><div class="plate-body">' +
-    '<p style="font-size:.9rem;color:var(--txt-soft);margin-bottom:14px;">برای درخواست مواد مطابق با این مقاله، استعلام فنی خود را ارسال کنید.</p>' +
+    '<p style="font-size:.9rem;color:var(--txt-soft);margin-bottom:14px;">' + t("artRfqNote") + '</p>' +
     '<a class="btn magnetic ripple btn-gold btn-block" href="rfq.html">' + t("requestQuote") + ' <span class="arrow">→</span></a>' +
     "</div></div>" +
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("related") + '</span><span class="ph-tag">ART</span></div><div class="plate-body">' +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تماس با ما | BEHINTECK</title>
+<title data-i18n-title="contactTitle">تماس با ما | BEHINTECK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
@@ -13,6 +13,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("bh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -20,9 +21,9 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span data-i18n="contact">تماس با ما</span></div>
+    <div class="breadcrumb"><a href="index.html" data-i18n="home">خانه</a><span>/</span><span data-i18n="contact">تماس با ما</span></div>
     <h1 data-i18n="contact">تماس با ما</h1>
-    <p class="lead">برای استعلام قیمت، راهنمای فنی یا همکاری در زنجیره تأمین، با تیم فنی BEHINTECK در تماس باشید. پاسخ به تمام درخواست‌ها ظرف ۲۴ ساعت کاری.</p>
+    <pp data-i18n="ctLead"> class="lead"</p>
   </div>
 </section>
 
@@ -31,7 +32,7 @@
     <div class="grid-2" style="gap:48px;align-items:start;">
 
       <div class="plate" data-aos="fade-up">
-        <div class="plate-head"><span class="ph-title">فرم تماس</span><span class="ph-tag">REV 2026</span></div>
+        <div class="plate-head"><span class="ph-title" data-i18n="ctFormTitle">فرم تماس</span><span class="ph-tag">REV 2026</span></div>
         <div class="plate-body" style="padding:26px;">
           <form id="contactForm">
             <div class="form-grid">
@@ -39,19 +40,19 @@
               <div class="field"><label data-i18n="company">شرکت</label><input type="text"></div>
               <div class="field"><label data-i18n="email">ایمیل</label><input type="email" required></div>
               <div class="field"><label data-i18n="phone">تلفن / واتساپ</label><input type="text" required></div>
-              <div class="field full"><label>موضوع</label>
+              <div class="field full"><label data-i18n="ctSubject">موضوع</label>
                 <select class="select">
-                  <option>استعلام قیمت و خرید</option>
-                  <option>راهنمای فنی / انتخاب گرید</option>
-                  <option>همکاری در زنجیره تأمین</option>
-                  <option>دعم فنی و بازرسی</option>
-                  <option>سایر</option>
+                  <option data-i18n="ctOpt1">استعلام قیمت و خرید</option>
+                  <option data-i18n="ctOpt2">راهنمای فنی / انتخاب گرید</option>
+                  <option data-i18n="ctOpt3">همکاری در زنجیره تأمین</option>
+                  <option data-i18n="ctOpt4">دعم فنی و بازرسی</option>
+                  <option data-i18n="ctOpt5">سایر</option>
                 </select>
               </div>
               <div class="field full"><label data-i18n="message">پیام</label><textarea data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
             </div>
             <button class="btn btn-gold btn-block mt-3" type="button" data-i18n="submitRfq">ارسال پیام</button>
-            <p id="ctResult" style="display:none;color:#1E7A46;font-weight:600;margin-top:14px;font-family:var(--ff-mono);font-size:.9rem;">پیام شما با موفقیت ثبت شد. در اسرع وقت با شما تماس برقرار می‌شود.</p>
+            <p id="ctResult" data-i18n="ctSent" style="display:none;color:#1E7A46;font-weight:600;margin-top:14px;font-family:var(--ff-mono);font-size:.9rem;">پیام شما با موفقیت ثبت شد. در اسرع وقت با شما تماس برقرار می‌شود.</p>
           </form>
         </div>
       </div>
@@ -59,30 +60,30 @@
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="grid-2" style="gap:16px;">
           <div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
-            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">تلفن</div>
+            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;" data-i18n="ctTel">تلفن</div>
             <p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">+98 21 0000 0000</p>
-            <p style="font-size:.85rem;color:var(--txt-mute);">شنبه تا چهارشنبه · ۹:۰۰ تا ۱۸:۰۰</p>
+            <p style="font-size:.85rem;color:var(--txt-mute);" data-i18n="ctHours">شنبه تا چهارشنبه · ۹:۰۰ تا ۱۸:۰۰</p>
           </div></div>
           <div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
-            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">ایمیل</div>
+            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;" data-i18n="ctEmailL">ایمیل</div>
             <p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">rfq@behinteck.com</p>
-            <p style="font-size:.85rem;color:var(--txt-mute);">پاسخ  ۲۴ ساعته</p>
+            <p style="font-size:.85rem;color:var(--txt-mute);" data-i18n="ctResp">پاسخ  ۲۴ ساعته</p>
           </div></div>
           <div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
-            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">واتساپ</div>
+            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;" data-i18n="ctWaL">واتساپ</div>
             <p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">+98 912 000 0000</p>
-            <p style="font-size:.85rem;color:var(--txt-mute);">دعم فنی زنده</p>
+            <p style="font-size:.85rem;color:var(--txt-mute);" data-i18n="ctWa">دعم فنی زنده</p>
           </div></div>
           <div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
-            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">آدرس</div>
-            <p class="mt-2" style="font-size:.95rem;font-weight:600;">تهران، منطقه صنعتی<br><span style="font-weight:400;font-size:.85rem;color:var(--txt-mute);">دفتر فنی BEHINTECK</span></p>
+            <div class="fs-num" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;" data-i18n="ctAddrL">آدرس</div>
+            <pp data-i18n-html="ctAddr"> class="mt-2" style="font-size:.95rem;font-weight:600;"تهران، منطقه صنعتی</p>
           </div></div>
         </div>
 
         <div class="alert" data-aos="fade-up">
-          <span><strong>ترجیح می‌دهید استعلام بدهید؟</strong> به‌جای پیام عمومی، از فرم متمرکز درخواست استعلام استفاده کنید تا درخواست شما با بررسی فنی تخصصی تطابق داده شود.</span>
+          <span data-i18n-html="ctPrefer"><strong>ترجیح می‌دهید استعلام بدهید؟</strong> به‌جای پیام عمومی، از فرم متمرکز درخواست استعلام استفاده کنید تا درخواست شما با بررسی فنی تخصصی تطابق داده شود.</span>
         </div>
-        <a class="btn magnetic ripple btn-primary btn-block" href="rfq.html">رفتن به فرم استعلام <span class="arrow">→</span></a>
+        <a class="btn magnetic ripple btn-primary btn-block" href="rfq.html" data-i18n-html="ctGo">رفتن به فرم استعلام <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -99,7 +100,7 @@ document.getElementById("contactForm").addEventListener("click", function(e){
   if (e.target.matches('button[type="button"]')) {
     var r = document.getElementById("ctResult");
     r.style.display = "block";
-    e.target.textContent = " پیام ارسال شد ✓";
+    e.target.textContent = t("ctSentShort");
   }
 });
 </script>
