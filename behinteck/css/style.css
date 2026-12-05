@@ -1700,3 +1700,93 @@ html[data-theme="light"] #engineering .eyebrow { color: #E8C9CE; }
 .legal-body p { color: var(--steel); line-height: 1.9; margin-top: 10px; }
 
 [hidden] { display: none !important; }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE PASS — phones (≤860 / ≤640 / ≤560 / ≤420)
+   ========================================================================== */
+
+/* light theme: nav links inherited the dark-theme light color (invisible
+   on the white header and white mobile menu) */
+html[data-theme="light"] .main-nav a { color: var(--txt-soft); }
+
+/* RFQ form action row (back / continue / submit) */
+.form-actions {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: flex-end; align-items: center; margin-top: 26px;
+}
+
+/* tables scroll inside their card instead of overflowing the page */
+.ttable { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 640px) {
+  /* sticky bottom RFQ bar replaces the header CTA on phones */
+  .btn-rfq { display: none; }
+  /* back-to-top floats above the sticky RFQ bar */
+  .back-to-top { bottom: 66px; }
+}
+
+@media (max-width: 860px) {
+  /* 44px touch targets */
+  .lang-toggle { min-height: 44px; padding-inline: 14px; }
+  .menu-btn { width: 44px; height: 44px; }
+  .menu-btn span { top: 21px; }
+}
+
+@media (max-width: 560px) {
+  /* hero + page headers: tighter rhythm */
+  .hero { min-height: 540px; }
+  .hero-inner { padding: 96px 0 48px; }
+  .page-head { padding: 60px 0 48px; }
+  .section.tight { padding: 44px 0; }
+  .section-head { margin-bottom: 34px; }
+
+  /* single-column stacks */
+  .grid-4 { grid-template-columns: 1fr; }
+  .split-head { flex-direction: column; align-items: stretch; gap: 18px; }
+  .split-head .btn { align-self: flex-start; }
+  .hero-cta { flex-direction: column; gap: 12px; }
+  .hero-cta .btn { width: 100%; white-space: normal; text-align: center; }
+
+  /* buttons may wrap their label on narrow screens */
+  .btn { white-space: normal; }
+
+  /* cards & forms */
+  .p-4, .p-5 { padding: 20px; }
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .form-actions .btn { width: 100%; }
+
+  /* RFQ stepper: compact pills, connectors hidden when wrapped */
+  .rfq-steps { gap: 8px; }
+  .rfq-step { margin-inline-start: 0; padding: 10px 14px; font-size: .86rem; }
+  .rfq-step + .rfq-step::before { display: none; }
+
+  /* review grid + attachment rows */
+  .review-grid dd { overflow-wrap: anywhere; }
+  .file-row { padding: 12px 14px; }
+
+  /* CTA band + dropzone */
+  .cta-split { padding: 48px 0; }
+  .cta-action { width: 100%; }
+  .cta-action .btn { width: 100%; }
+  .dropzone { padding: 20px 14px; }
+}
+
+@media (max-width: 420px) {
+  /* keep header tools from overflowing on the smallest phones */
+  .site-header .brand-sub { display: none; }
+  .site-header .brand-name { font-size: 1rem; letter-spacing: .1em; }
+  .header-inner { gap: 10px; }
+  .sb-num { font-size: 1.9rem; }
+  .footer-bottom { font-size: 10px; }
+}
+
+/* grade hero sets grid-template-columns inline (JS) — force stack on phones */
+@media (max-width: 860px) {
+  .grade-hero[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 560px) {
+  /* larger tap targets for inline chips and file remove buttons */
+  .chip { padding: 8px 12px; font-size: 11px; }
+  .file-x { padding: 10px; font-size: 1.3rem; }
+}
