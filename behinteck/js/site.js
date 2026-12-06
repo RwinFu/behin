@@ -479,7 +479,8 @@
       crSk2: "طراحی رابط کاربری",
       crSk3: "مهندسی نرم‌افزار",
       crSk4: "داده‌های فنی",
-      crRepo: "مشاهده پروژه"
+      crMail: "ایمیل",
+      crWa: "واتساپ"
     },
     en: {
       products: "Products", standards: "Standards", grades: "Grades", industries: "Industries",
@@ -951,7 +952,8 @@
       crSk2: "UI Design",
       crSk3: "Software Engineering",
       crSk4: "Technical Data",
-      crRepo: "View Project"
+      crMail: "Email",
+      crWa: "WhatsApp"
     }
   };
 
@@ -1124,8 +1126,8 @@
         '<span class="chip" data-i18n="crSk4">داده‌های فنی</span>' +
         '</div>' +
         '<div class="cm-links">' +
-        '<a class="btn btn-primary btn-sm" href="https://github.com/RwinFu" target="_blank" rel="noopener noreferrer">GitHub \u2197</a>' +
-        '<a class="btn btn-outline btn-sm" href="https://github.com/RwinFu/behin" target="_blank" rel="noopener noreferrer"><span data-i18n="crRepo">مشاهده پروژه</span> <span class="arrow">\u2192</span></a>' +
+        '<a class="btn btn-primary btn-sm" href="mailto:aaliarvin8@gmail.com"><span data-i18n="crMail">ایمیل</span> <span class="arrow">\u2197</span></a>' +
+        '<a class="btn btn-outline btn-sm" href="https://wa.me/989190051635" target="_blank" rel="noopener noreferrer"><span data-i18n="crWa">واتساپ</span> <span class="arrow">\u2192</span></a>' +
         '</div></div>';
       document.body.appendChild(cm);
     }
