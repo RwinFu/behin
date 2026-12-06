@@ -471,7 +471,15 @@
       discLead: "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
       discS1p: "محتوای این وب‌سایت «به‌صورت همانند» ارائه می‌شود؛ BEHINTECK دقت، کامل بودن یا به‌روز بودن آن را تضمین نمی‌کند.",
       discS2p: "لینک‌های خارجی برای راحتی شماست؛ مسئولیت محتوای سایت‌های ثالث بر عهده صاحبان آن‌هاست.",
-      discS3p: "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید."
+      discS3p: "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید.",
+      ftMadeBy: "ساخته شده توسط",
+      crRole: "سازنده و توسعه‌دهنده پلتفرم BEHINTECK",
+      crBio: "طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین مواد.",
+      crSk1: "توسعه وب",
+      crSk2: "طراحی رابط کاربری",
+      crSk3: "مهندسی نرم‌افزار",
+      crSk4: "داده‌های فنی",
+      crRepo: "مشاهده پروژه"
     },
     en: {
       products: "Products", standards: "Standards", grades: "Grades", industries: "Industries",
@@ -935,7 +943,15 @@
       discLead: "Last updated: December 2025",
       discS1p: "This website is provided 'as is'; BEHINTECK does not warrant its accuracy, completeness or freshness.",
       discS2p: "External links are provided for convenience; the content of third-party sites is the responsibility of their owners.",
-      discS3p: "Use of the technical information on this site is at your own risk; seek specialized engineering advice for critical decisions."
+      discS3p: "Use of the technical information on this site is at your own risk; seek specialized engineering advice for critical decisions.",
+      ftMadeBy: "Made by",
+      crRole: "Creator & Developer of BEHINTECK",
+      crBio: "Designer and developer of B2B industrial websites focused on UX, technical data and materials supply chains.",
+      crSk1: "Web Development",
+      crSk2: "UI Design",
+      crSk3: "Software Engineering",
+      crSk4: "Technical Data",
+      crRepo: "View Project"
     }
   };
 
@@ -1043,6 +1059,7 @@
       '<a href="' + hp("privacy.html") + '">' + t("ftPrivacy") + '</a><i>\u00B7</i>' +
       '<a href="' + hp("terms.html") + '">' + t("ftTerms") + '</a><i>\u00B7</i>' +
       '<a href="' + hp("disclaimer.html") + '">' + t("ftDisclaimer") + '</a></span>' +
+      '<span class="fb-credit"><span data-i18n="ftMadeBy">ساخته شده توسط</span> <button type="button" class="fb-creator" id="creatorBtn">RwinFu</button></span>' +
       '<span>\u00A9 ' + yr + ' BEHINTECK. ' + t("ftRights") + '</span>' +
       '</div></div></footer>';
   }
@@ -1086,6 +1103,53 @@
       mr.textContent = t("getQuote");
       document.body.appendChild(mr);
     }
+
+    if (!document.getElementById("creatorModal")) {
+      var cm = document.createElement("div");
+      cm.className = "creator-modal";
+      cm.id = "creatorModal";
+      cm.hidden = true;
+      cm.innerHTML =
+        '<div class="cm-backdrop" data-cm-close></div>' +
+        '<div class="cm-card" role="dialog" aria-modal="true" aria-label="RwinFu">' +
+        '<button type="button" class="cm-close" data-cm-close aria-label="Close">\u00D7</button>' +
+        '<div class="cm-avatar" aria-hidden="true">R</div>' +
+        '<h3 class="cm-name">RwinFu</h3>' +
+        '<p class="cm-role" data-i18n="crRole">سازنده و توسعه‌دهنده پلتفرم BEHINTECK</p>' +
+        '<p class="cm-bio" data-i18n="crBio">طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین مواد.</p>' +
+        '<div class="cm-skills">' +
+        '<span class="chip" data-i18n="crSk1">توسعه وب</span>' +
+        '<span class="chip" data-i18n="crSk2">طراحی رابط کاربری</span>' +
+        '<span class="chip" data-i18n="crSk3">مهندسی نرم‌افزار</span>' +
+        '<span class="chip" data-i18n="crSk4">داده‌های فنی</span>' +
+        '</div>' +
+        '<div class="cm-links">' +
+        '<a class="btn btn-primary btn-sm" href="https://github.com/RwinFu" target="_blank" rel="noopener noreferrer">GitHub \u2197</a>' +
+        '<a class="btn btn-outline btn-sm" href="https://github.com/RwinFu/behin" target="_blank" rel="noopener noreferrer"><span data-i18n="crRepo">مشاهده پروژه</span> <span class="arrow">\u2192</span></a>' +
+        '</div></div>';
+      document.body.appendChild(cm);
+    }
+    var creatorBtn = document.getElementById("creatorBtn");
+    if (creatorBtn) creatorBtn.addEventListener("click", function () {
+      var m = document.getElementById("creatorModal");
+      if (!m) return;
+      m.hidden = false;
+      document.body.classList.add("modal-open");
+      var x = m.querySelector(".cm-close");
+      if (x) x.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-cm-close]")) {
+        var m = document.getElementById("creatorModal");
+        if (m) { m.hidden = true; document.body.classList.remove("modal-open"); }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var m = document.getElementById("creatorModal");
+        if (m && !m.hidden) { m.hidden = true; document.body.classList.remove("modal-open"); }
+      }
+    });
   }
 
   function applyLang() {
