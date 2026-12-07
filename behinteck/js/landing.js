@@ -144,17 +144,17 @@
         size / 2,
         size * 0.45,
       );
-      gradient.addColorStop(0, "#eef2f6");
-      gradient.addColorStop(0.55, "#e2e8ee");
-      gradient.addColorStop(0.7, "#b6c2ce");
-      gradient.addColorStop(0.78, "#d2dce5");
-      gradient.addColorStop(1, "#f7f9fb");
+      gradient.addColorStop(0, "#121a25");
+      gradient.addColorStop(0.55, "#1a2532");
+      gradient.addColorStop(0.7, "#303e4b");
+      gradient.addColorStop(0.78, "#111924");
+      gradient.addColorStop(1, "#0c131d");
       bg.beginPath();
       bg.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2);
       bg.fillStyle = gradient;
       bg.fill();
       [0.275, 0.294, 0.32, 0.375, 0.433, 0.443, 0.48].forEach(function (r, i) {
-        circle(bg, size * r, i % 2 ? "#52687e66" : "#52687e44");
+        circle(bg, size * r, i % 2 ? "#68778755" : "#aeb8c233");
       });
       for (var i = 0; i < 180; i++) {
         var a = (i / 180) * Math.PI * 2;
@@ -167,7 +167,7 @@
           size / 2 + Math.cos(a) * size * 0.44,
           size / 2 + Math.sin(a) * size * 0.44,
         );
-        bg.strokeStyle = "#52687e44";
+        bg.strokeStyle = "#aeb8c233";
         bg.stroke();
       }
     }
@@ -186,7 +186,7 @@
         ctx.beginPath();
         ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
         ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-        ctx.strokeStyle = major ? "#344f69" : medium ? "#526a80" : "#7d8fa0";
+        ctx.strokeStyle = major ? "#cbd4dd" : medium ? "#738391" : "#506171";
         ctx.lineWidth = major ? 1.5 : 1;
         ctx.stroke();
       }
@@ -198,7 +198,7 @@
         ctx.rotate(Math.PI / 2);
         ctx.font = "500 " + Math.max(8, size * 0.019) + "px monospace";
         ctx.textAlign = "center";
-        ctx.fillStyle = selected === i ? "#8b1e2b" : "#405a71";
+        ctx.fillStyle = selected === i ? "#e6b1b8" : "#9daab7";
         ctx.fillText(pad(i + 1) + " / " + p.cat.toUpperCase(), 0, 0);
         ctx.restore();
       });
@@ -396,7 +396,7 @@
       "http://www.w3.org/2000/svg",
       "polygon",
     );
-    aperture.setAttribute("fill", "#f4f7fa");
+    aperture.setAttribute("fill", "#080e16");
     aperture.setAttribute("stroke", "#8897a6");
     aperture.setAttribute("stroke-opacity", ".45");
     $("irisSvg").appendChild(aperture);
