@@ -44,7 +44,7 @@ The suite blocks remote font/CDN requests and checks:
 ## Implementation / review notes
 
 - Homepage replaces `behinteck/index.html`; other routes retain their existing theme and motion engine.
-- `landing.css` is homepage-scoped. The homepage intentionally uses the existing dark navy, titanium, and burgundy palette.
+- `landing.css` is homepage-scoped. The homepage uses a light white/silver palette with navy text and the existing burgundy accent. Product photos remain unchanged; the canvas dial and quality iris are rendered in light titanium tones.
 - `landing.js` consumes `data.js` and `BEHINTECK_RFQ`; there is no duplicate product database or separate cart storage.
 - Six hero products are PRD-001, 004, 006, 010, 011, and 012. Every catalog product opens its actual technical route.
 - Scroll is native CSS sticky, not wheel interception. Touch users can scroll vertically or drag horizontally. Short desktop windows and reduced-motion users get an unpinned explorer with the same product controls.

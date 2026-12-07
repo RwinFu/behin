@@ -446,3 +446,56 @@ test("tablet and laptop navigation does not overflow in either language", async 
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test("light theme covers page, dialogs, quote, form and footer in both languages", async () => {
+  const { context, page, errors } = await open({ reducedMotion: "reduce" });
+  for (const language of ["fa", "en"]) {
+    await lang(page, language);
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "light",
+    );
+    for (const selector of [
+      "body",
+      ".site-header",
+      ".al-bench",
+      ".al-consult",
+      ".site-footer",
+      "#consultEmail",
+      "#quoteToggle",
+    ]) {
+      const colors = await page.locator(selector).evaluate((el) => {
+        const c = getComputedStyle(el);
+        return { bg: c.backgroundColor, ink: c.color, scheme: c.colorScheme };
+      });
+      const rgb = colors.bg
+        .match(/[\d.]+/g)
+        .slice(0, 3)
+        .map(Number);
+      assert.ok(
+        Math.min(...rgb) >= 220,
+        `${selector}: light surface ${colors.bg}`,
+      );
+      assert.ok(
+        Math.max(
+          ...colors.ink
+            .match(/[\d.]+/g)
+            .slice(0, 3)
+            .map(Number),
+        ) < 150,
+        `${selector}: readable dark ink`,
+      );
+      if (selector === "#consultEmail") assert.equal(colors.scheme, "light");
+    }
+    await page.locator("#heroDetails").click();
+    assert.equal(
+      await page
+        .locator("#productDrawer")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(255, 255, 255)",
+    );
+    await page.keyboard.press("Escape");
+  }
+  assert.deepEqual(errors, []);
+  await context.close();
+});
