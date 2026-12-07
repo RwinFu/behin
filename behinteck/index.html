@@ -1,561 +1,176 @@
-<!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n-title="homeTitle">
-      BEHINTECK — تیتانیوم و آلیاژهای خاص
-    </title>
-    <meta
-      name="description"
-      data-i18n-content="homeDesc"
-      content="کاوش در محصولات تیتانیوم، مشخصات فنی و زنجیره تأمین BEHINTECK؛ از انتخاب گرید تا استعلام مهندسی‌شده."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/landing.css" />
-    <script defer src="js/data.js"></script>
-    <script defer src="js/site.js"></script>
-    <script defer src="js/landing.js"></script>
-  </head>
-  <body class="alloy-landing">
-    <a class="al-skip" href="#catalog" data-i18n="alSkip">رفتن به کاتالوگ</a>
-    <div id="header-slot"></div>
-    <main id="main">
-      <section
-        class="al-explorer"
-        id="explorer"
-        aria-labelledby="explorerTitle"
-      >
-        <div class="al-pin">
-          <div class="al-topline">
-            <span class="al-mono">BEHINTECK / MATERIAL EXPLORER</span
-            ><span data-i18n="alEdition">تیتانیوم · مجموعه صنعتی</span
-            ><span class="al-live"
-              ><i></i><span data-i18n="alSourcing">تأمین مهندسی‌شده</span></span
-            >
-          </div>
-          <div class="al-hero-grid">
-            <div class="al-hero-copy">
-              <p class="al-kicker">
-                <span class="al-square"></span
-                ><span data-i18n="alHeroEyebrow"
-                  >سبک‌تر. مقاوم‌تر. دقیق‌تر.</span
-                >
-              </p>
-              <h1 id="explorerTitle" data-i18n-html="alHeroTitle">
-                مهندسی،<br />از <em>ماده</em><br />آغاز می‌شود.
-              </h1>
-              <p class="al-lead" data-i18n="alHeroLead">
-                تیتانیوم و آلیاژهای خاص برای ایده‌هایی که باید در سخت‌ترین شرایط
-                دوام بیاورند. شکل را انتخاب کنید؛ مسیر تأمین را با هم می‌سازیم.
-              </p>
-              <a class="al-text-link" href="#catalog"
-                ><span data-i18n="alExploreAll">کاوش در تمام محصولات</span
-                ><span aria-hidden="true">↗</span></a
-              >
-              <div class="al-hero-note">
-                <span class="al-mono">Ti / 22</span
-                ><span data-i18n="alHeroNote"
-                  >نسبت استحکام به وزن بالا. امکان‌هایی فراتر از انتظار.</span
-                >
-              </div>
-            </div>
-            <div class="al-instrument">
-              <div
-                class="al-dial"
-                id="materialDial"
-                role="group"
-                tabindex="0"
-                aria-label="Material explorer"
-              >
-                <canvas id="discCanvas" aria-hidden="true"></canvas>
-                <canvas id="ringCanvas" aria-hidden="true"></canvas>
-                <div class="al-dial-photo" id="dialPhoto">
-                  <img
-                    id="heroProductImage"
-                    src="images/products/prd-001.jpg"
-                    alt="میلگرد تیتانیوم"
-                    fetchpriority="high"
-                    width="600"
-                    height="600"
-                  /><span class="al-reticle" aria-hidden="true"></span>
-                </div>
-                <span class="al-dial-axis al-axis-top" aria-hidden="true"
-                  >+</span
-                ><span class="al-dial-axis al-axis-bottom" aria-hidden="true"
-                  >+</span
-                >
-                <span class="al-dial-pointer" aria-hidden="true"></span>
-                <span class="al-orbit-label al-mono" id="orbitLabel"
-                  >ASTM B348</span
-                >
-                <span class="al-orbit-code al-mono" id="orbitCode"
-                  >01 / 06</span
-                >
-              </div>
-              <div class="al-accessory al-accessory-one">
-                <span class="al-mono">4.51</span
-                ><small data-i18n="alDensityNote"
-                  >g/cm³ · چگالی اسمی Ti خالص</small
-                >
-              </div>
-              <div class="al-accessory al-accessory-two">
-                <span class="al-mono">MTC 3.1</span
-                ><small data-i18n="alTrace">ردیابی و مستندات</small>
-              </div>
-            </div>
-          </div>
-          <div class="al-product-strip">
-            <div
-              class="al-active-product"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <span class="al-mono al-product-index" id="productIndex">01</span>
-              <div>
-                <span class="al-micro" id="heroProductCategory">میلگرد</span>
-                <h2 id="heroProductName">میلگرد تیتانیوم</h2>
-              </div>
-            </div>
-            <div class="al-product-meta">
-              <span class="al-mono" id="heroProductStd">ASTM B348</span
-              ><span class="al-mono" id="heroProductDims"
-                >3–300 mm dia · 3–6 m length</span
-              >
-            </div>
-            <button
-              class="al-button al-button-outline"
-              id="heroDetails"
-              type="button"
-            >
-              <span data-i18n="alInspect">بررسی مشخصات</span
-              ><span aria-hidden="true">↗</span>
-            </button>
-          </div>
-          <div class="al-explorer-nav">
-            <span class="al-scroll-hint"
-              ><span aria-hidden="true">↓</span
-              ><span data-i18n="alScrollHint"
-                >اسکرول برای کاوش · بکشید تا بچرخد</span
-              ></span
-            >
-            <div class="al-dial-controls">
-              <button
-                id="dialPrev"
-                type="button"
-                data-i18n-aria="alPrev"
-                aria-label="محصول قبلی"
-              >
-                ←
-              </button>
-              <div id="dialDots" class="al-dots" aria-label="Products"></div>
-              <button
-                id="dialNext"
-                type="button"
-                data-i18n-aria="alNext"
-                aria-label="محصول بعدی"
-              >
-                →
-              </button>
-            </div>
-            <a href="#bench" class="al-micro" data-i18n="alSkipExplorer"
-              >رفتن به بخش کیفیت ↘</a
-            >
-          </div>
-        </div>
-      </section>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n-title="homeTitle">BEHINTECK — تیتانیوم و آلیاژهای خاص | Titanium & Specialty Alloys</title>
+<meta name="description" data-i18n-content="homeDesc" content="BEHINTECK پلتفرم تخصصی B2B برای تیتانیوم و آلیاژهای خاص — محصولات، گریدها، استانداردها، تأمین‌کنندگان و استعلام قیمت با گواهي MTC 3.1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
 
-      <section
-        class="al-bench al-section"
-        id="bench"
-        aria-labelledby="benchTitle"
-      >
-        <div class="al-section-top">
-          <span class="al-mono">01 / THE MATERIAL STANDARD</span
-          ><span data-i18n="alBenchEyebrow">دقت، قبل از تحویل</span>
-        </div>
-        <div class="al-bench-grid">
-          <div class="al-iris-scene" aria-hidden="true">
-            <div class="al-iris" id="qualityIris">
-              <svg viewBox="0 0 500 500" id="irisSvg">
-                <defs>
-                  <radialGradient id="irisMetal">
-                    <stop stop-color="#71808e" />
-                    <stop offset=".6" stop-color="#252f3c" />
-                    <stop offset="1" stop-color="#0d1219" />
-                  </radialGradient>
-                  <clipPath id="irisClip">
-                    <circle cx="250" cy="250" r="214" />
-                  </clipPath>
-                </defs>
-                <circle
-                  cx="250"
-                  cy="250"
-                  r="245"
-                  fill="#111821"
-                  stroke="#536170"
-                />
-                <circle
-                  cx="250"
-                  cy="250"
-                  r="229"
-                  fill="none"
-                  stroke="#aeb8c2"
-                  stroke-dasharray="1 7"
-                />
-                <g clip-path="url(#irisClip)" id="irisBlades"></g>
-                <circle
-                  cx="250"
-                  cy="250"
-                  r="214"
-                  fill="none"
-                  stroke="#aeb8c2"
-                  stroke-opacity=".3"
-                />
-              </svg>
-              <div class="al-iris-core">
-                <span class="al-mono">Ti</span><small>22 / 47.867</small>
-              </div>
-            </div>
-            <span class="al-iris-caption al-mono"
-              >VERIFIED IN EVERY DIMENSION</span
-            >
-          </div>
-          <div class="al-bench-copy">
-            <p class="al-kicker" data-i18n="alBenchLabel">فراتر از یک گواهی.</p>
-            <h2 id="benchTitle" data-i18n-html="alBenchTitle">
-              اعتماد،<br />لایه به لایه.
-            </h2>
-            <p class="al-lead" data-i18n="alBenchLead">
-              از انتخاب گرید و تطبیق استاندارد تا بررسی مستندات و الزامات
-              بازرسی؛ هر درخواست، یک مسئله مهندسی است. نه فقط یک ردیف در فهرست
-              خرید.
-            </p>
-            <div class="al-quality-list">
-              <div>
-                <span class="al-mono">01</span
-                ><span data-i18n="alQuality1">انتخاب گرید متناسب با کاربرد</span
-                ><span>↗</span>
-              </div>
-              <div>
-                <span class="al-mono">02</span
-                ><span data-i18n="alQuality2"
-                  >تطبیق مشخصات ASTM و الزامات پروژه</span
-                ><span>↗</span>
-              </div>
-              <div>
-                <span class="al-mono">03</span
-                ><span data-i18n="alQuality3"
-                  >هماهنگی گواهی MTC و بازرسی PMI/XRF</span
-                ><span>↗</span>
-              </div>
-            </div>
-            <a class="al-text-link" href="quality.html"
-              ><span data-i18n="alQualityLink">رویکرد ما به کیفیت</span
-              ><span>↗</span></a
-            >
-          </div>
-        </div>
-        <div class="al-stats">
-          <div>
-            <span class="al-stat" data-count="grades">0</span
-            ><span data-i18n="alStatGrades">گرید تیتانیوم در کاتالوگ</span>
-          </div>
-          <div>
-            <span class="al-stat" data-count="products">0</span
-            ><span data-i18n="alStatProducts">فرم محصول</span>
-          </div>
-          <div>
-            <span class="al-stat" data-count="industries">0</span
-            ><span data-i18n="alStatIndustries">حوزه صنعتی</span>
-          </div>
-          <div>
-            <span class="al-stat" data-count="standards">0</span
-            ><span data-i18n="alStatStandards">استاندارد مرجع</span>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="al-catalog al-section"
-        id="catalog"
-        aria-labelledby="catalogTitle"
-      >
-        <div class="al-section-top">
-          <span class="al-mono">02 / THE COLLECTION</span
-          ><span data-i18n="alCatalogEyebrow"
-            >فرم‌های متفاوت. یک استاندارد دقت.</span
-          >
-        </div>
-        <div class="al-section-heading">
-          <div>
-            <p class="al-kicker" data-i18n="alCatalogLabel">انتخاب بعدی شما</p>
-            <h2 id="catalogTitle" data-i18n="alCatalogTitle">
-              ماده، به شکل ایده شما.
-            </h2>
-          </div>
-          <a class="al-text-link" href="products.html"
-            ><span data-i18n="alFullCatalog">کاتالوگ فنی کامل</span
-            ><span>↗</span></a
-          >
-        </div>
-        <div
-          class="al-filters"
-          id="catalogFilters"
-          role="group"
-          aria-label="Product categories"
-        ></div>
-        <div class="al-catalog-grid" id="catalogGrid"></div>
-        <p class="al-availability" data-i18n="alAvailability">
-          نمایش محصول به معنی موجودی قطعی نیست. گرید، ابعاد، گواهی و زمان تحویل
-          در استعلام نهایی تأیید می‌شوند.
-        </p>
-        <noscript
-          ><p>
-            <a href="products.html"
-              >مشاهده کاتالوگ محصولات / View product catalog →</a
-            >
-          </p></noscript
-        >
-      </section>
-
-      <section
-        class="al-consult al-section"
-        id="consult"
-        aria-labelledby="consultTitle"
-      >
-        <div class="al-section-top">
-          <span class="al-mono">03 / LET’S BUILD SOMETHING</span
-          ><span data-i18n="alConsultEyebrow">از مشخصات تا راه‌حل</span>
-        </div>
-        <div class="al-consult-grid">
-          <div>
-            <p class="al-kicker" data-i18n="alConsultLabel">
-              یک گفت‌وگوی فنی، یک شروع دقیق.
-            </p>
-            <h2 id="consultTitle" data-i18n-html="alConsultTitle">
-              پروژه بعدی،<br />از اینجا.
-            </h2>
-            <p class="al-lead" data-i18n="alConsultLead">
-              کاربرد، ماده یا چالش خود را بگویید. خلاصه‌ی نیاز شما را برای ادامه
-              در فرم استعلام آماده می‌کنیم.
-            </p>
-            <a class="al-text-link" href="contact.html"
-              ><span data-i18n="alContactTeam">ارتباط با تیم BEHINTECK</span
-              ><span>↗</span></a
-            ><span class="al-consult-symbol al-mono" aria-hidden="true"
-              >Ti<span>22</span></span
-            >
-          </div>
-          <form class="al-consult-form" id="consultForm">
-            <label
-              ><span data-i18n="alName">نام و نام خانوادگی</span
-              ><input
-                id="consultName"
-                name="name"
-                autocomplete="name"
-                required
-                maxlength="120" /></label
-            ><label
-              ><span data-i18n="alEmail">ایمیل کاری</span
-              ><input
-                id="consultEmail"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                maxlength="180"
-                dir="ltr"
-            /></label>
-            <div class="al-form-row">
-              <label
-                ><span data-i18n="alTopic">موضوع گفت‌وگو</span
-                ><select id="consultTopic" name="topic">
-                  <option value="material" data-i18n="alTopicMaterial">
-                    انتخاب ماده و گرید
-                  </option>
-                  <option value="sourcing" data-i18n="alTopicSourcing">
-                    تأمین و استعلام محصول
-                  </option>
-                  <option value="quality" data-i18n="alTopicQuality">
-                    استاندارد و بازرسی
-                  </option>
-                </select></label
-              ><label
-                ><span data-i18n="alPreferredDate"
-                  >تاریخ پیشنهادی (اختیاری)</span
-                ><input id="consultDate" name="date" type="date"
-              /></label>
-            </div>
-            <label
-              ><span data-i18n="alBrief">کمی درباره پروژه</span
-              ><textarea
-                id="consultBrief"
-                name="brief"
-                rows="3"
-                maxlength="2000"
-                required
-              ></textarea>
-            </label>
-            <p class="al-form-note" data-i18n="alLocalNote">
-              این مرحله فقط پیش‌نویس محلی می‌سازد؛ جلسه یا درخواستی هنوز ارسال و
-              تأیید نمی‌شود.
-            </p>
-            <button class="al-button" type="submit">
-              <span data-i18n="alPrepare">آماده‌سازی درخواست</span
-              ><span>↗</span>
-            </button>
-          </form>
-        </div>
-      </section>
-      <div class="al-endmark">
-        <div>
-          <span class="al-mono">TITANIUM & SPECIALTY ALLOYS</span
-          ><a href="#explorer" data-i18n="alBackTop">بازگشت به بالا ↑</a>
-        </div>
-        <span class="al-wordmark" aria-hidden="true">BEHINTECK</span>
-      </div>
-    </main>
-    <div id="footer-slot"></div>
-
-    <div class="al-quote-widget" id="quoteWidget">
-      <button
-        class="al-quote-toggle"
-        id="quoteToggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="quoteDropdown"
-      >
-        <span aria-hidden="true">+</span
-        ><span data-i18n="alQuoteDraft">پیش‌نویس استعلام</span
-        ><span class="al-quote-count al-mono" id="quoteCount">0</span>
-      </button>
-      <section class="al-quote-dropdown" id="quoteDropdown" hidden>
-        <h2 data-i18n="alQuoteDraft">پیش‌نویس استعلام</h2>
-        <div id="quoteItems"></div>
-        <a class="al-button" href="rfq.html"
-          ><span data-i18n="alReviewQuote">بازبینی و ادامه استعلام</span
-          ><span>↗</span></a
-        >
-      </section>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media parallax"><img src="images/hero-turbine.jpg" alt="توربین موتور جت تیتانیومی" fetchpriority="high" decoding="async"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">BEHINTECK · Industrial Materials Intelligence</span>
+    <h1 data-i18n-html="heroH1" style="margin-top:18px;">مواد پیشرفته،<br><em>عرضه‌ی مهندسی‌شده.</em></h1>
+    <p class="lead" data-i18n="heroLead" style="max-width:560px;">اتصال هوش فنی مواد با زنجیره‌ی تأمین صنایع و الزامات مهندسی — از مشخصه فنی تا تحویل با گواهی MTC 3.1 و بازرسی PMI/XRF.</p>
+    <div class="hero-cta">
+      <a class="btn magnetic ripple btn-primary" data-i18n-html="heroExplore" href="products.html">کاوش در مواد <span class="arrow">→</span></a>
+      <a class="btn magnetic ripple btn-outline-light" data-i18n="heroSubmit" href="rfq.html">ارسال استعلام</a>
     </div>
-    <dialog class="al-detail" id="productDrawer" aria-labelledby="drawerTitle">
-      <div class="al-drawer-inner">
-        <div class="al-drawer-top">
-          <span class="al-mono" id="drawerId"></span
-          ><button
-            class="al-icon-button"
-            type="button"
-            data-close="productDrawer"
-            data-i18n-aria="alClose"
-            aria-label="بستن"
-          >
-            ×
-          </button>
-        </div>
-        <button
-          class="al-detail-image"
-          id="detailImageButton"
-          type="button"
-          data-i18n-aria="alZoom"
-          aria-label="بزرگ‌نمایی تصویر"
-        >
-          <img
-            id="drawerImage"
-            src="images/products/prd-001.jpg"
-            alt=""
-            width="600"
-            height="400"
-          /><span aria-hidden="true">⤢</span>
-        </button>
-        <p class="al-kicker" id="drawerCat"></p>
-        <h2 id="drawerTitle"></h2>
-        <p id="drawerDescription"></p>
-        <dl class="al-specs">
-          <div>
-            <dt data-i18n="alStandard">استاندارد</dt>
-            <dd class="al-mono" id="drawerStd"></dd>
-          </div>
-          <div>
-            <dt data-i18n="alDimensions">بازه ابعاد</dt>
-            <dd class="al-mono" id="drawerDims"></dd>
-          </div>
-        </dl>
-        <label class="al-field"
-          ><span data-i18n="alSelectGrade">گرید موردنیاز</span
-          ><select id="drawerGrade"></select></label
-        ><label class="al-check"
-          ><input id="drawerInspection" type="checkbox" /><span
-            data-i18n="alExtraInspection"
-            >درخواست بازرسی تکمیلی PMI/XRF</span
-          ></label
-        >
-        <p class="al-form-note" data-i18n="alDrawerNote">
-          قیمت و شرایط تأمین پس از بررسی فنی اعلام می‌شود. الزامات گواهی در
-          استعلام تأیید خواهند شد.
-        </p>
-        <button class="al-button" id="drawerAdd" type="button">
-          <span data-i18n="addToQuote">افزودن به استعلام</span
-          ><span>+</span></button
-        ><a
-          class="al-text-link"
-          id="drawerFullPage"
-          href="product.html?id=PRD-001"
-          ><span data-i18n="alProductPage">صفحه فنی محصول</span
-          ><span>↗</span></a
-        >
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="trust-bar">
+  <div class="wrap trust-grid">
+    <div class="trust-item" data-aos="fade-up">
+      <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+      <div><h4 data-i18n="trust1t">هوش مواد</h4><p data-i18n="trust1p">پایگاه جامع داده فنی گریدها، استانداردها و محصولات</p></div>
+    </div>
+    <div class="trust-item" data-aos="fade-up">
+      <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.85a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09c0 .68.4 1.3 1.03 1.56a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.63.88 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></span>
+      <div><h4 data-i18n="trust2t">تخصص مهندسی</h4><p data-i18n="trust2p">پشتیبانی فنی تخصصی از انتخاب ماده تا مشخصه سفارش</p></div>
+    </div>
+    <div class="trust-item" data-aos="fade-up">
+      <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18z"/></svg></span>
+      <div><h4 data-i18n="trust3t">تأمین جهانی</h4><p data-i18n="trust3p">شبکه‌ی شرکای قابل اعتماد در ۱۹ کشور دنیا</p></div>
+    </div>
+    <div class="trust-item" data-aos="fade-up">
+      <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div><h4 data-i18n="trust4t">تضمین کیفیت</h4><p data-i18n="trust4p">منابع راستی‌آزمایی‌شده با گواهی MTC 3.1 و PMI/XRF</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERIAL FAMILIES ============ -->
+<section class="section white" id="materials">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="section-head">
+        <span class="eyebrow">Our Materials</span>
+        <h2 class="mt-2" data-i18n="famHead">خانواده‌های مواد</h2>
+        <p class="lead mt-2" data-i18n="famLead">دسته‌های مواد پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.</p>
       </div>
-    </dialog>
-    <dialog class="al-lightbox" id="productLightbox" aria-label="Product photo">
-      <button
-        type="button"
-        class="al-icon-button"
-        data-close="productLightbox"
-        data-i18n-aria="alClose"
-        aria-label="بستن"
-      >
-        ×</button
-      ><img id="lightboxImage" src="images/products/prd-001.jpg" alt="" />
-    </dialog>
-    <dialog
-      class="al-success"
-      id="consultSuccess"
-      aria-labelledby="successTitle"
-    >
-      <button
-        class="al-icon-button"
-        type="button"
-        data-close="consultSuccess"
-        data-i18n-aria="alClose"
-        aria-label="بستن"
-      >
-        ×</button
-      ><span class="al-success-icon" aria-hidden="true">✓</span>
-      <p class="al-kicker al-mono">BRIEF / READY</p>
-      <h2 id="successTitle" data-i18n="alSuccessTitle">
-        پیش‌نویس شما آماده است.
-      </h2>
-      <p data-i18n="alSuccessLead">
-        خلاصه پروژه روی همین دستگاه ذخیره شد. برای بازبینی و تکمیل درخواست به
-        فرم استعلام بروید. هنوز درخواستی ارسال نشده است.
-      </p>
-      <a class="al-button" href="rfq.html"
-        ><span data-i18n="alReviewQuote">بازبینی و ادامه استعلام</span
-        ><span>↗</span></a
-      >
-    </dialog>
-    <div
-      class="al-toast"
-      id="quoteToast"
-      role="status"
-      aria-live="polite"
-    ></div>
-    <div class="al-flash" id="quoteFlash" aria-hidden="true"></div>
-  </body>
+      <a class="btn magnetic ripple btn-outline" data-i18n-html="matViewAll" href="materials.html">مشاهده همه مواد <span class="arrow">→</span></a>
+    </div>
+    <div class="fam-grid">
+      <a class="fam-card" href="material-titanium.html" data-aos="fade-up">
+        <img src="images/products/ti-bar-001.jpg" alt="میلگرد تیتانیوم" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="matTi">تیتانیوم</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="materials.html#aluminium" data-aos="fade-up">
+        <img src="images/mat-aluminum.jpg" alt="آلومینیوم" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="matAl">آلومینیوم</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="materials.html#nickel" data-aos="fade-up">
+        <img src="images/mat-nickel.jpg" alt="آلیاژهای نیکل" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="matNi">آلیاژهای نیکل</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="materials.html#stainless" data-aos="fade-up">
+        <img src="images/mat-stainless.jpg" alt="فولاد ضدزنگ" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="matSs">فولاد ضدزنگ</span><span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<section class="section tight" style="padding-bottom:24px;">
+  <div class="wrap">
+    <div class="stat-band" data-aos="fade-up">
+      <div class="sb-item"><div class="sb-num">25+</div><div class="sb-label" data-i18n="statYears">سال تجربه</div></div>
+      <div class="sb-item"><div class="sb-num">1000+</div><div class="sb-label" data-i18n="statProducts">محصول و گرید</div></div>
+      <div class="sb-item"><div class="sb-num">50+</div><div class="sb-label" data-i18n="statCountries">کشور</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNICAL INTELLIGENCE ============ -->
+<section class="section" id="engineering" style="padding:70px 0;">
+  <div class="wrap">
+    <div class="eng-grid">
+      <div data-aos="fade-up">
+        <span class="eyebrow">Technical Intelligence</span>
+        <h2 class="mt-2" data-i18n="tiHead">هوش فنی</h2>
+        <p class="lead mt-2" data-i18n="tiLead">داده‌های عمیق مواد، استانداردها، خواص و بینش‌های مهندسی برای انتخاب و کاربرد مطمئن.</p>
+        <div class="mt-3"><a class="btn btn-gold" href="engineering.html"><span data-i18n="tiBtn">کاوش در هوش فنی</span> <span class="arrow">→</span></a></div>
+      </div>
+      <div class="eng-media" data-aos="fade-up">
+        <img src="images/engineering.jpg" alt="هوش فنی مواد" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section class="section" id="industriesHome">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="section-head">
+        <span class="eyebrow">Industries</span>
+        <h2 class="mt-2" data-i18n="indHomeHead">مواد در صنایع کلیدی</h2>
+      </div>
+      <a class="btn magnetic ripple btn-outline" data-i18n-html="indViewAll" href="industries.html">مشاهده همه صنایع <span class="arrow">→</span></a>
+    </div>
+    <div class="fam-grid five">
+      <a class="fam-card" href="industry.html?id=IND-005" data-aos="fade-up">
+        <img src="images/aerospace.jpg" alt="صنعت هوافضا" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indAero">هوافضا</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="industry.html?id=IND-001" data-aos="fade-up">
+        <img src="images/ind-oilgas.jpg" alt="صنعت نفت و گاز" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indOil">نفت و گاز</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="industry.html?id=IND-003" data-aos="fade-up">
+        <img src="images/engineering.jpg" alt="صنعت پتروشیمی" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indChem">پتروشیمی</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="industry.html?id=IND-006" data-aos="fade-up">
+        <img src="images/lab-medical.jpg" alt="صنعت پزشکی" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indMed">پزشکی</span><span class="arrow">→</span></span>
+      </a>
+      <a class="fam-card" href="industry.html?id=IND-017" data-aos="fade-up">
+        <img src="images/ind-automotive.jpg" alt="صنعت خودرو" loading="lazy" decoding="async">
+        <span class="fc-label"><span data-i18n="indAuto">خودرو</span><span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-banner">
+  <img src="images/cta-pipes.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="wrap cta-split">
+    <div class="cta-copy" data-aos="fade-up">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="mt-2" data-i18n="ctaBandHead">مواد یا نیاز تأمین دارید؟</h2>
+      <p class="lead mt-2" data-i18n="ctaBandLead">از تیم ما پشتیبانی تخصصی، تأمین رقابتی و پاسخ سریع بگیرید.</p>
+    </div>
+    <div class="cta-action" data-aos="fade-up">
+      <a class="btn btn-primary" href="rfq.html"><span data-i18n="ctaBandBtn">ارسال استعلام شما</span> <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script defer src="js/site.js"></script>
+<script defer src="js/motion.js"></script>
+</body>
 </html>
