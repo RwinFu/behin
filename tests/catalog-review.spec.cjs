@@ -1,0 +1,320 @@
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"),
+  path = require("node:path");
+const { chromium } = require("@playwright/test");
+let browser;
+const BASE = process.env.BASE_URL || "http://127.0.0.1:8080";
+before(async () => {
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : {}),
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  });
+});
+after(async () => {
+  await browser?.close();
+});
+async function open(options = {}) {
+  const ctx = await browser.newContext({
+    reducedMotion: "reduce",
+    viewport: { width: 1440, height: 1000 },
+    ...options,
+  });
+  await ctx.route(/https:\/\/(fonts|cdn|cdnjs)/, (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  return { ctx, page, errors };
+}
+async function language(page, lang) {
+  await page.goto(BASE + "/products.html");
+  await page.evaluate((v) => localStorage.setItem("bh-lang", v), lang);
+  await page.reload();
+  await page.waitForSelector(".compare-select");
+}
+
+test("all remaining routes run in fa/en with no sensitive content, retired links, or public supplier data", async () => {
+  const { ctx, page, errors } = await open();
+  const files = fs
+    .readdirSync(path.join(__dirname, "../behinteck"))
+    .filter((x) => x.endsWith(".html"));
+  const bad =
+    /aerospace|aviation|military|nuclear|هوافضا|هوانوردی|نظامی|نفت و گاز|پتروشیمی/i;
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const file of files) {
+      await page.goto(
+        BASE + "/" + file + (file === "datasheet.html" ? "?id=PRD-001" : ""),
+      );
+      assert.equal(await page.locator("html").getAttribute("lang"), lang);
+      assert.ok(!bad.test(await page.locator("body").innerText()), file);
+      assert.equal(
+        await page
+          .locator(
+            'a[href*="engineering.html"],a[href*="resources.html"],a[href*="suppliers.html"],a[href*="supplier-profile.html"]',
+          )
+          .count(),
+        0,
+        file,
+      );
+    }
+  }
+  for (const retired of [
+    "engineering.html",
+    "resources.html",
+    "documents.html",
+    "articles.html",
+    "article.html",
+    "suppliers.html",
+    "supplier-profile.html",
+    "data/suppliers_108.json",
+    "data/report_fulltext.txt",
+  ])
+    assert.equal(
+      (await page.request.get(BASE + "/" + retired)).status(),
+      404,
+      retired,
+    );
+  await page.goto(BASE + "/products.html");
+  assert.equal(
+    await page.evaluate(() => Object.hasOwn(window.BEHINTECK, "suppliers")),
+    false,
+  );
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("42 products, four coherent categories, no standard filter, category deep links and grade filtering", async () => {
+  const { ctx, page, errors } = await open();
+  await language(page, "fa");
+  assert.equal(await page.locator("#productGrid article").count(), 42);
+  assert.equal(await page.locator("#fStd").count(), 0);
+  assert.equal(await page.locator("#fCat option").count(), 5);
+  for (const category of [
+    "Bar / Billet",
+    "Sheet / Plate",
+    "Pipe / Tube",
+    "Special Forms",
+  ]) {
+    await page.goto(
+      BASE + "/products.html?category=" + encodeURIComponent(category),
+    );
+    assert.equal(await page.locator("#fCat").inputValue(), category);
+    const cats = await page
+      .locator("#productGrid .card-badge")
+      .allTextContents();
+    assert.ok(cats.length > 0);
+    assert.ok(cats.every((c) => c === category));
+  }
+  await page.goto(BASE + "/products.html");
+  await page.selectOption("#fGrade", "GRD-005");
+  assert.ok((await page.locator("#productGrid article").count()) > 0);
+  await page.fill("#fSearch", "impossible-no-product");
+  assert.equal(await page.locator("#productGrid article").count(), 0);
+  assert.equal(await page.locator("#noResults").isVisible(), true);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("popular grades no longer show application column; forms lead the page; no marketing statistics", async () => {
+  const { ctx, page, errors } = await open();
+  await page.goto(BASE + "/material-titanium.html");
+  assert.equal(await page.locator(".ttable th").count(), 2);
+  assert.equal(await page.locator(".supply-feature a").count(), 4);
+  assert.ok(
+    (await page.locator(".supply-feature").boundingBox()).y <
+      (await page.locator(".ttable").boundingBox()).y,
+  );
+  for (const file of ["index.html", "company.html", "about.html"]) {
+    await page.goto(BASE + "/" + file);
+    assert.equal(
+      await page
+        .locator(".stat-band,#regionGrid,#roadmapBody,#sourcesBody")
+        .count(),
+      0,
+    );
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("compare persists, caps at four, safely renders, removes and clears", async () => {
+  const { ctx, page, errors } = await open();
+  await language(page, "en");
+  for (let i = 0; i < 4; i++)
+    await page.locator(".compare-select").nth(i).click();
+  assert.equal(await page.locator("#compareCount").innerText(), "4");
+  await page.locator(".compare-select").nth(4).click();
+  assert.match(await page.locator(".tool-toast").innerText(), /up to 4/);
+  assert.equal(await page.locator("#compareCount").innerText(), "4");
+  await page.goto(BASE + "/compare.html");
+  assert.equal(await page.locator(".comparison-table thead th").count(), 5);
+  await page.locator("#comparisonApp .compare-select").first().click();
+  assert.equal(await page.locator(".comparison-table thead th").count(), 4);
+  await page.reload();
+  assert.equal(await page.locator("#compareCount").innerText(), "3");
+  await page.locator(".compare-tray button").click();
+  assert.match(await page.locator("#comparisonApp").innerText(), /two to four/);
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "bh-compare",
+      JSON.stringify(["<img src=x onerror=alert(1)>", "PRD-001", "PRD-001"]),
+    ),
+  );
+  await page.reload();
+  assert.equal(await page.locator("#compareCount").innerText(), "1");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("optional calculator validates dimensions and computes bar, sheet and tube mass", async () => {
+  const { ctx, page, errors } = await open();
+  await language(page, "en");
+  const calc = page.locator(".optional-calculator");
+  assert.equal(await calc.getAttribute("open"), null);
+  await calc.locator("summary").click();
+  async function value(id, v) {
+    await page.locator("#weight" + id).fill(String(v));
+  }
+  await value("Diameter", 20);
+  await value("Length", 1000);
+  await value("Density", 4.51);
+  await value("Quantity", 1);
+  assert.match(await page.locator("#weightResult").innerText(), /1\.417/);
+  await page.selectOption("#weightShape", "sheet");
+  await value("Width", 100);
+  await value("Thickness", 1);
+  assert.match(await page.locator("#weightResult").innerText(), /0\.451/);
+  await page.selectOption("#weightShape", "tube");
+  await value("Diameter", 20);
+  await value("Thickness", 1);
+  assert.match(await page.locator("#weightResult").innerText(), /0\.269/);
+  await value("Thickness", 10);
+  assert.match(
+    await page.locator("#weightResult").innerText(),
+    /positive dimensions/,
+  );
+  await value("Thickness", 1);
+  await value("Quantity", 1.5);
+  assert.match(
+    await page.locator("#weightResult").innerText(),
+    /positive dimensions/,
+  );
+  await value("Quantity", 2);
+  await value("Length", -1);
+  assert.match(
+    await page.locator("#weightResult").innerText(),
+    /positive dimensions/,
+  );
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("every product has an actual bilingual PDF and datasheet; complete catalogs contain 42 products", async () => {
+  const { ctx, page, errors } = await open();
+  await language(page, "en");
+  const ids = await page.evaluate(() =>
+    window.BEHINTECK.products.map((p) => p.id),
+  );
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const id of ids) {
+      await page.goto(BASE + "/datasheet.html?id=" + id);
+      assert.equal(await page.locator(".sheet-page").count(), 1);
+      assert.equal(await page.locator(".sheet-page").getAttribute("id"), id);
+      const href = await page.locator("#downloadPDF").getAttribute("href");
+      assert.equal(
+        href,
+        "downloads/" + id + (lang === "en" ? "-en" : "") + ".pdf",
+      );
+      const response = await page.request.get(BASE + "/" + href);
+      assert.equal(response.status(), 200);
+      assert.equal((await response.body()).subarray(0, 4).toString(), "%PDF");
+    }
+    await page.goto(BASE + "/catalog.html");
+    assert.equal(await page.locator(".sheet-page").count(), 42);
+    assert.ok((await page.locator(".sheet-note").count()) === 42);
+  }
+  await page.goto(BASE + "/datasheet.html?id=INVALID");
+  assert.equal(await page.locator(".sheet-page").count(), 0);
+  assert.equal(await page.locator("#downloadPDF").isVisible(), false);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("mobile and tablet layouts in both directions have visible catalog cards and no page overflow", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [320, 390, 760, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const file of [
+        "index.html",
+        "products.html",
+        "material-titanium.html",
+        "compare.html",
+        "datasheet.html?id=PRD-001",
+        "catalog.html",
+      ]) {
+        await page.goto(BASE + "/" + file);
+        await page.waitForTimeout(50);
+        const dimensions = await page.evaluate(() => [
+          document.documentElement.clientWidth,
+          document.documentElement.scrollWidth,
+        ]);
+        assert.ok(
+          dimensions[1] <= dimensions[0] + 1,
+          file + " " + lang + " " + width + " " + dimensions.join("/"),
+        );
+        if (file === "products.html") {
+          await page
+            .locator("#productGrid article")
+            .first()
+            .scrollIntoViewIfNeeded();
+          assert.equal(
+            await page
+              .locator("#productGrid article")
+              .first()
+              .evaluate((el) => Number(getComputedStyle(el).opacity)),
+            1,
+          );
+        }
+      }
+    }
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("all technical product and application details render without broken IDs", async () => {
+  const { ctx, page, errors } = await open();
+  await page.goto(BASE + "/products.html");
+  const data = await page.evaluate(() => ({
+    products: window.BEHINTECK.products.map((p) => p.id),
+    industries: window.BEHINTECK.industries.map((p) => p.id),
+  }));
+  for (const id of data.products) {
+    await page.goto(BASE + "/product.html?id=" + id);
+    assert.equal(await page.locator("[data-compare]").count(), 1);
+    assert.ok(
+      (await page.locator('a[href="datasheet.html?id=' + id + '"]').count()) >
+        0,
+    );
+  }
+  for (const id of data.industries) {
+    await page.goto(BASE + "/industry.html?id=" + id);
+    assert.ok((await page.locator("h1").innerText()).length > 0);
+  }
+  for (const id of ["IND-005", "IND-010"]) {
+    await page.goto(BASE + "/industry.html?id=" + id);
+    assert.equal(
+      await page.locator('#app a[href="industries.html"]').count(),
+      1,
+    );
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
