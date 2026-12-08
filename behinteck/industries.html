@@ -59,7 +59,7 @@
     else i.desc_fa = i.desc_en || i.forms || i.name;
     var media = IMG[i.id]
       ? '<div class="card-media"><img src="' + IMG[i.id] + '" alt="' + (i.fa || i.name) + '" loading="lazy" decoding="async"></div>'
-      : '<div class="card-media" style="background:linear-gradient(135deg,#edf6f6,#e1edef);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
+      : '<div class="card-media" style="background:linear-gradient(135deg,#f1f4f8,#e5ebf3);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
     grid.insertAdjacentHTML("beforeend",
       '<article class="card" style="cursor:pointer;" onclick="location.href=\'industry.html?id=' + i.id + '\'">' +
       media +

@@ -403,3 +403,76 @@ test("daylight application images and CTA photos load without retired imagery or
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("navy replaces turquoise accents while page surfaces and photography stay light", async () => {
+  const { ctx, page, errors } = await open();
+  const navy = "rgb(23, 52, 84)";
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/index.html");
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        "light",
+      );
+      assert.equal(
+        await page
+          .locator(".brand-mark")
+          .first()
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".hero h1 em")
+          .evaluate((el) => getComputedStyle(el).color),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner .btn-primary")
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".supply-feature")
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        "rgb(241, 244, 248)",
+      );
+      assert.equal(
+        await page.locator(".hero-media img").getAttribute("src"),
+        "images/hero-titanium-studio.jpg",
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner > img")
+          .evaluate((el) => getComputedStyle(el).opacity),
+        "1",
+      );
+    }
+    await page.goto(BASE + "/datasheet.html?id=PRD-001");
+    assert.equal(
+      await page
+        .locator(".sheet-top")
+        .evaluate((el) => getComputedStyle(el).borderBottomColor),
+      navy,
+    );
+    assert.equal(
+      await page
+        .locator(".sheet-page")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(255, 255, 255)",
+    );
+  }
+  for (const file of ["style.css", "catalog-tools.css"]) {
+    const css = fs.readFileSync(
+      path.join(__dirname, "../behinteck/css", file),
+      "utf8",
+    );
+    assert.ok(!/#126d78|#0e5963|rgba\(18,\s*109,\s*120/i.test(css), file);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

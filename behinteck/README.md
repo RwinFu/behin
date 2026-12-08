@@ -25,7 +25,7 @@ Engineering, resources/articles and supplier-profile/directory pages have been r
 
 ## Design
 
-Light surfaces, industrial navy text, teal accent `#126D78`. The existing logo shape remains pending final design. A bundled OFL-licensed Vazirmatn font provides offline Persian rendering for PDF exports.
+Light surfaces, industrial navy text and dark-blue accent `#173454` (hover `#0F2438`). Bright/daylight photography is retained. The existing logo shape remains pending final design. A bundled OFL-licensed Vazirmatn font provides offline Persian rendering for PDF exports.
 
 ## Development and review
 

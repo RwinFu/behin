@@ -1,13 +1,13 @@
 /* Selection tools, light document layouts, accessible optional controls. */
 .supply-feature {
-  background: #edf6f6 !important;
-  border-block: 1px solid #c9e1e3;
+  background: #f1f4f8 !important;
+  border-block: 1px solid #ced8e4;
 }
 .supply-feature h2,
 .catalog-toolbar h2 {
   font-size: clamp(27px, 3vw, 40px);
   font-weight: 800;
-  color: #124d57;
+  color: #173454;
 }
 .supply-links {
   display: grid;
@@ -20,17 +20,17 @@
   align-items: center;
   justify-content: space-between;
   background: #fff;
-  color: #16434e;
-  border: 1px solid #a3c9cd;
+  color: #173454;
+  border: 1px solid #aabbd0;
   border-radius: 10px;
   padding: 24px 18px;
   font-size: 17px;
   font-weight: 800;
-  box-shadow: 0 6px 15px #123c4710;
+  box-shadow: 0 6px 15px #17345410;
 }
 .supply-links a:hover {
-  border-color: #126d78;
-  background: #e2f2f3;
+  border-color: #173454;
+  background: #e8eef5;
 }
 .supply-feature .grid-2 {
   grid-template-columns: 1.6fr 1fr;
@@ -51,7 +51,7 @@
   padding-bottom: 28px;
 }
 .compare-select[aria-pressed="true"] {
-  background: #126d78 !important;
+  background: #173454 !important;
   color: #fff !important;
 }
 .compare-tray {
@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  border: 1px solid #94bbc0;
+  border: 1px solid #aabbd0;
   border-radius: 12px;
   background: #fff;
   color: #173454;
@@ -77,7 +77,7 @@
   font-weight: 700;
 }
 .compare-tray strong {
-  background: #126d78;
+  background: #173454;
   color: #fff;
   min-width: 25px;
   border-radius: 5px;
@@ -131,14 +131,14 @@
 }
 .comparison-table th a {
   font-size: 16px;
-  color: #126d78;
+  color: #173454;
 }
 .optional-calculator {
   margin: 25px auto 60px;
-  border: 1px solid #b4ced1;
+  border: 1px solid #c5d1df;
   border-radius: 12px;
   padding: 22px !important;
-  background: #f5fafa;
+  background: #f6f8fb;
   color: #173454;
 }
 .optional-calculator summary {
@@ -163,7 +163,7 @@
 .calculator-grid select {
   padding: 11px;
   background: #fff;
-  border: 1px solid #9bbdc2;
+  border: 1px solid #aabbd0;
   color: #173454;
   min-width: 0;
   width: 100%;
@@ -173,7 +173,7 @@
   display: block;
   font-size: 22px;
   font-weight: 800;
-  color: #126d78;
+  color: #173454;
 }
 .optional-calculator p {
   font-size: 12px;
@@ -199,7 +199,7 @@
   gap: 20px;
   font: 11px var(--ff-mono);
   padding-bottom: 15px;
-  border-bottom: 2px solid #126d78;
+  border-bottom: 2px solid #173454;
 }
 .sheet-top strong {
   font: 800 20px var(--ff-en);
@@ -253,16 +253,16 @@
   text-align: start;
 }
 .sheet-page th {
-  background: #eaf3f4;
+  background: #edf1f7;
 }
 .sheet-note {
-  background: #eef6f6;
+  background: #f1f4f8;
   padding: 16px;
-  border-inline-start: 3px solid #126d78;
+  border-inline-start: 3px solid #173454;
   font-size: 11px;
   line-height: 1.9;
   margin: 22px 0;
-  color: #355465;
+  color: #3e526d;
 }
 .sheet-footer {
   border: 0;
@@ -287,7 +287,7 @@
   top: 10px;
 }
 :focus-visible {
-  outline: 2px solid #126d78;
+  outline: 2px solid #173454;
   outline-offset: 4px;
 }
 @media (max-width: 860px) {
@@ -689,13 +689,13 @@ html[data-theme="light"][dir="ltr"] .hero-studio .hero-media::after {
 
 /* Daylit CTA photography: do not put a night-colored veil over the new photos. */
 html[data-theme="light"] .cta-banner {
-  background: #edf4f4;
+  background: #f1f4f8;
 }
 html[data-theme="light"] .cta-banner > img {
   opacity: 1;
 }
 html[data-theme="light"] .cta-banner::after {
-  background: linear-gradient(180deg, #f4f8f8d9, #f4f8f8e8 50%, #edf4f4d9);
+  background: linear-gradient(180deg, #f5f7fad9, #f5f7fae8 50%, #f1f4f8d9);
 }
 html[data-theme="light"] .cta-banner h2 {
   color: #173454;
@@ -704,13 +704,13 @@ html[data-theme="light"] .cta-banner .lead {
   color: #455663;
 }
 html[data-theme="light"] .cta-banner .btn-primary {
-  background: #126d78;
-  border-color: #126d78;
+  background: #173454;
+  border-color: #173454;
   color: white;
 }
 html[data-theme="light"] .cta-banner .btn-primary:hover {
-  background: #0e5963;
-  border-color: #0e5963;
+  background: #0f2438;
+  border-color: #0f2438;
   color: white;
 }
 html[data-theme="light"] .cta-banner .btn-outline-light {
@@ -718,9 +718,15 @@ html[data-theme="light"] .cta-banner .btn-outline-light {
   border-color: #6d8591;
 }
 html[data-theme="light"] .cta-banner .btn-outline-light:hover {
-  background: #e5f2f3;
-  border-color: #126d78;
+  background: #e8eef5;
+  border-color: #173454;
 }
 html[data-theme="light"] .cta-banner .eyebrow {
-  color: #126d78;
+  color: #173454;
+}
+/* Keep navy controls distinct against the existing navy footer. */
+html[data-theme="light"] .site-footer .brand-mark,
+html[data-theme="light"] .site-footer .nl-form button {
+  background: #243f60;
+  border: 1px solid #607995;
 }

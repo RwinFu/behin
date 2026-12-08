@@ -2,7 +2,7 @@
 
 ## Scope implemented
 
-- Teal (`#126D78`) replaces burgundy. Light page surfaces and the existing logo shape remain; final logo design is explicitly deferred.
+- Current approved accent is industrial navy (`#173454`, hover `#0F2438`), replacing the interim teal after owner review. Light page surfaces, daylight photographs and the existing logo shape remain; final logo design is explicitly deferred.
 - Engineering, resources, article/library and supplier-directory/profile pages are removed, not merely hidden. Their navigation/footer/sitemap links are removed or replaced with direct catalog links.
 - Public supplier dossiers and the embedded market/report text are removed from the deployed `behinteck/data/` directory. Historical seed/reference files are retained under `internal/reference-seed/`, outside the GitHub Pages artifact (`behinteck/`). No attempt is made to erase Git history.
 - The public runtime dataset is curated: all 42 product IDs remain, with four supply-form categories; no supplier company dossiers or internal market/roadmap data are shipped. Five public application groups remain: medical/laboratory equipment, general manufacturing, water/desalination, architecture/consumer products and water treatment. The two old aerospace IDs and other sensitive-sector groups are not repurposed; old detail URLs display the existing not-found state.
@@ -60,3 +60,10 @@ No new production dependencies, external plugins or image-generator intermediate
 - Added `water-treatment-day.jpg` showing a daylit filtration hall. It replaces the unrelated offshore-platform image on the homepage. The application grid now maps all five public groups to relevant bright photos instead of old retired-sector mappings or dark emoji placeholders. Historical unused image assets are not displayed by these routes.
 - Light-theme CTA panels no longer apply a near-black overlay to their photography: pale overlays, dark readable headings and teal buttons preserve contrast and the selected accent. The dedicated homepage hero is unchanged.
 - Ten browser test groups pass, including all five application image loads and the CTA image/heading treatment on all five relevant routes, in both languages. All 86 PDF page counts and nonempty text are verified. Desktop and mobile screenshot review confirmed the bright imagery.
+
+## Navy accent follow-up
+
+- Owner approved the brightness and requested dark navy/blue instead of turquoise. Primary accents, logo tile, header/mobile RFQ buttons, comparison controls, focus rings, calculator output, supply-form headings and PDF rules now use `#173454`, with `#0F2438` for hover states.
+- Pale teal surface/border tints are replaced with equally light neutral blue-gray tints. White page surfaces, all 42 daylight product photographs, the dedicated homepage photo and bright CTA images are unchanged. This is a palette adjustment, not a return to dark pages.
+- All 86 PDFs are regenerated to match the navy document palette.
+- All eleven browser test groups pass, including explicit checks for navy accents, unchanged bright image sources, white datasheets and light surfaces at mobile/desktop sizes in both languages. All 86 PDF page counts/text validated; homepage and sample PDF visually reviewed.
