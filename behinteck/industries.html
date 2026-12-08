@@ -47,13 +47,11 @@
   var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
   var grid = document.getElementById("indGrid");
   var IMG = {
-    "IND-001": "images/ind-oilgas.jpg",
-    "IND-002": "images/engineering.jpg",
-    "IND-003": "images/ind-chemical.jpg",
-    "IND-004": "images/ind-marine.jpg",
     "IND-006": "images/lab-medical.jpg",
-    "IND-007": "images/ind-energy.jpg",
-    "IND-008": "images/material-mill.jpg"
+    "IND-008": "images/material-mill.jpg",
+    "IND-013": "images/water-treatment-day.jpg",
+    "IND-019": "images/mat-stainless.jpg",
+    "IND-020": "images/water-treatment-day.jpg"
   };
   D.industries.forEach(function(i){
     i = Object.assign({}, i);
@@ -61,7 +59,7 @@
     else i.desc_fa = i.desc_en || i.forms || i.name;
     var media = IMG[i.id]
       ? '<div class="card-media"><img src="' + IMG[i.id] + '" alt="' + (i.fa || i.name) + '" loading="lazy" decoding="async"></div>'
-      : '<div class="card-media" style="background:linear-gradient(135deg,#173454,#252C34);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
+      : '<div class="card-media" style="background:linear-gradient(135deg,#f1f4f8,#e5ebf3);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
     grid.insertAdjacentHTML("beforeend",
       '<article class="card" style="cursor:pointer;" onclick="location.href=\'industry.html?id=' + i.id + '\'">' +
       media +

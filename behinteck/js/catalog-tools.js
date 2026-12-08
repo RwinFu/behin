@@ -236,7 +236,11 @@
       actions.className = "wrap tool-actions detail-tools";
       actions.innerHTML = toolLinks(active);
       actions.appendChild(button(active));
-      document.getElementById("app").appendChild(actions);
+      actions.setAttribute("role", "region");
+      actions.setAttribute("aria-label", t("toolQuickActions"));
+      var productHead = document.querySelector("#app .page-head");
+      if (productHead) productHead.after(actions);
+      else document.getElementById("app").prepend(actions);
     }
     function gradeNames(p) {
       return p.grades

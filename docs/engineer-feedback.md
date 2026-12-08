@@ -2,7 +2,7 @@
 
 ## Scope implemented
 
-- Teal (`#126D78`) replaces burgundy. Light page surfaces and the existing logo shape remain; final logo design is explicitly deferred.
+- Current approved accent is industrial navy (`#173454`, hover `#0F2438`), replacing the interim teal after owner review. Light page surfaces, daylight photographs and the existing logo shape remain; final logo design is explicitly deferred.
 - Engineering, resources, article/library and supplier-directory/profile pages are removed, not merely hidden. Their navigation/footer/sitemap links are removed or replaced with direct catalog links.
 - Public supplier dossiers and the embedded market/report text are removed from the deployed `behinteck/data/` directory. Historical seed/reference files are retained under `internal/reference-seed/`, outside the GitHub Pages artifact (`behinteck/`). No attempt is made to erase Git history.
 - The public runtime dataset is curated: all 42 product IDs remain, with four supply-form categories; no supplier company dossiers or internal market/roadmap data are shipped. Five public application groups remain: medical/laboratory equipment, general manufacturing, water/desalination, architecture/consumer products and water treatment. The two old aerospace IDs and other sensitive-sector groups are not repurposed; old detail URLs display the existing not-found state.
@@ -25,7 +25,7 @@
 
 ## Remaining / deliberately deferred
 
-- **3 product photographs remain dark** because image generation is limited to ten images per turn: `ti-tube-002`, `ti-weld-001`, `ti-wire-001` (all `.jpg`). The homepage-photo follow-up used one generation for the exclusive hero and nine for the product catalog. Do not describe the image task as complete.
+- Product-photo refresh is now **complete: 42/42 bright photographs**. See the daylight completion below. No product photos remain deferred.
 - Logo redesign is not started, as requested.
 - Technical values are existing catalog reference data, not freshly certified test results. An engineer should approve the final grade/form/standard scope, wording and document revision before commercial distribution. Existing RFQ submission behavior is unchanged.
 - Removed static routes return the static host's 404 (old industry IDs use the existing not-found UI). There are intentionally no fake redirects that retain retired content.
@@ -52,3 +52,25 @@ Optional `BASE_URL` and `CHROMIUM_PATH` environment variables select an alternat
 The browser suite checks all public routes in both languages; retired routes/dossier removal; 42 products and four categories; category/grade filters; prominent forms and the two-column popular-grade table; persisted comparison and four-item limit; calculator units/formulas/invalid inputs; every downloadable PDF route and all product datasheet views; and responsive layouts from 320 to 1440px with third-party fonts/animation CDNs blocked. Separate PDF validation verifies the page counts and nonempty text of all 86 files.
 
 No new production dependencies, external plugins or image-generator intermediates are committed. Generated PDFs are intentional user-requested deliverables. The PDF generation script and document sources are checked in together for regeneration.
+
+## Daylight completion
+
+- All **42 product photographs** now have bright, neutral studio/daylight surroundings. The final three are `ti-tube-002.jpg`, `ti-weld-001.jpg` and `ti-wire-001.jpg`; each was generated using its original product photograph to preserve its identity. Their Persian/English datasheets and both complete catalogs were rebuilt.
+- Also refreshed every remaining dark photograph actually displayed in the materials/company/application/CTA flow: `mat-aluminum.jpg`, `mat-nickel.jpg`, `mat-stainless.jpg`, `material-mill.jpg`, and `cta-pipes.jpg`. `lab-medical.jpg` now has a fully bright backdrop rather than the old dark upper strip.
+- Added `water-treatment-day.jpg` showing a daylit filtration hall. It replaces the unrelated offshore-platform image on the homepage. The application grid now maps all five public groups to relevant bright photos instead of old retired-sector mappings or dark emoji placeholders. Historical unused image assets are not displayed by these routes.
+- Light-theme CTA panels no longer apply a near-black overlay to their photography: pale overlays, dark readable headings and teal buttons preserve contrast and the selected accent. The dedicated homepage hero is unchanged.
+- Ten browser test groups pass, including all five application image loads and the CTA image/heading treatment on all five relevant routes, in both languages. All 86 PDF page counts and nonempty text are verified. Desktop and mobile screenshot review confirmed the bright imagery.
+
+## Navy accent follow-up
+
+- Owner approved the brightness and requested dark navy/blue instead of turquoise. Primary accents, logo tile, header/mobile RFQ buttons, comparison controls, focus rings, calculator output, supply-form headings and PDF rules now use `#173454`, with `#0F2438` for hover states.
+- Pale teal surface/border tints are replaced with equally light neutral blue-gray tints. White page surfaces, all 42 daylight product photographs, the dedicated homepage photo and bright CTA images are unchanged. This is a palette adjustment, not a return to dark pages.
+- All 86 PDFs are regenerated to match the navy document palette.
+- All eleven browser test groups pass, including explicit checks for navy accents, unchanged bright image sources, white datasheets and light surfaces at mobile/desktop sizes in both languages. All 86 PDF page counts/text validated; homepage and sample PDF visually reviewed.
+
+## Download navigation follow-up
+
+- Added a bilingual **Downloads** dropdown in the main header on all public routes. It exposes the complete catalog view, direct current-language catalog PDF, product datasheet selection, and comparison. On valid product/datasheet pages it additionally offers the direct PDF for that exact product (with the English suffix when appropriate). Invalid IDs never generate broken download links.
+- The product's existing four actions (catalog, datasheet, comparison, add/remove comparison) are moved from below the specifications to immediately below the page heading, above the technical content. Comparison behavior and selection limits are unchanged.
+- The dropdown uses native details/summary for keyboard and touch operation, closes on Escape/outside click, and is accessible inside the scrollable mobile menu. It does not resurrect the retired resources/engineering pages. The navy/light palette and photographs are unchanged.
+- All twelve browser test groups pass; the new scenario checks current-product/language PDF URLs, keyboard and click activation, mobile/tablet/desktop dropdown bounds and navigation, invalid IDs, and product toolbar placement. Desktop and mobile screenshots visually reviewed. PDF document content/layout is unchanged, so the existing downloads are retained.

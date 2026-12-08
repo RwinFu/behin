@@ -351,3 +351,214 @@ test("exclusive homepage hero loads with separate, padded text on mobile and bot
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("daylight application images and CTA photos load without retired imagery or dark placeholders", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    await page.goto(BASE + "/industries.html");
+    assert.equal(await page.locator("#indGrid .card-media img").count(), 5);
+    assert.equal(await page.locator("#indGrid .card-media[style]").count(), 0);
+    for (const image of await page.locator("#indGrid img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((im) => im.decode());
+      assert.ok(
+        !/ind-oilgas|engineering|ind-marine|ind-energy/.test(
+          await image.getAttribute("src"),
+        ),
+      );
+    }
+    await page.goto(BASE + "/index.html");
+    assert.equal(
+      await page.locator('img[src="images/water-treatment-day.jpg"]').count(),
+      1,
+    );
+    assert.equal(
+      await page.locator(".hero-media img").getAttribute("src"),
+      "images/hero-titanium-studio.jpg",
+    );
+    for (const file of [
+      "index.html",
+      "materials.html",
+      "company.html",
+      "quality.html",
+      "manufacturing.html",
+    ]) {
+      await page.goto(BASE + "/" + file);
+      const photo = page.locator(".cta-banner > img");
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((im) => im.decode());
+      assert.equal(
+        await photo.evaluate((im) => getComputedStyle(im).opacity),
+        "1",
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner h2")
+          .evaluate((el) => getComputedStyle(el).color),
+        "rgb(23, 52, 84)",
+      );
+    }
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("navy replaces turquoise accents while page surfaces and photography stay light", async () => {
+  const { ctx, page, errors } = await open();
+  const navy = "rgb(23, 52, 84)";
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/index.html");
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        "light",
+      );
+      assert.equal(
+        await page
+          .locator(".brand-mark")
+          .first()
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".hero h1 em")
+          .evaluate((el) => getComputedStyle(el).color),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner .btn-primary")
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        navy,
+      );
+      assert.equal(
+        await page
+          .locator(".supply-feature")
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        "rgb(241, 244, 248)",
+      );
+      assert.equal(
+        await page.locator(".hero-media img").getAttribute("src"),
+        "images/hero-titanium-studio.jpg",
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner > img")
+          .evaluate((el) => getComputedStyle(el).opacity),
+        "1",
+      );
+    }
+    await page.goto(BASE + "/datasheet.html?id=PRD-001");
+    assert.equal(
+      await page
+        .locator(".sheet-top")
+        .evaluate((el) => getComputedStyle(el).borderBottomColor),
+      navy,
+    );
+    assert.equal(
+      await page
+        .locator(".sheet-page")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(255, 255, 255)",
+    );
+  }
+  for (const file of ["style.css", "catalog-tools.css"]) {
+    const css = fs.readFileSync(
+      path.join(__dirname, "../behinteck/css", file),
+      "utf8",
+    );
+    assert.ok(!/#126d78|#0e5963|rgba\(18,\s*109,\s*120/i.test(css), file);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("header downloads works with keyboard/touch and product actions appear above specifications", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    const suffix = lang === "en" ? "-en" : "";
+    for (const width of [390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/product.html?id=TI-WIRE-001");
+      const actions = page.locator(".detail-tools");
+      assert.equal(await actions.locator("[data-compare]").count(), 1);
+      assert.equal(
+        await page.locator("#app > .page-head + .detail-tools").count(),
+        1,
+      );
+      const headBox = await page.locator("#app > .page-head").boundingBox();
+      const actionBox = await actions.boundingBox();
+      assert.ok(
+        actionBox.y >= headBox.y + headBox.height - 1 && actionBox.y < 700,
+      );
+      if (width <= 1180) await page.locator("#menuBtn").click();
+      const summary = page.locator(".downloads-nav > summary");
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        "",
+      );
+      const menu = page.locator(".downloads-nav .nav-drop");
+      await menu.waitFor({ state: "visible" });
+      assert.equal(await menu.locator('a[href="catalog.html"]').count(), 1);
+      assert.equal(
+        await menu.locator('a[href="products.html#productGrid"]').count(),
+        1,
+      );
+      assert.equal(await menu.locator('a[href="compare.html"]').count(), 1);
+      assert.equal(
+        await menu
+          .locator(
+            `a[download][href="downloads/BEHINTECK-Catalog${suffix}.pdf"]`,
+          )
+          .count(),
+        1,
+      );
+      assert.equal(
+        await menu
+          .locator(`a[download][href="downloads/TI-WIRE-001${suffix}.pdf"]`)
+          .count(),
+        1,
+      );
+      const menuBox = await menu.boundingBox();
+      assert.ok(
+        menuBox.x >= 0 && menuBox.x + menuBox.width <= width,
+        `${lang} ${width}: dropdown fits`,
+      );
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        null,
+      );
+      if (
+        width <= 1180 &&
+        !(await page
+          .locator("body")
+          .evaluate((el) => el.classList.contains("menu-open")))
+      )
+        await page.locator("#menuBtn").click();
+      await summary.click();
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        "",
+      );
+      await menu.locator('a[href="compare.html"]').click();
+      await page.waitForURL("**/compare.html");
+      assert.equal(await page.locator("body.menu-open").count(), 0);
+    }
+    await page.goto(BASE + "/product.html?id=INVALID");
+    assert.equal(await page.locator(".downloads-nav a[download]").count(), 1);
+    assert.equal(await page.locator(".detail-tools").count(), 0);
+    await page.goto(BASE + "/index.html");
+    assert.equal(await page.locator(".downloads-nav").count(), 1);
+    assert.equal(await page.locator(".downloads-nav a[download]").count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
