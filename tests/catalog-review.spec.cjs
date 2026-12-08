@@ -351,3 +351,55 @@ test("exclusive homepage hero loads with separate, padded text on mobile and bot
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("daylight application images and CTA photos load without retired imagery or dark placeholders", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    await page.goto(BASE + "/industries.html");
+    assert.equal(await page.locator("#indGrid .card-media img").count(), 5);
+    assert.equal(await page.locator("#indGrid .card-media[style]").count(), 0);
+    for (const image of await page.locator("#indGrid img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((im) => im.decode());
+      assert.ok(
+        !/ind-oilgas|engineering|ind-marine|ind-energy/.test(
+          await image.getAttribute("src"),
+        ),
+      );
+    }
+    await page.goto(BASE + "/index.html");
+    assert.equal(
+      await page.locator('img[src="images/water-treatment-day.jpg"]').count(),
+      1,
+    );
+    assert.equal(
+      await page.locator(".hero-media img").getAttribute("src"),
+      "images/hero-titanium-studio.jpg",
+    );
+    for (const file of [
+      "index.html",
+      "materials.html",
+      "company.html",
+      "quality.html",
+      "manufacturing.html",
+    ]) {
+      await page.goto(BASE + "/" + file);
+      const photo = page.locator(".cta-banner > img");
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((im) => im.decode());
+      assert.equal(
+        await photo.evaluate((im) => getComputedStyle(im).opacity),
+        "1",
+      );
+      assert.equal(
+        await page
+          .locator(".cta-banner h2")
+          .evaluate((el) => getComputedStyle(el).color),
+        "rgb(23, 52, 84)",
+      );
+    }
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

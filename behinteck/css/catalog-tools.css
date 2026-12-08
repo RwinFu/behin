@@ -686,3 +686,41 @@ html[data-theme="light"][dir="ltr"] .hero-studio .hero-media::after {
     font-size: clamp(32px, 6vw, 50px);
   }
 }
+
+/* Daylit CTA photography: do not put a night-colored veil over the new photos. */
+html[data-theme="light"] .cta-banner {
+  background: #edf4f4;
+}
+html[data-theme="light"] .cta-banner > img {
+  opacity: 1;
+}
+html[data-theme="light"] .cta-banner::after {
+  background: linear-gradient(180deg, #f4f8f8d9, #f4f8f8e8 50%, #edf4f4d9);
+}
+html[data-theme="light"] .cta-banner h2 {
+  color: #173454;
+}
+html[data-theme="light"] .cta-banner .lead {
+  color: #455663;
+}
+html[data-theme="light"] .cta-banner .btn-primary {
+  background: #126d78;
+  border-color: #126d78;
+  color: white;
+}
+html[data-theme="light"] .cta-banner .btn-primary:hover {
+  background: #0e5963;
+  border-color: #0e5963;
+  color: white;
+}
+html[data-theme="light"] .cta-banner .btn-outline-light {
+  color: #173454;
+  border-color: #6d8591;
+}
+html[data-theme="light"] .cta-banner .btn-outline-light:hover {
+  background: #e5f2f3;
+  border-color: #126d78;
+}
+html[data-theme="light"] .cta-banner .eyebrow {
+  color: #126d78;
+}
