@@ -1,0 +1,542 @@
+/* Product selection tools. No supplier dossiers, external plugins or tracking. */
+(function () {
+  "use strict";
+  function init() {
+    var I = window.BEHINTECK_I18N,
+      D = window.BEHINTECK || { products: [], grades: [] };
+    if (!I) return;
+    var fa = I.lang() === "fa",
+      t = I.t,
+      products = D.products || [];
+    var esc = function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        }[c];
+      });
+    };
+    var label = function (p) {
+      return fa ? p.fa : p.name;
+    };
+    var category = function (p) {
+      return fa ? p.cat_fa : p.cat;
+    };
+    var byId = function (id) {
+      return products.find(function (p) {
+        return p.id === id;
+      });
+    };
+    var selected = [];
+    try {
+      var stored = JSON.parse(localStorage.getItem("bh-compare") || "[]");
+      if (Array.isArray(stored))
+        selected = stored
+          .filter(function (id, i) {
+            return byId(id) && stored.indexOf(id) === i;
+          })
+          .slice(0, 4);
+    } catch (e) {}
+    var status = document.createElement("div");
+    status.className = "tool-toast";
+    status.setAttribute("role", "status");
+    document.body.appendChild(status);
+    var timer;
+    function notify(msg) {
+      clearTimeout(timer);
+      status.textContent = msg;
+      status.classList.add("show");
+      timer = setTimeout(function () {
+        status.classList.remove("show");
+      }, 2800);
+    }
+    function save() {
+      try {
+        localStorage.setItem("bh-compare", JSON.stringify(selected));
+      } catch (e) {
+        notify(t("toolStorage"));
+      }
+      refresh();
+    }
+    function toggle(id) {
+      if (selected.indexOf(id) >= 0)
+        selected = selected.filter(function (v) {
+          return v !== id;
+        });
+      else {
+        if (selected.length >= 4) {
+          notify(t("toolLimit"));
+          return;
+        }
+        selected.push(id);
+      }
+      save();
+      renderComparison();
+    }
+    function button(p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-outline btn-sm compare-select";
+      b.dataset.compare = p.id;
+      b.addEventListener("click", function () {
+        toggle(p.id);
+      });
+      return b;
+    }
+    function refresh() {
+      document.querySelectorAll("[data-compare]").forEach(function (b) {
+        var yes = selected.indexOf(b.dataset.compare) >= 0;
+        b.setAttribute("aria-pressed", String(yes));
+        b.textContent = t(yes ? "toolRemove" : "toolAddCompare");
+      });
+      var count = document.getElementById("compareCount");
+      if (count) count.textContent = selected.length;
+    }
+    var path = location.pathname.split("/").pop() || "index.html";
+    var menu = document.getElementById("menuBtn"),
+      nav = document.querySelector(".main-nav");
+    if (menu && nav) {
+      nav.id = "mainNavigation";
+      menu.setAttribute("aria-controls", nav.id);
+      menu.setAttribute("aria-label", fa ? "فهرست ناوبری" : "Navigation menu");
+      menu.setAttribute("aria-expanded", "false");
+      menu.addEventListener("click", function () {
+        menu.setAttribute(
+          "aria-expanded",
+          String(document.body.classList.contains("menu-open")),
+        );
+      });
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "Escape" &&
+          document.body.classList.contains("menu-open")
+        ) {
+          document.body.classList.remove("menu-open");
+          menu.setAttribute("aria-expanded", "false");
+          menu.focus();
+        }
+      });
+    }
+    document
+      .querySelectorAll('#industriesHome a[href*="industry.html?id="]')
+      .forEach(function (a) {
+        var id = new URL(a.href).searchParams.get("id"),
+          i = (D.industries || []).find(function (i) {
+            return i.id === id;
+          }),
+          span = a.querySelector(".fc-label");
+        if (i && span && span.firstChild)
+          span.firstChild.textContent = fa ? i.fa : i.name;
+      });
+
+    if (products.length && !["catalog.html", "datasheet.html"].includes(path)) {
+      var tray = document.createElement("aside");
+      tray.className = "compare-tray";
+      tray.innerHTML =
+        '<a href="compare.html">' +
+        esc(t("toolCompare")) +
+        ' <strong id="compareCount">0</strong></a><button type="button" aria-label="' +
+        esc(t("toolClear")) +
+        '">×</button>';
+      tray.querySelector("button").addEventListener("click", function () {
+        selected = [];
+        save();
+        renderComparison();
+      });
+      document.body.appendChild(tray);
+    }
+    function formLinks() {
+      return (
+        '<div class="supply-links">' +
+        [
+          ["Bar / Billet", "toolBar"],
+          ["Sheet / Plate", "toolFlat"],
+          ["Pipe / Tube", "toolTube"],
+          ["Special Forms", "toolSpecial"],
+        ]
+          .map(function (x) {
+            return (
+              '<a href="products.html?category=' +
+              encodeURIComponent(x[0]) +
+              '">' +
+              esc(t(x[1])) +
+              ' <span aria-hidden="true">↗</span></a>'
+            );
+          })
+          .join("") +
+        "</div>"
+      );
+    }
+    function toolLinks(p) {
+      return (
+        '<a class="btn btn-outline" href="catalog.html">' +
+        esc(t("toolCatalog")) +
+        "</a>" +
+        (p
+          ? '<a class="btn btn-outline" href="datasheet.html?id=' +
+            encodeURIComponent(p.id) +
+            '">' +
+            esc(t("toolSheet")) +
+            "</a>"
+          : "") +
+        '<a class="btn btn-outline" href="compare.html">' +
+        esc(t("toolCompare")) +
+        "</a>"
+      );
+    }
+    var home = document.querySelector("body > .hero");
+    if (home) {
+      var forms = document.createElement("section");
+      forms.className = "section white supply-feature";
+      forms.innerHTML =
+        '<div class="wrap"><span class="eyebrow">SUPPLY FORMS</span><h2>' +
+        esc(t("toolForms")) +
+        '</h2><p class="lead">' +
+        esc(t("toolFormsLead")) +
+        "</p>" +
+        formLinks() +
+        "</div>";
+      home.after(forms);
+    }
+    var grid = document.getElementById("productGrid");
+    if (grid) {
+      var tools = document.createElement("div");
+      tools.className = "catalog-toolbar";
+      tools.innerHTML =
+        "<h2>" +
+        esc(t("toolForms")) +
+        "</h2>" +
+        formLinks() +
+        '<div class="tool-actions">' +
+        toolLinks() +
+        "</div>";
+      grid.parentElement.insertBefore(tools, grid.parentElement.firstChild);
+      function addButtons() {
+        grid.querySelectorAll("article").forEach(function (card) {
+          if (card.querySelector("[data-compare]")) return;
+          var link = card.querySelector('a[href*="product.html?id="]');
+          if (!link) return;
+          var p = byId(new URL(link.href).searchParams.get("id"));
+          if (p) card.querySelector(".card-body").appendChild(button(p));
+        });
+        refresh();
+      }
+      new MutationObserver(addButtons).observe(grid, { childList: true });
+      addButtons();
+    }
+    var active =
+      path === "product.html"
+        ? byId(new URLSearchParams(location.search).get("id") || "PRD-001")
+        : null;
+    if (active) {
+      var actions = document.createElement("div");
+      actions.className = "wrap tool-actions detail-tools";
+      actions.innerHTML = toolLinks(active);
+      actions.appendChild(button(active));
+      document.getElementById("app").appendChild(actions);
+    }
+    function gradeNames(p) {
+      return p.grades
+        .map(function (id) {
+          var g = (D.grades || []).find(function (g) {
+            return g.id === id;
+          });
+          return g ? (fa ? g.fa : g.code) : id;
+        })
+        .join(" · ");
+    }
+    function renderComparison() {
+      var app = document.getElementById("comparisonApp");
+      if (!app) return;
+      app.innerHTML = "";
+      if (!selected.length) {
+        var empty = document.createElement("p");
+        empty.textContent = t("toolEmpty");
+        app.appendChild(empty);
+        return;
+      }
+      var table = document.createElement("table");
+      table.className = "ttable comparison-table";
+      var rows = [
+        [
+          "products",
+          function (p) {
+            return label(p);
+          },
+        ],
+        ["category", category],
+        ["grade", gradeNames],
+        [
+          "dimensions",
+          function (p) {
+            return p.dims;
+          },
+        ],
+        [
+          "governingStandard",
+          function (p) {
+            return p.std;
+          },
+        ],
+        [
+          "sourcingStatus",
+          function () {
+            return t("toolMissing");
+          },
+        ],
+      ];
+      var ps = selected.map(byId);
+      table.innerHTML =
+        "<thead><tr><th>" +
+        esc(t("toolCompare")) +
+        "</th>" +
+        ps
+          .map(function (p) {
+            return (
+              '<th><img src="images/' +
+              esc(p.img) +
+              '" alt="' +
+              esc(label(p)) +
+              '" width="220" height="164"><a href="product.html?id=' +
+              esc(p.id) +
+              '">' +
+              esc(label(p)) +
+              "</a></th>"
+            );
+          })
+          .join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(function (row) {
+            return (
+              '<tr><th scope="row">' +
+              esc(t(row[0])) +
+              "</th>" +
+              ps
+                .map(function (p) {
+                  return "<td><bdi>" + esc(row[1](p)) + "</bdi></td>";
+                })
+                .join("") +
+              "</tr>"
+            );
+          })
+          .join("") +
+        "</tbody>";
+      app.appendChild(table);
+      var controls = document.createElement("div");
+      controls.className = "tool-actions";
+      ps.forEach(function (p) {
+        controls.appendChild(button(p));
+      });
+      app.appendChild(controls);
+      refresh();
+    }
+    renderComparison();
+    function documentProduct(p) {
+      var grades = p.grades
+        .map(function (id) {
+          return (D.grades || []).find(function (g) {
+            return g.id === id;
+          });
+        })
+        .filter(Boolean);
+      return (
+        '<article class="sheet-page" id="' +
+        esc(p.id) +
+        '"><div class="sheet-top"><strong>BEHINTECK</strong><span>' +
+        esc(p.id) +
+        ' · REV 01</span></div><div class="sheet-heading"><div><p class="eyebrow">' +
+        esc(category(p)) +
+        "</p><h2>" +
+        esc(label(p)) +
+        "</h2><p>" +
+        esc(fa ? p.desc_fa : p.desc_en) +
+        '</p></div><img src="images/' +
+        esc(p.img) +
+        '" alt="' +
+        esc(label(p)) +
+        '" width="300" height="224"></div><dl class="sheet-specs">' +
+        [
+          ["category", category(p)],
+          ["dimensions", p.dims],
+          ["governingStandard", p.std],
+          ["grade", gradeNames(p)],
+          ["sourcingStatus", t("toolMissing")],
+        ]
+          .map(function (r) {
+            return (
+              "<div><dt>" +
+              esc(t(r[0])) +
+              "</dt><dd>" +
+              esc(r[1] || t("toolMissing")) +
+              "</dd></div>"
+            );
+          })
+          .join("") +
+        "</dl>" +
+        (grades.length
+          ? "<h3>" +
+            esc(t("typicalGrades")) +
+            "</h3><table><thead><tr><th>" +
+            esc(t("grade")) +
+            "</th><th>UNS</th><th>ρ g/cm³</th><th>UTS MPa</th><th>YS MPa</th></tr></thead><tbody>" +
+            grades
+              .map(function (g) {
+                return (
+                  "<tr><td>" +
+                  esc(fa ? g.fa : g.code) +
+                  "</td><td>" +
+                  esc(g.uns) +
+                  "</td><td>" +
+                  g.density +
+                  "</td><td>" +
+                  g.uts +
+                  "</td><td>" +
+                  g.ys +
+                  "</td></tr>"
+                );
+              })
+              .join("") +
+            "</tbody></table>"
+          : "") +
+        '<p class="sheet-note">' +
+        esc(t("toolReference")) +
+        '</p><div class="sheet-footer">BEHINTECK · ' +
+        esc(p.id) +
+        '<a class="no-print" href="product.html?id=' +
+        esc(p.id) +
+        '">' +
+        esc(t("viewDetail")) +
+        "</a></div></article>"
+      );
+    }
+    var docApp = document.getElementById("documentApp");
+    if (docApp) {
+      var id = new URLSearchParams(location.search).get("id"),
+        single = path === "datasheet.html",
+        p = byId(id);
+      if (single && !p) {
+        docApp.textContent = t("toolNotFound");
+        document.getElementById("downloadPDF").hidden = true;
+      } else {
+        var list = single ? [p] : products;
+        docApp.innerHTML = list.map(documentProduct).join("");
+        if (single) document.title = label(p) + " — BEHINTECK";
+        var pdf = document.getElementById("downloadPDF");
+        pdf.href =
+          "downloads/" +
+          (single ? p.id : "BEHINTECK-Catalog") +
+          (fa ? "" : "-en") +
+          ".pdf";
+      }
+      document
+        .getElementById("printDocument")
+        .addEventListener("click", function () {
+          window.print();
+        });
+    }
+    // Explicit optional estimator with millimetre inputs, no pricing claims.
+    if (
+      ["products.html", "product.html", "material-titanium.html"].includes(path)
+    ) {
+      var calc = document.createElement("details");
+      calc.className = "wrap optional-calculator";
+      calc.innerHTML =
+        "<summary>" +
+        esc(t("toolCalculator")) +
+        '</summary><div class="calculator-grid"><label>' +
+        esc(t("toolShape")) +
+        '<select id="weightShape"><option value="round">' +
+        esc(t("toolRound")) +
+        '</option><option value="sheet">' +
+        esc(t("toolSheetShape")) +
+        '</option><option value="tube">' +
+        esc(t("toolTubeShape")) +
+        "</option></select></label>" +
+        [
+          ["Density", "toolDensity", "4.51"],
+          ["Diameter", "toolDiameter", "20"],
+          ["Thickness", "toolThickness", "1"],
+          ["Width", "toolWidth", "100"],
+          ["Length", "toolLength", "1000"],
+          ["Quantity", "toolQuantity", "1"],
+        ]
+          .map(function (f) {
+            return (
+              '<label data-dimension="' +
+              f[0] +
+              '">' +
+              esc(t(f[1])) +
+              '<input id="weight' +
+              f[0] +
+              '" type="number" min="0.001" step="any" value="' +
+              f[2] +
+              '" ' +
+              (f[0] === "Quantity"
+                ? 'inputmode="numeric"'
+                : 'inputmode="decimal"') +
+              "></label>"
+            );
+          })
+          .join("") +
+        '</div><output id="weightResult" aria-live="polite"></output><p>' +
+        esc(t("toolCalcNote")) +
+        "</p>";
+      var anchor =
+        document.querySelector("main") ||
+        document.querySelector("#productGrid").parentElement;
+      anchor.appendChild(calc);
+      function runCalc() {
+        var val = function (id) {
+            return Number(document.getElementById("weight" + id).value);
+          },
+          shape = document.getElementById("weightShape").value,
+          d = val("Diameter"),
+          w = val("Width"),
+          th = val("Thickness"),
+          l = val("Length"),
+          q = val("Quantity"),
+          rho = val("Density");
+        calc.querySelector('[data-dimension="Diameter"]').hidden =
+          shape === "sheet";
+        calc.querySelector('[data-dimension="Width"]').hidden =
+          shape !== "sheet";
+        calc.querySelector('[data-dimension="Thickness"]').hidden =
+          shape === "round";
+        var dims = [rho, l, q].concat(
+          shape === "round" ? [d] : shape === "sheet" ? [w, th] : [d, th],
+        );
+        var valid =
+          dims.every(function (v) {
+            return Number.isFinite(v) && v > 0;
+          }) &&
+          Number.isInteger(q) &&
+          (shape !== "tube" || th < d / 2);
+        var volume =
+          shape === "round"
+            ? ((Math.PI * d * d) / 4) * l
+            : shape === "sheet"
+              ? w * th * l
+              : ((Math.PI * (d * d - Math.pow(d - 2 * th, 2))) / 4) * l;
+        document.getElementById("weightResult").textContent = valid
+          ? t("toolWeight") +
+            ": " +
+            ((volume * rho * q) / 1000000).toLocaleString(
+              fa ? "fa-IR" : "en-US",
+              { maximumFractionDigits: 3 },
+            )
+          : t("toolInvalid");
+      }
+      calc.addEventListener("input", runCalc);
+      calc.addEventListener("change", runCalc);
+      runCalc();
+    }
+    refresh();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

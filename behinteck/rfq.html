@@ -1,125 +1,116 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light">
+
+<html data-theme="light" dir="rtl" lang="fa">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n-title="rfqTitle">ارسال استعلام | BEHINTECK</title>
-<meta name="description" data-i18n-content="rfqDesc" content="ارسال استعلام خرید مواد در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta content="ارسال استعلام خرید مواد در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی." data-i18n-content="rfqDesc" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/catalog-tools.css" rel="stylesheet"/>
 </head>
 <body>
 <div class="scroll-progress"></div>
 <div id="header-slot"></div>
-
 <main>
 <section class="page-head">
-  <div class="wrap">
-    <span class="eyebrow">Request For Quote</span>
-    <h1 class="mt-2" data-i18n="rfqHead">ارسال استعلام</h1>
-    <p class="lead mt-2" data-i18n="rfqLead">مشخصات مواد و نیازمندی‌های خود را ارسال کنید؛ کارشناسان ما با بهترین قیمت و زمان تحویل پاسخ می‌دهند.</p>
-  </div>
+<div class="wrap">
+<span class="eyebrow">Request For Quote</span>
+<h1 class="mt-2" data-i18n="rfqHead">ارسال استعلام</h1>
+<p class="lead mt-2" data-i18n="rfqLead">مشخصات مواد و نیازمندی‌های خود را ارسال کنید؛ کارشناسان ما با بهترین قیمت و زمان تحویل پاسخ می‌دهند.</p>
+</div>
 </section>
-
 <section class="section tight" style="padding-top:0;">
-  <div class="wrap" style="max-width:880px;">
-
-    <!-- Stepper -->
-    <ol class="rfq-steps" id="rfqSteps">
-      <li class="rfq-step active" data-step="1"><span class="rs-num">۱</span><span data-i18n="rfqStep1">مشخصات</span></li>
-      <li class="rfq-step" data-step="2"><span class="rs-num">۲</span><span data-i18n="rfqStep2">بازبینی</span></li>
-      <li class="rfq-step" data-step="3"><span class="rs-num">۳</span><span data-i18n="rfqStep3">ارسال</span></li>
-    </ol>
-
-    <div id="draftNote" class="info-banner" hidden><span data-i18n="rfqDraftNote">استعلام ذخیره‌شده از صفحه محصولات بازیابی شد.</span></div>
-
-    <!-- ============ STEP 1: SPECIFICATIONS ============ -->
-    <div class="card p-5" id="step1" data-aos="fade-up">
-      <h2 class="h3 mt-0" data-i18n="rfqStep1">مشخصات</h2>
-      <form id="rfqForm" novalidate>
-        <div class="form-grid mt-4">
-          <label class="field">
-            <span data-i18n="rfqCatLabel">دسته محصول</span>
-            <select id="rfqCategory" required>
-              <option value="" data-i18n="rfqCatPh" selected disabled>انتخاب کنید…</option>
-              <option value="ti" data-i18n="rfqCatTi">تیتانیوم</option>
-              <option value="al" data-i18n="rfqCatAl">آلومینیوم</option>
-              <option value="ni" data-i18n="rfqCatNi">آلیاژ نیکل</option>
-              <option value="ss" data-i18n="rfqCatSs">فولاد ضدزنگ</option>
-              <option value="cu" data-i18n="rfqCatCu">مس و برنز</option>
-              <option value="other" data-i18n="rfqCatOther">سایر</option>
-            </select>
-            <em class="err" id="errCat" hidden data-i18n="rfqErrCat">دسته محصول را انتخاب کنید.</em>
-          </label>
-          <label class="field">
-            <span data-i18n="rfqGradeLabel">گرید / ماده</span>
-            <input type="text" id="rfqGrade" placeholder="Gr.2, 6061-T6, Inconel 625…">
-          </label>
-          <label class="field">
-            <span data-i18n="rfqQtyLabel">تعداد / مقدار</span>
-            <span class="qty-row">
-              <input type="number" id="rfqQty" min="0" step="any" inputmode="decimal" placeholder="100" required>
-              <select id="rfqUnit">
-                <option value="kg" selected>kg</option>
-                <option value="m">m</option>
-                <option value="pcs">pcs</option>
-                <option value="ton">ton</option>
-              </select>
-            </span>
-            <em class="err" id="errQty" hidden data-i18n="rfqErrQty">مقدار را وارد کنید.</em>
-          </label>
-          <label class="field" style="grid-column:1/-1;">
-            <span data-i18n="rfqDetailsLabel">جزئیات</span>
-            <textarea id="rfqDetails" rows="5" data-i18n-ph="rfqDetailsPh" placeholder="شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…"></textarea>
-          </label>
-        </div>
-
-        <div class="field mt-3">
-          <span data-i18n="rfqAttach">پیوست فایل</span>
-          <div class="dropzone" id="rfqDrop" role="button" tabindex="0">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
-            <p class="dz-label" data-i18n="rfqDrop">درگ فایل‌ها یا برای انتخاب کلیک کنید</p>
-            <p class="dz-hint" data-i18n="rfqDropHint">PDF، JPG، PNG — حداکثر ۱۰ مگابایت هر فایل</p>
-            <input type="file" id="rfqFiles" multiple accept=".pdf,.jpg,.jpeg,.png" hidden>
-          </div>
-          <div class="file-list" id="rfqFileList"></div>
-          <p class="caption mt-2" data-i18n="rfqNote">فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.</p>
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="btn btn-primary" id="btnContinue"><span data-i18n="rfqContinue">ادامه: بازبینی</span> <span class="arrow">→</span></button>
-        </div>
-      </form>
-    </div>
-
-    <!-- ============ STEP 2: REVIEW ============ -->
-    <div class="card p-5" id="step2" hidden>
-      <h2 class="h3 mt-0" data-i18n="rfqStep2">بازبینی</h2>
-      <dl class="review-grid mt-4">
-        <div><dt data-i18n="rfqCatLabel">دسته محصول</dt><dd id="revCat">—</dd></div>
-        <div><dt data-i18n="rfqGradeLabel">گرید / ماده</dt><dd id="revGrade">—</dd></div>
-        <div><dt data-i18n="rfqQtyLabel">تعداد / مقدار</dt><dd id="revQty">—</dd></div>
-        <div><dt data-i18n="rfqDetailsLabel">جزئیات</dt><dd id="revDetails">—</dd></div>
-        <div style="grid-column:1/-1;"><dt data-i18n="rfqAttach">پیوست فایل</dt><dd id="revFiles">—</dd></div>
-      </dl>
-      <div class="form-actions">
-        <button type="button" class="btn btn-outline" id="btnBack" data-i18n="rfqBack">بازگشت</button>
-        <button type="button" class="btn btn-primary" id="btnSubmit"><span data-i18n="rfqSubmit">ارسال استعلام</span> <span class="arrow">→</span></button>
-      </div>
-    </div>
-
-  </div>
+<div class="wrap" style="max-width:880px;">
+<!-- Stepper -->
+<ol class="rfq-steps" id="rfqSteps">
+<li class="rfq-step active" data-step="1"><span class="rs-num">۱</span><span data-i18n="rfqStep1">مشخصات</span></li>
+<li class="rfq-step" data-step="2"><span class="rs-num">۲</span><span data-i18n="rfqStep2">بازبینی</span></li>
+<li class="rfq-step" data-step="3"><span class="rs-num">۳</span><span data-i18n="rfqStep3">ارسال</span></li>
+</ol>
+<div class="info-banner" hidden="" id="draftNote"><span data-i18n="rfqDraftNote">استعلام ذخیره‌شده از صفحه محصولات بازیابی شد.</span></div>
+<!-- ============ STEP 1: SPECIFICATIONS ============ -->
+<div class="card p-5" data-aos="fade-up" id="step1">
+<h2 class="h3 mt-0" data-i18n="rfqStep1">مشخصات</h2>
+<form id="rfqForm" novalidate="">
+<div class="form-grid mt-4">
+<label class="field">
+<span data-i18n="rfqCatLabel">دسته محصول</span>
+<select id="rfqCategory" required="">
+<option data-i18n="rfqCatPh" disabled="" selected="" value="">انتخاب کنید…</option>
+<option data-i18n="rfqCatTi" value="ti">تیتانیوم</option>
+<option data-i18n="rfqCatAl" value="al">آلومینیوم</option>
+<option data-i18n="rfqCatNi" value="ni">آلیاژ نیکل</option>
+<option data-i18n="rfqCatSs" value="ss">فولاد ضدزنگ</option>
+<option data-i18n="rfqCatCu" value="cu">مس و برنز</option>
+<option data-i18n="rfqCatOther" value="other">سایر</option>
+</select>
+<em class="err" data-i18n="rfqErrCat" hidden="" id="errCat">دسته محصول را انتخاب کنید.</em>
+</label>
+<label class="field">
+<span data-i18n="rfqGradeLabel">گرید / ماده</span>
+<input id="rfqGrade" placeholder="Gr.2, 6061-T6, Inconel 625…" type="text"/>
+</label>
+<label class="field">
+<span data-i18n="rfqQtyLabel">تعداد / مقدار</span>
+<span class="qty-row">
+<input id="rfqQty" inputmode="decimal" min="0" placeholder="100" required="" step="any" type="number"/>
+<select id="rfqUnit">
+<option selected="" value="kg">kg</option>
+<option value="m">m</option>
+<option value="pcs">pcs</option>
+<option value="ton">ton</option>
+</select>
+</span>
+<em class="err" data-i18n="rfqErrQty" hidden="" id="errQty">مقدار را وارد کنید.</em>
+</label>
+<label class="field" style="grid-column:1/-1;">
+<span data-i18n="rfqDetailsLabel">جزئیات</span>
+<textarea data-i18n-ph="rfqDetailsPh" id="rfqDetails" placeholder="شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…" rows="5"></textarea>
+</label>
+</div>
+<div class="field mt-3">
+<span data-i18n="rfqAttach">پیوست فایل</span>
+<div class="dropzone" id="rfqDrop" role="button" tabindex="0">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
+<p class="dz-label" data-i18n="rfqDrop">درگ فایل‌ها یا برای انتخاب کلیک کنید</p>
+<p class="dz-hint" data-i18n="rfqDropHint">PDF، JPG، PNG — حداکثر ۱۰ مگابایت هر فایل</p>
+<input accept=".pdf,.jpg,.jpeg,.png" hidden="" id="rfqFiles" multiple="" type="file"/>
+</div>
+<div class="file-list" id="rfqFileList"></div>
+<p class="caption mt-2" data-i18n="rfqNote">فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.</p>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" id="btnContinue" type="button"><span data-i18n="rfqContinue">ادامه: بازبینی</span> <span class="arrow">→</span></button>
+</div>
+</form>
+</div>
+<!-- ============ STEP 2: REVIEW ============ -->
+<div class="card p-5" hidden="" id="step2">
+<h2 class="h3 mt-0" data-i18n="rfqStep2">بازبینی</h2>
+<dl class="review-grid mt-4">
+<div><dt data-i18n="rfqCatLabel">دسته محصول</dt><dd id="revCat">—</dd></div>
+<div><dt data-i18n="rfqGradeLabel">گرید / ماده</dt><dd id="revGrade">—</dd></div>
+<div><dt data-i18n="rfqQtyLabel">تعداد / مقدار</dt><dd id="revQty">—</dd></div>
+<div><dt data-i18n="rfqDetailsLabel">جزئیات</dt><dd id="revDetails">—</dd></div>
+<div style="grid-column:1/-1;"><dt data-i18n="rfqAttach">پیوست فایل</dt><dd id="revFiles">—</dd></div>
+</dl>
+<div class="form-actions">
+<button class="btn btn-outline" data-i18n="rfqBack" id="btnBack" type="button">بازگشت</button>
+<button class="btn btn-primary" id="btnSubmit" type="button"><span data-i18n="rfqSubmit">ارسال استعلام</span> <span class="arrow">→</span></button>
+</div>
+</div>
+</div>
 </section>
 </main>
-
 <div id="footer-slot"></div>
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
-
-<script defer src="js/data.js"></script>
-<script defer src="js/datasets.js"></script>
-<script defer src="js/site.js"></script>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<script defer="" src="js/data.js"></script>
+<script defer="" src="js/datasets.js"></script>
+<script defer="" src="js/site.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -232,5 +223,5 @@ document.addEventListener('DOMContentLoaded', function () {
   loadDraft();
 });
 </script>
-</body>
+<script defer="True" src="js/catalog-tools.js"></script></body>
 </html>
