@@ -67,3 +67,10 @@ No new production dependencies, external plugins or image-generator intermediate
 - Pale teal surface/border tints are replaced with equally light neutral blue-gray tints. White page surfaces, all 42 daylight product photographs, the dedicated homepage photo and bright CTA images are unchanged. This is a palette adjustment, not a return to dark pages.
 - All 86 PDFs are regenerated to match the navy document palette.
 - All eleven browser test groups pass, including explicit checks for navy accents, unchanged bright image sources, white datasheets and light surfaces at mobile/desktop sizes in both languages. All 86 PDF page counts/text validated; homepage and sample PDF visually reviewed.
+
+## Download navigation follow-up
+
+- Added a bilingual **Downloads** dropdown in the main header on all public routes. It exposes the complete catalog view, direct current-language catalog PDF, product datasheet selection, and comparison. On valid product/datasheet pages it additionally offers the direct PDF for that exact product (with the English suffix when appropriate). Invalid IDs never generate broken download links.
+- The product's existing four actions (catalog, datasheet, comparison, add/remove comparison) are moved from below the specifications to immediately below the page heading, above the technical content. Comparison behavior and selection limits are unchanged.
+- The dropdown uses native details/summary for keyboard and touch operation, closes on Escape/outside click, and is accessible inside the scrollable mobile menu. It does not resurrect the retired resources/engineering pages. The navy/light palette and photographs are unchanged.
+- All twelve browser test groups pass; the new scenario checks current-product/language PDF URLs, keyboard and click activation, mobile/tablet/desktop dropdown bounds and navigation, invalid IDs, and product toolbar placement. Desktop and mobile screenshots visually reviewed. PDF document content/layout is unchanged, so the existing downloads are retained.

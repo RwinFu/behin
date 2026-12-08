@@ -730,3 +730,70 @@ html[data-theme="light"] .site-footer .nl-form button {
   background: #243f60;
   border: 1px solid #607995;
 }
+
+/* Downloads are reachable from the header by pointer, keyboard and touch. */
+.downloads-nav > summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  list-style: none;
+  color: #4a5561;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.downloads-nav > summary::-webkit-details-marker {
+  display: none;
+}
+.downloads-nav > summary:hover,
+.downloads-nav[open] > summary {
+  background: #edf1f7;
+  color: #173454;
+}
+.downloads-nav > summary:focus-visible {
+  outline: 2px solid #173454;
+  outline-offset: 2px;
+}
+.downloads-nav[open] .nav-drop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.downloads-nav[open] .caret {
+  transform: rotate(180deg);
+}
+.downloads-nav.active > summary {
+  color: #173454;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+.detail-tools {
+  padding-block: 20px;
+  margin-block: 0;
+  margin-inline: auto;
+  border-bottom: 1px solid #d9e2e8;
+}
+@media (min-width: 1181px) {
+  .main-nav > a,
+  .main-nav .nav-item > a,
+  .downloads-nav > summary {
+    padding-inline: 9px;
+    font-size: 0.88rem;
+  }
+  .downloads-nav .nav-drop {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+@media (max-width: 1180px) {
+  .downloads-nav > summary {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .downloads-nav .nav-drop a {
+    white-space: normal;
+  }
+}

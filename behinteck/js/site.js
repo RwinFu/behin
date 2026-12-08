@@ -557,6 +557,11 @@
     "toolIntro": "مشخصات محصولات، اشکال عرضه و گریدهای مرجع در یک مجموعه.",
     "toolStorage": "ذخیره انتخاب‌ها ممکن نیست؛ تنظیمات مرورگر را بررسی کنید.",
     "toolSelected": "محصول انتخاب‌شده",
+    "toolDownloads": "دانلودها",
+    "toolSheets": "دیتاشیت محصولات",
+    "toolDownloadCatalog": "دانلود کاتالوگ PDF",
+    "toolDownloadSheet": "دانلود دیتاشیت این محصول",
+    "toolQuickActions": "دانلودها و مقایسه محصول",
     "toolBrowse": "انتخاب محصولات"
   },
   "en": {
@@ -1107,6 +1112,11 @@
     "toolIntro": "Product specifications, supply forms and reference grades in one collection.",
     "toolStorage": "Unable to save selections; check browser storage settings.",
     "toolSelected": "selected products",
+    "toolDownloads": "Downloads",
+    "toolSheets": "Product datasheets",
+    "toolDownloadCatalog": "Download catalog PDF",
+    "toolDownloadSheet": "Download this datasheet",
+    "toolQuickActions": "Product downloads and comparison",
     "toolBrowse": "Choose products"
   }
 };
@@ -1124,7 +1134,8 @@
       { href: "materials.html#stainless", key: "matSs" },
 
     ]},
-    { href: "products.html", key: "products", match: ["product.html", "compare.html", "catalog.html", "datasheet.html"] },
+    { href: "products.html", key: "products", match: ["product.html"] },
+    { href: "catalog.html", key: "toolDownloads", match: ["datasheet.html", "compare.html"] },
     { href: "grades-standards.html", key: "navGradesStd", match: ["grade.html", "standard.html", "grades.html", "standards.html"], children: [
       { href: "grades.html", key: "grades" },
       { href: "standards.html", key: "standards" }
@@ -1148,6 +1159,19 @@
     var path = location.pathname.split("/").pop() || "index.html";
     var links = navItems.map(function (n) {
       var active = path === n.href || (n.match && n.match.indexOf(path) >= 0);
+      if (n.key === "toolDownloads") {
+        var suffix = lang === "en" ? "-en" : "";
+        var currentId = new URLSearchParams(location.search).get("id") || (path === "product.html" ? "PRD-001" : "");
+        var current = (path === "product.html" || path === "datasheet.html") &&
+          window.BEHINTECK && window.BEHINTECK.products.find(function (p) { return p.id === currentId; });
+        var downloads = '<a href="' + hp("catalog.html") + '">' + t("toolCatalog") + '</a>' +
+          '<a download href="' + hp("downloads/BEHINTECK-Catalog" + suffix + ".pdf") + '">' + t("toolDownloadCatalog") + '</a>' +
+          '<a href="' + hp("products.html#productGrid") + '">' + t("toolSheets") + '</a>';
+        if (current) downloads += '<a download href="' + hp("downloads/" + encodeURIComponent(current.id) + suffix + ".pdf") + '">' + t("toolDownloadSheet") + '</a>';
+        downloads += '<a href="' + hp("compare.html") + '">' + t("toolCompare") + '</a>';
+        return '<details class="nav-item downloads-nav' + (active ? ' active' : '') + '"><summary>' + t("toolDownloads") +
+          ' <span class="caret" aria-hidden="true">\u25BE</span></summary><div class="nav-drop">' + downloads + '</div></details>';
+      }
       if (!n.children) {
         return '<a href="' + hp(n.href) + '"' + (active ? ' class="active"' : "") + ">" + t(n.key) + "</a>";
       }
@@ -1225,9 +1249,25 @@
     if (menuBtn) menuBtn.addEventListener("click", function () {
       document.body.classList.toggle("menu-open");
     });
+    var downloadsMenu = document.querySelector(".downloads-nav");
+    if (downloadsMenu) {
+      document.addEventListener("click", function (e) {
+        if (!downloadsMenu.contains(e.target)) downloadsMenu.open = false;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && downloadsMenu.open) {
+          downloadsMenu.open = false;
+          downloadsMenu.querySelector("summary").focus();
+        }
+      });
+    }
     var navLinks = document.querySelectorAll(".main-nav a");
     navLinks.forEach(function (a) {
-      a.addEventListener("click", function () { document.body.classList.remove("menu-open"); });
+      a.addEventListener("click", function () {
+        document.body.classList.remove("menu-open");
+        if (downloadsMenu) downloadsMenu.open = false;
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      });
     });
     var nl = document.getElementById("nlForm");
     if (nl) nl.addEventListener("submit", function (e) {

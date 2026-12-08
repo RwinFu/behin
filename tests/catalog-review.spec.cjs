@@ -476,3 +476,89 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("header downloads works with keyboard/touch and product actions appear above specifications", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    const suffix = lang === "en" ? "-en" : "";
+    for (const width of [390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/product.html?id=TI-WIRE-001");
+      const actions = page.locator(".detail-tools");
+      assert.equal(await actions.locator("[data-compare]").count(), 1);
+      assert.equal(
+        await page.locator("#app > .page-head + .detail-tools").count(),
+        1,
+      );
+      const headBox = await page.locator("#app > .page-head").boundingBox();
+      const actionBox = await actions.boundingBox();
+      assert.ok(
+        actionBox.y >= headBox.y + headBox.height - 1 && actionBox.y < 700,
+      );
+      if (width <= 1180) await page.locator("#menuBtn").click();
+      const summary = page.locator(".downloads-nav > summary");
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        "",
+      );
+      const menu = page.locator(".downloads-nav .nav-drop");
+      await menu.waitFor({ state: "visible" });
+      assert.equal(await menu.locator('a[href="catalog.html"]').count(), 1);
+      assert.equal(
+        await menu.locator('a[href="products.html#productGrid"]').count(),
+        1,
+      );
+      assert.equal(await menu.locator('a[href="compare.html"]').count(), 1);
+      assert.equal(
+        await menu
+          .locator(
+            `a[download][href="downloads/BEHINTECK-Catalog${suffix}.pdf"]`,
+          )
+          .count(),
+        1,
+      );
+      assert.equal(
+        await menu
+          .locator(`a[download][href="downloads/TI-WIRE-001${suffix}.pdf"]`)
+          .count(),
+        1,
+      );
+      const menuBox = await menu.boundingBox();
+      assert.ok(
+        menuBox.x >= 0 && menuBox.x + menuBox.width <= width,
+        `${lang} ${width}: dropdown fits`,
+      );
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        null,
+      );
+      if (
+        width <= 1180 &&
+        !(await page
+          .locator("body")
+          .evaluate((el) => el.classList.contains("menu-open")))
+      )
+        await page.locator("#menuBtn").click();
+      await summary.click();
+      assert.equal(
+        await page.locator(".downloads-nav").getAttribute("open"),
+        "",
+      );
+      await menu.locator('a[href="compare.html"]').click();
+      await page.waitForURL("**/compare.html");
+      assert.equal(await page.locator("body.menu-open").count(), 0);
+    }
+    await page.goto(BASE + "/product.html?id=INVALID");
+    assert.equal(await page.locator(".downloads-nav a[download]").count(), 1);
+    assert.equal(await page.locator(".detail-tools").count(), 0);
+    await page.goto(BASE + "/index.html");
+    assert.equal(await page.locator(".downloads-nav").count(), 1);
+    assert.equal(await page.locator(".downloads-nav a[download]").count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

@@ -13,6 +13,7 @@ python3 -m http.server 8080 --bind 0.0.0.0 --directory behinteck
 - `products.html`: all 42 products in four categories; search and grade/category filters.
 - `product.html?id=...`: technical product details and links to comparison / datasheet.
 - `compare.html`: compare up to four selected products.
+- Header **Downloads** menu: complete catalog, direct PDF, datasheet selection and comparison; product pages include a contextual PDF link and a top action toolbar.
 - `catalog.html`: complete, printable product catalog.
 - `datasheet.html?id=...`: individual product datasheet.
 - `downloads/`: Persian and English PDFs for all 42 products and the complete catalog.
