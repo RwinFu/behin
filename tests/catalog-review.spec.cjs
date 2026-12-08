@@ -318,3 +318,36 @@ test("all technical product and application details render without broken IDs", 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("exclusive homepage hero loads with separate, padded text on mobile and both language directions", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [320, 390, 760, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/index.html");
+      const photo = page.locator(".hero-studio .hero-media img");
+      assert.equal(
+        await photo.getAttribute("src"),
+        "images/hero-titanium-studio.jpg",
+      );
+      await photo.evaluate((im) => im.decode());
+      const box = await page.locator(".hero-copy").boundingBox();
+      assert.ok(
+        box.x >= 17 && box.x + box.width <= width - 17,
+        `${lang} ${width}: text margins`,
+      );
+      if (width <= 900) {
+        const image = await photo.boundingBox();
+        assert.ok(
+          image.y + image.height <= box.y + 1,
+          `${lang} ${width}: photo above text`,
+        );
+      }
+      assert.equal(await page.locator(".hero-media.parallax").count(), 0);
+      assert.equal(await photo.evaluate((im) => im.naturalWidth), 1584);
+    }
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
