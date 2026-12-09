@@ -1370,12 +1370,7 @@ html[data-theme="light"] .range-card:hover {
   color: #6a798b;
   margin: 14px 0;
 }
-#productCalculatorSlot .optional-calculator {
-  width: 100%;
-  max-width: none;
-  margin: 18px 0 0;
-  background: white;
-}
+
 .grade-picker {
   display: flex;
   align-items: center;
@@ -1685,4 +1680,229 @@ html[data-theme="light"] .range-card:hover {
     flex-direction: column;
     width: 100%;
   }
+}
+
+/* Review: real local bold Persian type, readable navy bands and floating estimator. */
+@font-face {
+  font-family: Vazirmatn;
+  src: url("../fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+html[lang="fa"] .eyebrow,
+html[lang="fa"] .ph-title,
+html[lang="fa"] .ph-tag,
+html[lang="fa"] .pr-key,
+html[lang="fa"] .ttable th,
+html[lang="fa"] .section-specs dt {
+  font-family: var(--ff-fa);
+  letter-spacing: normal;
+}
+.site-header .brand-sub {
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.main-nav a,
+.downloads-nav > summary,
+.plate-head .ph-title,
+.calculator-grid label,
+.optional-calculator summary,
+.section-specs dt {
+  font-weight: 700;
+}
+.plate-head .ph-title {
+  font-size: 13px;
+  color: #fff;
+}
+.plate-head .ph-tag {
+  font-weight: 700;
+  color: #d6e3f3;
+  letter-spacing: 0.04em;
+}
+html[data-theme="light"] .section.navy {
+  --txt-inv: #f4f7fc;
+  --txt-inv-mute: #d6e1ef;
+  background: #173454;
+  color: #f4f7fc;
+}
+html[data-theme="light"] .section.navy h2,
+html[data-theme="light"] .section.navy h3 {
+  color: #f4f7fc;
+  font-weight: 800;
+  line-height: 1.55;
+}
+html[data-theme="light"] .section.navy .lead,
+html[data-theme="light"] .section.navy .eyebrow {
+  color: #d6e1ef;
+}
+.grade-reference-section h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: normal;
+}
+#gradeReferenceTable {
+  min-width: 760px;
+  color: #173454;
+}
+#gradeReferenceTable th {
+  font-weight: 700;
+  font-size: 13px;
+}
+#gradeReferenceTable tbody th,
+#gradeReferenceTable td:nth-child(2) {
+  font-weight: 700;
+}
+#gradeReferenceTable td:nth-child(3) {
+  font-weight: 600;
+  line-height: 1.9;
+}
+.floating-calculator {
+  position: fixed;
+  inset-inline-start: 20px;
+  bottom: 20px;
+  z-index: 160;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  border: 1px solid #bacbdf;
+  border-radius: 13px;
+  box-shadow: 0 8px 28px #17345424;
+  background: #fff;
+  overflow: hidden;
+  color: #173454;
+}
+.floating-calculator > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  list-style: none;
+  padding: 15px 19px;
+  min-height: 52px;
+  background: #173454;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.floating-calculator > summary::-webkit-details-marker {
+  display: none;
+}
+.floating-calculator > summary::after {
+  content: "+";
+  font-size: 22px;
+  line-height: 1;
+  font-family: var(--ff-en);
+}
+.floating-calculator[open] > summary::after {
+  content: "×";
+}
+.floating-calculator > summary:focus-visible {
+  outline: 3px solid #9bc2fb;
+  outline-offset: -4px;
+}
+.floating-calculator[open] {
+  width: 410px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.floating-calculator[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.floating-calculator .calculator-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 18px;
+  margin: 0;
+  gap: 13px;
+}
+.floating-calculator .calculator-grid label {
+  font-size: 11px;
+  gap: 6px;
+}
+.floating-calculator .calculator-grid input,
+.floating-calculator .calculator-grid select {
+  padding: 9px;
+  min-height: 40px;
+}
+.floating-calculator > output {
+  font-size: 19px;
+  background: #edf3fc;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 0 18px;
+  line-height: 1.8;
+}
+.floating-calculator > p {
+  padding: 0 18px;
+  margin-block: 12px;
+  font-size: 11px;
+}
+.floating-calculator .calculator-close {
+  margin: 0 18px 18px;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+body:has(.floating-calculator) .back-to-top {
+  bottom: 100px;
+}
+@media (max-width: 640px) {
+  .floating-calculator {
+    inset-inline-start: 12px;
+    bottom: 135px;
+    max-width: calc(100vw - 24px);
+  }
+  .floating-calculator > summary {
+    font-size: 12px;
+    padding: 12px 15px;
+    min-height: 46px;
+  }
+  .floating-calculator[open] {
+    max-height: calc(100dvh - 225px);
+  }
+  body:has(.floating-calculator) .back-to-top {
+    bottom: 205px;
+  }
+}
+@media print {
+  .floating-calculator {
+    display: none !important;
+  }
+}
+.grade-reference-section .section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.grade-reference-section .section-head h2 {
+  display: block !important;
+  margin: 0;
+}
+.grade-reference-section .section-head .lead {
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+html[lang="fa"] .grade-reference-section > .wrap > p {
+  font-family: var(--ff-fa) !important;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+#gradeReferenceTable tbody th {
+  background: inherit;
+  text-transform: none;
+  color: #173454;
+}
+.brand-sub,
+.pr-key,
+.filter-group label,
+.field label,
+.eyebrow {
+  font-weight: 700;
 }

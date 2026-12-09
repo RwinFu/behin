@@ -37,3 +37,7 @@ See `../docs/engineer-feedback.md` for the implemented feedback, deferred photo 
 `js/product-list.js` renders the reference-inspired catalog cards. The eight-family taxonomy lives in `window.BEHINTECK.families` at the end of `js/data.js`; every product belongs to exactly one family. Original four-category bookmarks are accepted via `legacy_cat`. Shared home/titanium supply links use the same eight families. Card dimensions are existing catalog values only; unresolved sizes are explicitly RFQ-dependent. No certificate statements are inferred from the visual reference.
 
 `js/catalog-sections.js` shares accessible in-page links, the full 42-row reference matrix and localized PDF downloads between product-list and detail pages. `js/product-detail.js` renders the six ordered product sections. Unresolved grades keep their stated scope; properties from other grades are never substituted.
+
+## Typography and estimator review
+
+Public Persian material wording now uses «آلیاژ» and English alloy-family/navigation labels use “Alloys”; existing URLs remain compatible. A bundled OFL-licensed Vazirmatn Bold face supports offline bold Persian text. Grade pages show a four-column technical reference table, not price ranges or price cards. Historical prices are removed from the public runtime datasets. The weight-only estimator is now a fixed, collapsible floating panel on non-document pages, with keyboard/close controls and mobile-safe positioning; its formulas and input validation are unchanged.

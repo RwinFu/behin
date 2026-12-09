@@ -266,47 +266,41 @@ Object.assign(window.BEHINTECK, {
       "validation": "Distinct alloy family; Ni content and transformation temperatures essential"
     }
   ],
-  "grade_pricing": [
+  "grade_reference": [
     {
       "grade": "Grade 1 & 2",
       "tech": "تیتانیوم خالص تجاری (CP)",
       "apps": "ساخت قطعات عمومی و تجهیزات؛ انتخاب نهایی طبق الزامات کاربرد تأیید شود.",
-      "price": "۱۱ تا ۱۸ دلار/کیلو",
       "std": "ASTM B265 / B338 / B348"
     },
     {
       "grade": "Grade 4",
       "tech": "خالص تجاری استحکام بالا",
       "apps": "فیکسچر ایمپلنت‌های دندانی و ابزارهای جراحی",
-      "price": "۲۰ تا ۳۵ دلار/کیلو",
       "std": "ASTM F67"
     },
     {
       "grade": "Grade 5",
       "tech": "Ti-6Al-4V (آلفا-بتا)",
       "apps": "ساخت قطعات عمومی و تجهیزات؛ انتخاب نهایی طبق الزامات کاربرد تأیید شود.",
-      "price": "۱۶ تا ۴۲ دلار/کیلو",
       "std": "ASTM B348 / AMS 4928"
     },
     {
       "grade": "Grade 7",
       "tech": "Ti-0.2Pd (حاوی پالادیوم)",
       "apps": "مقاومت استثنایی در اسیدهای بسیار خشن شیمیایی و کلرآلکالی",
-      "price": "۸۵ تا ۱۸۰ دلار/کیلو",
       "std": "ASTM B265 / B348"
     },
     {
       "grade": "Grade 9 & 12",
       "tech": "Ti-3Al-2.5V / Ti-Mo-Ni",
       "apps": "لوله‌های هیدرولیک، فریم دوچرخه، مبدل‌های ضدخوردگی شکافی",
-      "price": "۲۸ تا ۴۰ دلار/کیلو",
       "std": "ASTM B338 / B861"
     },
     {
       "grade": "Grade 23 ELI",
       "tech": "Ti-6Al-4V ELI پزشکی",
-      "apps": "ایمپلنت ارتوپدی، پلاک جمجمه/ستون فقرات، دیسک دندانی CAD/CAM (بالاترین حاشیه سود)",
-      "price": "۳۲ تا ۹۵ دلار/کیلو",
+      "apps": "ایمپلنت ارتوپدی، پلاک جمجمه/ستون فقرات، دیسک دندانی CAD/CAM",
       "std": "ASTM F136 / ISO 5832-3"
     }
   ],
@@ -525,7 +519,7 @@ Object.assign(window.BEHINTECK, {
       "publisher": "EN",
       "edition": "Use current adopted edition",
       "url": "https://www.dinmedia.de/",
-      "fa": "انواع مدارک بازرسی مواد"
+      "fa": "انواع مدارک بازرسی آلیاژ"
     },
     {
       "code": "AWS A5.16/A5.16M",

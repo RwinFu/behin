@@ -55,10 +55,6 @@
     return '<a class="card" href="product.html?id=' + p.id + '" style="text-decoration:none;"><div class="card-body" style="padding:18px;gap:8px;"><span class="card-index">' + p.id + "</span><h3 class=\"card-title\" style=\"font-size:1rem;\">" + p.name + "</h3><p class=\"card-desc\" style=\"font-size:.85rem;\">" + p.desc_fa + "</p></div></a>";
   }).join("");
 
-  var priceBlock = g.price
-    ? '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("priceTag") + '</span><span class="ph-tag">' + t("fobTag") + '</span></div><div class="plate-body"><div class="plate-row"><span class="pr-key">' + t("refRange") + '</span><span class="pr-val">' + g.price + '</span></div><div class="plate-row"><span class="pr-key">Status</span><span class="pr-val" style="color:var(--steel);">Indicator — not a confirmed quotation</span></div></div></div>'
-    : '<div class="alert" data-aos="fade-up">' + t("priceAlert") + '</div>';
-
   app.innerHTML =
   '<section class="page-head" style="padding-bottom:52px;"><div class="wrap">' +
   '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="grades.html">' + t("grades") + '</a><span>/</span><span>' + g.id + "</span></div>" +
@@ -92,12 +88,9 @@
   '<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;"><p style="font-size:.95rem;">' + g.apps_fa + "</p></div></div>" +
   "</div></div>" +
 
-  '<div class="grid-3 mt-4">' +
+  '<div class="grid-2 mt-4">' +
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("governingStandard") + '</span><span class="ph-tag">' + g.stds.length + "</span></div><div class=\"plate-body\">" +
     g.stds.map(function(s){ return '<a class="plate-row" style="color:inherit;" href="standards.html"><span class="pr-key">' + s + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>"; }).join("") +
-    "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">PRICE</span><span class="ph-tag">INDICATOR</span></div><div class="plate-body" style="padding:16px;">' +
-    (g.price ? '<p style="font-size:1.3rem;font-weight:700;color:var(--navy);font-family:var(--ff-mono);">' + g.price + "</p><p style=\"font-size:.8rem;color:var(--steel);\">China FOB 2026 reference band</p>" : '<p style="color:var(--steel);font-size:.9rem;">—</p>') +
     "</div></div>" +
     '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("dataTitle") + '</span><span class="ph-tag">REF</span></div><div class="plate-body" style="padding:16px;">' +
     '<p style="font-size:.82rem;color:var(--txt-soft);">' + t("dataNote") + '</p>' +
@@ -108,7 +101,6 @@
 
   (relatedInd.length ? '<div class="mt-4"><h3>' + t("exploreIndustries") + "</h3><div class=\"flex gap-2 mt-2\" style=\"flex-wrap:wrap;\">" +
     relatedInd.map(function(i){ return '<a class="btn magnetic ripple btn-outline btn-sm" href="industry.html?id=' + i.id + '">' + i.icon + " " + i.name + "</a>"; }).join("") + "</div></div>" : "") +
-  priceBlock +
   "</div></section>";
 
   document.querySelectorAll("[data-i18n]").forEach(function(el){

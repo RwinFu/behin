@@ -54,24 +54,24 @@
 </div>
 </div>
 </section>
-<!-- ============ 2026 PRICE REFERENCE TABLE ============ -->
-<section class="section navy" data-aos="fade-up" style="padding:70px 0;">
+<!-- ============ GRADE REFERENCE TABLE ============ -->
+<section class="section navy grade-reference-section" data-aos="fade-up" style="padding:70px 0;">
 <div class="wrap">
 <div class="section-head">
-<span class="eyebrow" data-i18n="grEyeMarket" style="color:#C9A227;">Market 2026 · نرخ مرجع بازار</span>
-<h2 class="mt-2" data-i18n="priceSecH2">جدول مرجع قیمت گریدهای تیتانیوم (۲۰۲۶)</h2>
-<p class="lead" data-i18n="priceSecLead" style="color:var(--txt-inv-mute);">بازه‌های قیمتی مرجع با واکس FOB چین برای سال ۲۰۲۶ — شاخص‌ها برای راهنمایی هستند، نه پیشنهاد قیمت.</p>
+<span class="eyebrow" data-i18n="gradeReferenceEyebrow">GRADE REFERENCE · مرجع گریدها</span>
+<h2 class="mt-2" data-i18n="gradeReferenceTitle">جدول مرجع گریدهای تیتانیوم</h2>
+<p class="lead" data-i18n="gradeReferenceLead" style="color:var(--txt-inv-mute);">نام فنی، کاربردهای مرجع و استانداردهای مرتبط؛ انتخاب نهایی طبق الزامات سفارش.</p>
 </div>
 <div class="ttable-scroll" data-aos="fade-up">
-<table class="ttable" id="priceTable">
+<table class="ttable" id="gradeReferenceTable">
 <thead><tr>
 <th data-i18n="thGrade">گرید / آلیاژ</th><th data-i18n="thTechName">نام فنی</th><th data-i18n="thMainApp">کاربرد اصلی</th>
-<th data-i18n="thRange">بازه مرجع ۲۰۲۶</th><th data-i18n="thStd">استاندارد پرکاربرد</th>
+<th data-i18n="thStd">استاندارد پرکاربرد</th>
 </tr></thead>
 <tbody></tbody>
 </table>
 </div>
-<p class="mt-3" data-i18n="priceSecNote" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);">منبع: تحلیل بازار ۲۰۲۶ — شاخص مرجع، نه پیشنهاد فروش.</p>
+<p class="mt-3" data-i18n="gradeReferenceNote" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);">اطلاعات برای انتخاب اولیه است؛ صلاحیت کاربرد و ویرایش استاندارد باید جداگانه تأیید شود.</p>
 </div>
 </section>
 <!-- ============ SPECIALTY ALLOYS ============ -->
@@ -80,7 +80,7 @@
 <div class="section-head">
 <span class="eyebrow" data-i18n="grEyeSpecial">Specialty Alloys · آلیاژهای ویژه</span>
 <h2 class="mt-2" data-i18n="specSecH2">آلیاژهای ویژه</h2>
-<p class="lead" data-i18n="specSecLead">اطلاعات مرجع آلیاژها برای بررسی و انتخاب اولیه ماده.</p>
+<p class="lead" data-i18n="specSecLead">اطلاعات مرجع آلیاژها برای بررسی و انتخاب اولیه آلیاژ.</p>
 </div>
 <div class="card-grid stagger" data-aos="fade-up" id="alloyGrid"></div>
 </div>
@@ -143,14 +143,21 @@
   document.getElementById("fType").addEventListener("change", render);
   render();
 
-  // ---- 2026 price reference table ----
+  // ---- Technical grade reference; no public price ranges ----
   (function () {
-    var body = document.querySelector("#priceTable tbody");
-    if (!body || !D.grade_pricing) return;
-    body.innerHTML = D.grade_pricing.map(function (p) {
-      return "<tr><td><b>" + p.grade + "</b></td><td>" + p.tech + "</td><td>" + p.apps +
-        "</td><td style=\"color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;\">" + p.price +
-        "</td><td>" + p.std + "</td></tr>";
+    var body = document.querySelector("#gradeReferenceTable tbody");
+    if (!body || !D.grade_reference) return;
+    var en = window.BEHINTECK_I18N.lang() === "en";
+    var english = [
+      ["Commercially pure titanium (CP)","General components and equipment; final selection requires application-specific verification."],
+      ["High-strength commercially pure titanium","Dental components and surgical instruments; independent technical and regulatory approval required."],
+      ["Ti-6Al-4V (alpha-beta)","General components and equipment; final selection requires application-specific verification."],
+      ["Ti-0.2Pd (palladium-bearing)","Corrosion-resistant chemical and chlor-alkali equipment; verify service conditions."],
+      ["Ti-3Al-2.5V / Ti-Mo-Ni","Hydraulic tubing, bicycle frames and corrosion-resistant heat exchangers."],
+      ["Ti-6Al-4V ELI","Medical components; independent technical and regulatory approval required."]
+    ];
+    body.innerHTML = D.grade_reference.map(function (p, i) {
+      return "<tr><th scope=\"row\">" + p.grade + "</th><td>" + (en?english[i][0]:p.tech) + "</td><td>" + (en?english[i][1]:p.apps) + "</td><td><bdi>" + p.std + "</bdi></td></tr>";
     }).join("");
   })();
 
