@@ -10,7 +10,7 @@ python3 -m http.server 8080 --bind 0.0.0.0 --directory behinteck
 
 - `index.html`: homepage; prominent supply forms and general application groups.
 - `materials.html`, `material-titanium.html`: material families, forms and reference grades.
-- `products.html`: all 42 products in four categories; search and grade/category filters.
+- `products.html`: all 42 products in eight supply families; reference-inspired navy/ice-blue cards, family pills, search and grade/category filters.
 - `product.html?id=...`: technical product details and links to comparison / datasheet.
 - `compare.html`: compare up to four selected products.
 - Header **Downloads** menu: complete catalog, direct PDF, datasheet selection and comparison; product pages include a contextual PDF link and a top action toolbar.
@@ -31,3 +31,7 @@ Light surfaces, industrial navy text and dark-blue accent `#173454` (hover `#0F2
 ## Development and review
 
 See `../docs/engineer-feedback.md` for the implemented feedback, deferred photo work, validation and PDF regeneration commands. No build step is required to serve the site. Technical reference values and application suitability must be approved independently; these documents are not certificates of conformity.
+
+## Product-range UI
+
+`js/product-list.js` renders the reference-inspired catalog cards. The eight-family taxonomy lives in `window.BEHINTECK.families` at the end of `js/data.js`; every product belongs to exactly one family. Original four-category bookmarks are accepted via `legacy_cat`. Shared home/titanium supply links use the same eight families. Card dimensions are existing catalog values only; unresolved sizes are explicitly RFQ-dependent. No certificate statements are inferred from the visual reference.

@@ -16,23 +16,19 @@
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
 <link href="css/catalog-tools.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="product-range-page">
 <div class="scroll-progress"></div>
 <div id="header-slot"></div>
 <section class="page-head">
-<div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
-<div class="float-shape fs-2" data-depth="0.4" style="top:10%;right:8%;"><svg height="64" viewBox="0 0 64 64" width="64"><circle cx="32" cy="32" fill="rgba(255,255,255,.06)" r="27" stroke="rgba(201,162,39,.6)" stroke-width="1.5"></circle><text fill="#C9A227" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" text-anchor="middle" x="32" y="38">Ti</text></svg></div>
-<div class="float-shape fs-3" data-depth="0.6" style="bottom:14%;left:5%;"><svg height="54" viewBox="0 0 54 54" width="54"><rect fill="none" height="40" rx="4" stroke="rgba(174,184,194,.5)" stroke-width="1.5" width="40" x="7" y="7"></rect><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"></path></svg></div>
-<div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECK</div>
-</div>
 <div class="wrap" style="position:relative;z-index:2;">
 <div class="breadcrumb"><a data-i18n="home" href="index.html">خانه</a><span>/</span><span data-i18n="products">محصولات</span></div>
-<h1 data-i18n="prodH1">کاتالوگ محصولات تیتانیوم</h1>
-<p class="lead" data-i18n="prodLead">محصولات تیتانیوم در دسته‌بندی منظم اشکال عرضه؛ جستجو بر اساس نام، دسته و گرید. شرایط تأمین در استعلام تأیید می‌شود.</p>
+<h1 data-i18n="prodH1">محصولات در یک نگاه</h1>
+<p class="lead" data-i18n="prodLead">هشت خانوادهٔ محصول، از میلگرد و ورق تا سیم و قطعات ویژه؛ مشخصات مرجع را بررسی و محصولات را مقایسه کنید.</p>
 </div>
 </section>
-<section class="section" style="padding-top:40px;">
+<section class="section range-section" style="padding-top:24px;">
 <div class="wrap">
+<div class="family-filter" id="familyFilters" role="group"></div>
 <!-- filters -->
 <div class="filter-bar">
 <div class="search-box">
@@ -41,21 +37,21 @@
 </div>
 <div class="filter-divider"></div>
 <div class="filter-group">
-<label data-i18n="category">دسته</label>
+<label data-i18n="category" for="fCat">دسته</label>
 <select class="select" id="fCat">
 <option data-i18n="all" value="all">همه</option>
 </select>
 </div>
 <div class="filter-group">
-<label data-i18n="grade">گرید</label>
+<label data-i18n="grade" for="fGrade">گرید</label>
 <select class="select" id="fGrade">
 <option data-i18n="all" value="all">همه</option>
 </select>
 </div>
 </div>
 <div class="flex justify-between align-center mb-3" style="flex-wrap:wrap;gap:12px;">
-<p class="eyebrow" id="resultCount" style="color:var(--steel);"></p>
-<span class="form-note" id="noteCat"></span>
+<p class="eyebrow" id="resultCount" aria-live="polite" style="color:var(--steel);"></p>
+
 </div>
 <div class="card-grid" id="productGrid"></div>
 <div class="center mt-3" id="noResults" style="display:none;">
@@ -69,71 +65,6 @@
 <script src="js/datasets.js"></script>
 <script src="js/site.js"></script>
 <script src="js/motion.js"></script>
-<script>
-(function(){
-  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
-  var grid = document.getElementById("productGrid");
-
-  var cats = [], stds = [], grades = D.grades;
-  D.products.forEach(function(p){
-    if (cats.indexOf(p.cat) < 0) cats.push(p.cat);
-    if (stds.indexOf(p.std) < 0) stds.push(p.std);
-  });
-
-  function fillSel(el, arr, labelFn) {
-    arr.forEach(function(v){
-      var o = document.createElement("option");
-      o.value = (v && v.id) || v; o.textContent = labelFn(v);
-      el.appendChild(o);
-    });
-  }
-  fillSel(document.getElementById("fCat"), cats, function(c){
-    var fa = D.products.filter(function(p){ return p.cat === c; })[0];
-    return fa ? (fa.cat_fa + "  ·  " + c) : c;
-  });
-  fillSel(document.getElementById("fGrade"), grades, function(g){ return g.code; });
-
-  function card(p) {
-    p = Object.assign({}, p);
-    if (window.BEHINTECK_I18N.lang() === "fa") { p.name = p.fa; p.desc_en = p.desc_fa; }
-    var st = p.status === "available_for_sourcing"
-      ? '<span class="pill-status pill-ok">' + t("available") + "</span>"
-      : '<span class="pill-status pill-wait">' + t("confirm") + "</span>";
-    return '<article class="card mesh-card"><div class="card-media"><span class="card-badge">' + p.cat + "</span>" +
-      '<img src="images/' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' +
-      '<div class="card-body"><span class="card-index">' + p.id + " · " + p.std + "</span>" +
-      "<h3 class=\"card-title\">" + p.name + "</h3><p class=\"card-desc\">" + p.desc_en + "</p>" +
-      '<div class="card-meta">' + p.grades.slice(0,4).map(function(g){ var gd=H.find("grades",g); return '<span class="chip">' + (gd?gd.code:g) + "</span>"; }).join("") + "</div>" +
-      '<div class="card-foot" style="justify-content:space-between;"><div>' + st + "</div>" +
-      '<a class="btn magnetic ripple btn-outline btn-sm" href="product.html?id=' + p.id + '">' + t("viewDetail") + ' <span class="arrow">→</span></a></div></div></article>';
-  }
-
-  function render() {
-    var q = document.getElementById("fSearch").value.trim().toLowerCase();
-    var c = document.getElementById("fCat").value;
-    var g = document.getElementById("fGrade").value;
-
-    grid.innerHTML = "";
-    var shown = 0;
-    D.products.forEach(function(p){
-      var ok = (!q || (p.name + " " + p.fa + " " + p.desc_en + " " + p.desc_fa).toLowerCase().indexOf(q) >= 0)
-        && (c === "all" || p.cat === c)
-
-        && (g === "all" || p.grades.indexOf(g) >= 0);
-      if (ok) { grid.insertAdjacentHTML("beforeend", card(p)); shown++; }
-    });
-    document.getElementById("resultCount").textContent = t("resultsPrefix") + shown + " / " + D.products.length + t("resultsSuffix");
-    document.getElementById("noResults").style.display = shown ? "none" : "block";
-    grid.style.display = shown ? "grid" : "none";
-  }
-  ["fSearch","fCat","fGrade"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", render);
-    document.getElementById(id).addEventListener("change", render);
-  });
-  var initialCategory = new URLSearchParams(location.search).get("category");
-  if (cats.indexOf(initialCategory) >= 0) document.getElementById("fCat").value = initialCategory;
-  render();
-})();
-</script>
+<script src="js/product-list.js"></script>
 <script defer="True" src="js/catalog-tools.js"></script></body>
 </html>

@@ -1352,3 +1352,21 @@ window.BEHINTECK = {
     }
   ]
 };
+
+/* Display taxonomy: eight supply families. Keep legacy URLs resolvable. */
+window.BEHINTECK.families = [
+  {id:"bar-billet",name:"Bar & Billet",fa:"میلگرد و شمش",tag:"BAR",image:"products/prd-001.jpg",products:["PRD-001","PRD-002","PRD-003","PRD-010","TI-BAR-001","TI-BAR-002","TI-BAR-003","TI-BILLET-001","TI-INGOT-001"]},
+  {id:"sheet-plate",name:"Sheet, Plate & Coil",fa:"ورق، صفحه و کویل",tag:"SHEET",image:"products/ti-sheet-001.jpg",products:["PRD-004","PRD-005","TI-PLATE-001","TI-SHEET-001","TI-STRIP-001","TI-COIL-001","TI-CLAD-001"]},
+  {id:"tube",name:"Tube",fa:"تیوب",tag:"TUBE",image:"products/prd-006.jpg",products:["PRD-006","PRD-007","TI-TUBE-001","TI-TUBE-002"]},
+  {id:"pipe",name:"Pipe",fa:"پایپ",tag:"PIPE",image:"products/prd-008.jpg",products:["PRD-008","PRD-009","TI-PIPE-001","TI-PIPE-002"]},
+  {id:"wire",name:"Wire & Welding Filler",fa:"سیم و فیلر جوش",tag:"WIRE",image:"products/ti-wire-001.jpg",products:["PRD-012","TI-WIRE-001","TI-WELD-001"]},
+  {id:"forging",name:"Forging & Casting",fa:"فورج و ریخته‌گری",tag:"FORGING",image:"products/ti-forg-002.jpg",products:["PRD-011","TI-FORG-001","TI-FORG-002","TI-CAST-001"]},
+  {id:"components",name:"Fittings & Components",fa:"اتصالات و قطعات",tag:"PARTS",image:"products/ti-fit-001.jpg",products:["PRD-013","TI-FIT-001","TI-FLANG-001","TI-FAST-001","TI-FAST-002","TI-MACH-001"]},
+  {id:"specialty",name:"Specialty Products",fa:"محصولات ویژه",tag:"SPECIALTY",image:"products/ti-mesh-001.jpg",products:["TI-POW-001","TI-POW-002","TI-MESH-001","TI-ANODE-001","TI-NITI-001"]}
+];
+window.BEHINTECK.families.forEach(function(family){
+  family.products.forEach(function(id){
+    var p=window.BEHINTECK.products.find(function(product){return product.id===id;});
+    if(p){p.legacy_cat=p.cat;p.family=family.id;p.cat=family.name;p.cat_fa=family.fa;}
+  });
+});
