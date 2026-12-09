@@ -516,7 +516,7 @@ test("header downloads works with keyboard/touch and product actions appear abov
       assert.equal(
         await menu
           .locator(
-            `a[download][href="downloads/BEHINTECK-Catalog${suffix}.pdf"]`,
+            `a[download][href="downloads/BEHINTECH-Catalog${suffix}.pdf"]`,
           )
           .count(),
         1,
@@ -873,6 +873,46 @@ test("calculator floats after scrolling, closes accessibly, and fits mobile with
     }
     await page.goto(BASE + "/catalog.html");
     assert.equal(await page.locator("#floatingCalculator").count(), 0);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("BEHINTECH spelling appears consistently in visible branding and canonical downloads", async () => {
+  const { ctx, page, errors } = await open();
+  const routes = fs
+    .readdirSync(path.join(__dirname, "../behinteck"))
+    .filter((x) => x.endsWith(".html"));
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const route of routes) {
+      await page.goto(
+        BASE + "/" + route + (route === "datasheet.html" ? "?id=PRD-001" : ""),
+      );
+      assert.ok((await page.title()).includes("BEHINTECH"), route);
+      assert.ok(
+        (await page.locator(".brand-name").allTextContents()).every(
+          (s) => s === "BEHINTECH",
+        ),
+        route,
+      );
+      assert.ok(
+        !/BEHINTECK/.test(await page.locator("body").innerText()),
+        route,
+      );
+    }
+    await page.goto(BASE + "/catalog.html");
+    const href =
+      "downloads/BEHINTECH-Catalog" + (lang === "en" ? "-en" : "") + ".pdf";
+    assert.equal(await page.locator("#downloadPDF").getAttribute("href"), href);
+    const pdf = await page.request.get(BASE + "/" + href);
+    assert.equal(pdf.status(), 200);
+    assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
+    const legacy = await page.request.get(
+      BASE + "/" + href.replace("BEHINTECH", "BEHINTECK"),
+    );
+    assert.equal(legacy.status(), 200);
+    assert.ok((await pdf.body()).equals(await legacy.body()));
   }
   assert.deepEqual(errors, []);
   await ctx.close();

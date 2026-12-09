@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECK — Advanced Motion Engine
+   BEHINTECH — Advanced Motion Engine
    GitHub-style libraries: Lenis (smooth scroll) · GSAP + ScrollTrigger +
    ScrollTo · AOS · vanilla-tilt-style 3D · SplitText-style text reveal.
    Every feature ships with an offline fallback so nothing breaks without

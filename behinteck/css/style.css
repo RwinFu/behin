@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECK — Premium Industrial Design System
+   BEHINTECH — Premium Industrial Design System
    Titanium & Specialty Alloys B2B Platform
    ----------------------------------------------------------------
    Palette
@@ -662,7 +662,7 @@ body.menu-open .menu-btn span::after { top: 0; transform: rotate(-45deg); }
 }
 
 /* ==========================================================================
-   BEHINTECK — Motion & Polish System (GitHub-style animation libraries)
+   BEHINTECH — Motion & Polish System (GitHub-style animation libraries)
    Uses AOS + GSAP/ScrollTrigger when available; ships with a full offline
    fallback (IntersectionObserver + rAF) so motion works everywhere.
    ========================================================================== */
@@ -865,7 +865,7 @@ body { animation: pageIn .6s ease both; }
 .ttable tbody tr:hover td { box-shadow: inset 3px 0 0 var(--accent); }
 
 /* ==========================================================================
-   BEHINTECK — 3D & Advanced Motion System
+   BEHINTECH — 3D & Advanced Motion System
    GitHub-style: Lenis smooth-scroll · GSAP ScrollTo/ScrollTrigger ·
    vanilla-tilt 3D · custom 3D transforms + scroll reveals
    ========================================================================== */
@@ -1119,7 +1119,7 @@ h1.title-shine::after, h2.title-shine::after {
 }
 
 /* ==========================================================================
-   DESIGN V2 — Dark system per BEHINTECK design mockup
+   DESIGN V2 — Dark system per BEHINTECH design mockup
    Near-black navy pages · signal-red CTAs · Montserrat · rounded cards
    ========================================================================== */
 
