@@ -150,20 +150,17 @@
     }
     function formLinks() {
       return (
-        '<div class="supply-links">' +
-        [
-          ["Bar / Billet", "toolBar"],
-          ["Sheet / Plate", "toolFlat"],
-          ["Pipe / Tube", "toolTube"],
-          ["Special Forms", "toolSpecial"],
-        ]
-          .map(function (x) {
+        '<div class="supply-links family-links">' +
+        (D.families || [])
+          .map(function (f) {
             return (
               '<a href="products.html?category=' +
-              encodeURIComponent(x[0]) +
-              '">' +
-              esc(t(x[1])) +
-              ' <span aria-hidden="true">↗</span></a>'
+              encodeURIComponent(f.name) +
+              '"><img src="images/' +
+              esc(f.image) +
+              '" alt="" loading="lazy" decoding="async"><span>' +
+              esc(fa ? f.fa : f.name) +
+              '<span aria-hidden="true">↗</span></span></a>'
             );
           })
           .join("") +
@@ -201,19 +198,13 @@
         "</div>";
       home.after(forms);
     }
+    document
+      .querySelectorAll(".supply-feature .supply-links:not(.family-links)")
+      .forEach(function (links) {
+        links.outerHTML = formLinks();
+      });
     var grid = document.getElementById("productGrid");
     if (grid) {
-      var tools = document.createElement("div");
-      tools.className = "catalog-toolbar";
-      tools.innerHTML =
-        "<h2>" +
-        esc(t("toolForms")) +
-        "</h2>" +
-        formLinks() +
-        '<div class="tool-actions">' +
-        toolLinks() +
-        "</div>";
-      grid.parentElement.insertBefore(tools, grid.parentElement.firstChild);
       function addButtons() {
         grid.querySelectorAll("article").forEach(function (card) {
           if (card.querySelector("[data-compare]")) return;
@@ -490,6 +481,7 @@
         esc(t("toolCalcNote")) +
         "</p>";
       var anchor =
+        document.getElementById("productCalculatorSlot") ||
         document.querySelector("main") ||
         document.querySelector("#productGrid").parentElement;
       anchor.appendChild(calc);

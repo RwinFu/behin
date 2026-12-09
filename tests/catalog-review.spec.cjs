@@ -87,12 +87,12 @@ test("all remaining routes run in fa/en with no sensitive content, retired links
   await ctx.close();
 });
 
-test("42 products, four coherent categories, no standard filter, category deep links and grade filtering", async () => {
+test("42 products, eight supply families, no standard filter, legacy category links and grade filtering", async () => {
   const { ctx, page, errors } = await open();
   await language(page, "fa");
   assert.equal(await page.locator("#productGrid article").count(), 42);
   assert.equal(await page.locator("#fStd").count(), 0);
-  assert.equal(await page.locator("#fCat option").count(), 5);
+  assert.equal(await page.locator("#fCat option").count(), 9);
   for (const category of [
     "Bar / Billet",
     "Sheet / Plate",
@@ -103,11 +103,12 @@ test("42 products, four coherent categories, no standard filter, category deep l
       BASE + "/products.html?category=" + encodeURIComponent(category),
     );
     assert.equal(await page.locator("#fCat").inputValue(), category);
-    const cats = await page
-      .locator("#productGrid .card-badge")
-      .allTextContents();
-    assert.ok(cats.length > 0);
-    assert.ok(cats.every((c) => c === category));
+    const shown = await page.locator("#productGrid article").count();
+    const expected = await page.evaluate(
+      (c) => window.BEHINTECK.products.filter((p) => p.legacy_cat === c).length,
+      category,
+    );
+    assert.equal(shown, expected);
   }
   await page.goto(BASE + "/products.html");
   await page.selectOption("#fGrade", "GRD-005");
@@ -123,7 +124,7 @@ test("popular grades no longer show application column; forms lead the page; no 
   const { ctx, page, errors } = await open();
   await page.goto(BASE + "/material-titanium.html");
   assert.equal(await page.locator(".ttable th").count(), 2);
-  assert.equal(await page.locator(".supply-feature a").count(), 4);
+  assert.equal(await page.locator(".supply-feature a").count(), 8);
   assert.ok(
     (await page.locator(".supply-feature").boundingBox()).y <
       (await page.locator(".ttable").boundingBox()).y,
@@ -558,6 +559,198 @@ test("header downloads works with keyboard/touch and product actions appear abov
     await page.goto(BASE + "/index.html");
     assert.equal(await page.locator(".downloads-nav").count(), 1);
     assert.equal(await page.locator(".downloads-nav a[download]").count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("reference-style range has eight complete families, honest spec cards and functional category pills", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    const families = await page.evaluate(() => window.BEHINTECK.families);
+    assert.equal(families.length, 8);
+    assert.equal(new Set(families.flatMap((f) => f.products)).size, 42);
+    assert.equal(families.flatMap((f) => f.products).length, 42);
+    assert.equal(await page.locator("#familyFilters button").count(), 9);
+    assert.equal(await page.locator("#productGrid .range-footer").count(), 42);
+    const first = await page
+      .locator("#productGrid article")
+      .evaluateAll((els) => els.slice(0, 8).map((el) => el.dataset.family));
+    assert.deepEqual(
+      first,
+      families.map((f) => f.id),
+    );
+    assert.ok(
+      (
+        await page.locator("#productGrid .range-specs").first().innerText()
+      ).includes("3–300 mm"),
+    );
+    assert.ok(
+      !/EN 10204|AMS 4928|3\.1 \/ 3\.2/.test(
+        await page.locator("#productGrid").innerText(),
+      ),
+    );
+    assert.equal(
+      await page.locator(".range-card .range-standards").first().innerText(),
+      "ASTM B348",
+    );
+    for (const f of families) {
+      await page
+        .locator("#familyFilters button")
+        .filter({
+          hasText:
+            lang === "fa"
+              ? f.fa
+              : {
+                  "bar-billet": "Bar & Billet",
+                  "sheet-plate": "Sheet & Plate",
+                  tube: "Tube",
+                  pipe: "Pipe",
+                  wire: "Wire",
+                  forging: "Forging & Cast",
+                  components: "Fittings & Parts",
+                  specialty: "Specialty",
+                }[f.id],
+        })
+        .click();
+      assert.equal(await page.locator("#fCat").inputValue(), f.name);
+      assert.equal(
+        await page.locator("#productGrid article").count(),
+        f.products.length,
+      );
+      assert.ok(
+        (
+          await page
+            .locator("#productGrid article")
+            .evaluateAll((els) => els.map((el) => el.dataset.family))
+        ).every((id) => id === f.id),
+      );
+      assert.equal(
+        await page
+          .locator('#familyFilters button[aria-pressed="true"]')
+          .count(),
+        1,
+      );
+    }
+    await page.selectOption("#fCat", "all");
+    assert.equal(await page.locator("#productGrid article").count(), 42);
+    await page.fill("#fSearch", "TI-MESH-001");
+    assert.equal(await page.locator("#productGrid article").count(), 1);
+    assert.equal(
+      await page.locator("#productGrid article").getAttribute("data-family"),
+      "specialty",
+    );
+    await page.fill("#fSearch", "nothing-matches-this");
+    await page.locator("#resetFilters").click();
+    assert.equal(await page.locator("#productGrid article").count(), 42);
+    for (const f of families) {
+      await page.goto(
+        BASE + "/products.html?category=" + encodeURIComponent(f.name),
+      );
+      assert.equal(
+        await page.locator("#productGrid article").count(),
+        f.products.length,
+      );
+    }
+    await page.goto(BASE + "/index.html");
+    assert.equal(
+      await page.locator(".supply-feature .family-links a").count(),
+      8,
+    );
+    assert.equal(
+      await page.locator(".supply-feature .family-links img").count(),
+      8,
+    );
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("ordered product sections, grade selection, matrix and download anchors work in both languages", async () => {
+  const { ctx, page, errors } = await open();
+  const ids = [
+    "product-specs",
+    "product-grades",
+    "product-forms",
+    "product-standards",
+    "specification-matrix",
+    "product-downloads",
+  ];
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [320, 390, 760, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/product.html?id=PRD-001");
+      assert.deepEqual(
+        await page
+          .locator("#app > .detail-section")
+          .evaluateAll((els) => els.map((el) => el.id)),
+        ids,
+      );
+      assert.equal(await page.locator(".section-navigation a").count(), 6);
+      assert.equal(
+        await page.locator(".full-spec-matrix tbody tr").count(),
+        42,
+      );
+      assert.equal(await page.locator(".detail-form-grid a").count(), 8);
+      assert.equal(
+        await page.locator("#product-specs .optional-calculator").count(),
+        1,
+      );
+      await page.selectOption("#detailGrade", "GRD-005");
+      assert.ok(
+        (await page.locator("#gradeDetail").innerText()).includes("Ti-6Al-4V"),
+      );
+      assert.ok(
+        (await page.locator("#gradeDetail").innerText()).includes("895 MPa"),
+      );
+      assert.equal(
+        await page.locator(".standard-reference-table tbody tr").count(),
+        1,
+      );
+      const suffix = lang === "en" ? "-en" : "";
+      assert.equal(
+        await page
+          .locator(
+            `#product-downloads a[download][href="downloads/PRD-001${suffix}.pdf"]`,
+          )
+          .count(),
+        1,
+      );
+      await page
+        .locator('.section-navigation a[href="#product-standards"]')
+        .click();
+      await page.waitForFunction(() => location.hash === "#product-standards");
+      assert.ok(
+        (await page.locator("#product-standards").boundingBox()).y >= 73,
+      );
+      assert.ok(
+        await page
+          .locator("#product-standards")
+          .evaluate((el) => el.getBoundingClientRect().top < innerHeight - 100),
+      );
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+    }
+    await page.goto(BASE + "/product.html?id=TI-MESH-001");
+    assert.equal(await page.locator("#detailGrade").count(), 0);
+    assert.ok(
+      !/895 MPa|Ti-6Al-4V/.test(await page.locator("#gradeDetail").innerText()),
+    );
+    assert.equal(await page.locator(".standard-reference-table").count(), 0);
+    await page.goto(BASE + "/products.html");
+    assert.deepEqual(
+      await page
+        .locator(".section-navigation a")
+        .evaluateAll((els) => els.map((el) => el.hash)),
+      ["#range-products", "#range-matrix", "#range-downloads"],
+    );
+    assert.equal(await page.locator("#range-matrix tbody tr").count(), 42);
+    assert.equal(await page.locator("#range-downloads a[download]").count(), 1);
   }
   assert.deepEqual(errors, []);
   await ctx.close();
