@@ -116,7 +116,7 @@
           l("دانلود دیتاشیت محصول", "Download product datasheet") +
           "</a>"
         : "") +
-      '<a class="btn btn-outline" download href="downloads/BEHINTECK-Catalog' +
+      '<a class="btn btn-outline" download href="downloads/BEHINTECH-Catalog' +
       suffix +
       '.pdf">' +
       l("دانلود کاتالوگ جامع", "Download complete catalog") +

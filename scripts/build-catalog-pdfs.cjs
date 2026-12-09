@@ -46,7 +46,7 @@ const { chromium } = require("@playwright/test");
         );
       });
       const filename =
-        (p ? p.id : "BEHINTECK-Catalog") +
+        (p ? p.id : "BEHINTECH-Catalog") +
         (lang === "en" ? "-en" : "") +
         ".pdf";
       await page.pdf({
@@ -56,6 +56,15 @@ const { chromium } = require("@playwright/test");
         preferCSSPageSize: true,
         tagged: true,
       });
+      // Retain previously shared catalog URLs, with the corrected branding inside.
+      if (!p)
+        fs.copyFileSync(
+          path.join(output, filename),
+          path.join(
+            output,
+            "BEHINTECK-Catalog" + (lang === "en" ? "-en" : "") + ".pdf",
+          ),
+        );
       console.log(filename);
     }
   }

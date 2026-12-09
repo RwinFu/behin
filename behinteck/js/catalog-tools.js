@@ -341,7 +341,7 @@
       return (
         '<article class="sheet-page" id="' +
         esc(p.id) +
-        '"><div class="sheet-top"><strong>BEHINTECK</strong><span>' +
+        '"><div class="sheet-top"><strong>BEHINTECH</strong><span>' +
         esc(p.id) +
         ' · REV 01</span></div><div class="sheet-heading"><div><p class="eyebrow">' +
         esc(category(p)) +
@@ -399,7 +399,7 @@
           : "") +
         '<p class="sheet-note">' +
         esc(t("toolReference")) +
-        '</p><div class="sheet-footer">BEHINTECK · ' +
+        '</p><div class="sheet-footer">BEHINTECH · ' +
         esc(p.id) +
         '<a class="no-print" href="product.html?id=' +
         esc(p.id) +
@@ -419,11 +419,11 @@
       } else {
         var list = single ? [p] : products;
         docApp.innerHTML = list.map(documentProduct).join("");
-        if (single) document.title = label(p) + " — BEHINTECK";
+        if (single) document.title = label(p) + " — BEHINTECH";
         var pdf = document.getElementById("downloadPDF");
         pdf.href =
           "downloads/" +
-          (single ? p.id : "BEHINTECK-Catalog") +
+          (single ? p.id : "BEHINTECH-Catalog") +
           (fa ? "" : "-en") +
           ".pdf";
       }

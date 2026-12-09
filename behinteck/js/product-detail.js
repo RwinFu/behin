@@ -21,7 +21,7 @@
       "</a></div></section>";
     return;
   }
-  document.title = S.name(p) + " | BEHINTECK";
+  document.title = S.name(p) + " | BEHINTECH";
   function row(key, value) {
     return "<div><dt>" + e(key) + "</dt><dd>" + value + "</dd></div>";
   }
