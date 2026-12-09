@@ -434,11 +434,10 @@
         });
     }
     // Explicit optional estimator with millimetre inputs, no pricing claims.
-    if (
-      ["products.html", "product.html", "material-titanium.html"].includes(path)
-    ) {
+    if (products.length && !["catalog.html", "datasheet.html"].includes(path)) {
       var calc = document.createElement("details");
-      calc.className = "wrap optional-calculator";
+      calc.className = "optional-calculator floating-calculator";
+      calc.id = "floatingCalculator";
       calc.innerHTML =
         "<summary>" +
         esc(t("toolCalculator")) +
@@ -480,11 +479,24 @@
         '</div><output id="weightResult" aria-live="polite"></output><p>' +
         esc(t("toolCalcNote")) +
         "</p>";
-      var anchor =
-        document.getElementById("productCalculatorSlot") ||
-        document.querySelector("main") ||
-        document.querySelector("#productGrid").parentElement;
-      anchor.appendChild(calc);
+      document.body.appendChild(calc);
+      var calcSummary = calc.querySelector("summary");
+      var closeCalc = document.createElement("button");
+      closeCalc.type = "button";
+      closeCalc.className = "btn btn-outline btn-sm calculator-close";
+      closeCalc.textContent = fa ? "بستن ماشین‌حساب" : "Close calculator";
+      function dismissCalc() {
+        calc.open = false;
+        calcSummary.focus();
+      }
+      closeCalc.addEventListener("click", dismissCalc);
+      calc.appendChild(closeCalc);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && calc.open) dismissCalc();
+      });
+      document.addEventListener("click", function (event) {
+        if (calc.open && !calc.contains(event.target)) calc.open = false;
+      });
       function runCalc() {
         var val = function (id) {
             return Number(document.getElementById("weight" + id).value);

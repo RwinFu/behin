@@ -695,7 +695,7 @@ test("ordered product sections, grade selection, matrix and download anchors wor
       );
       assert.equal(await page.locator(".detail-form-grid a").count(), 8);
       assert.equal(
-        await page.locator("#product-specs .optional-calculator").count(),
+        await page.locator("body > .floating-calculator").count(),
         1,
       );
       await page.selectOption("#detailGrade", "GRD-005");
@@ -751,6 +751,128 @@ test("ordered product sections, grade selection, matrix and download anchors wor
     );
     assert.equal(await page.locator("#range-matrix tbody tr").count(), 42);
     assert.equal(await page.locator("#range-downloads a[download]").count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("reference prices are removed; alloy wording, bold type and navy headings are readable", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    await page.goto(BASE + "/grades.html");
+    assert.equal(await page.locator("#priceTable").count(), 0);
+    assert.equal(
+      await page.locator("#gradeReferenceTable thead th").count(),
+      4,
+    );
+    assert.equal(
+      await page.locator("#gradeReferenceTable tbody tr").count(),
+      6,
+    );
+    const heading = page.locator(".grade-reference-section h2");
+    assert.equal(
+      await heading.evaluate((el) => getComputedStyle(el).color),
+      "rgb(244, 247, 252)",
+    );
+    assert.ok(
+      await heading.evaluate(
+        (el) => parseInt(getComputedStyle(el).fontWeight) >= 700,
+      ),
+    );
+    assert.ok(
+      await page
+        .locator("#gradeReferenceTable th")
+        .first()
+        .evaluate((el) => parseInt(getComputedStyle(el).fontWeight) >= 700),
+    );
+    assert.ok(
+      await page.evaluate(
+        () =>
+          !Object.hasOwn(window.BEHINTECK, "grade_pricing") &&
+          window.BEHINTECK.grades.every((g) => !Object.hasOwn(g, "price")),
+      ),
+    );
+    for (const id of ["GRD-001", "GRD-005", "GRD-009"]) {
+      await page.goto(BASE + "/grade.html?id=" + id);
+      assert.ok(
+        !/USD\/kg|China FOB|PRICE|INDICATOR|دلار\/کیلو|شاخص قیمت|مرجع قیمت/.test(
+          await page.locator("body").innerText(),
+        ),
+      );
+    }
+    await page.goto(BASE + "/materials.html");
+    const title = await page.locator("h1").innerText();
+    assert.ok(lang === "fa" ? title.includes("آلیاژ") : /Alloy/i.test(title));
+    assert.ok(!/مواد/.test(await page.locator("body").innerText()));
+    await page.evaluate(() => document.fonts.ready);
+    if (lang === "fa")
+      assert.ok(
+        await page.evaluate(() => document.fonts.check("700 16px Vazirmatn")),
+      );
+    assert.ok(
+      await page
+        .locator(".brand-sub")
+        .first()
+        .evaluate((el) => parseInt(getComputedStyle(el).fontWeight) >= 700),
+    );
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("calculator floats after scrolling, closes accessibly, and fits mobile without covering RFQ", async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [320, 390, 760, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(BASE + "/product.html?id=PRD-001");
+      const calc = page.locator("#floatingCalculator"),
+        summary = calc.locator("summary");
+      assert.equal(
+        await calc.evaluate((el) => getComputedStyle(el).position),
+        "fixed",
+      );
+      const before = await calc.boundingBox();
+      await page.evaluate(() => scrollTo(0, 1200));
+      const after = await calc.boundingBox();
+      assert.ok(Math.abs(before.y - after.y) < 2);
+      await summary.click();
+      assert.equal(await calc.getAttribute("open"), "");
+      const open = await calc.boundingBox();
+      assert.ok(
+        open.x >= 0 && open.x + open.width <= width && open.y >= 73,
+        `${lang} ${width}: floating panel bounds`,
+      );
+      if (width <= 640) {
+        const rfq = await page.locator(".mobile-rfq").boundingBox();
+        assert.ok(open.y + open.height < rfq.y);
+      }
+      await page.fill("#weightDiameter", "20");
+      await calc.locator(".calculator-close").click();
+      assert.equal(await calc.getAttribute("open"), null);
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await calc.getAttribute("open"), "");
+      await page.keyboard.press("Escape");
+      assert.equal(await calc.getAttribute("open"), null);
+      assert.ok(await summary.evaluate((el) => document.activeElement === el));
+      await summary.click();
+      await page.mouse.click(5, 82);
+      assert.equal(await calc.getAttribute("open"), null);
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+    }
+    for (const route of ["index.html", "grades.html", "materials.html"]) {
+      await page.goto(BASE + "/" + route);
+      assert.equal(await page.locator("#floatingCalculator").count(), 1);
+    }
+    await page.goto(BASE + "/catalog.html");
+    assert.equal(await page.locator("#floatingCalculator").count(), 0);
   }
   assert.deepEqual(errors, []);
   await ctx.close();

@@ -88,7 +88,7 @@
     e(fa ? p.cat_fa : p.cat) +
     '</figcaption></figure></div><p class="section-disclaimer">' +
     e(I.t("toolReference")) +
-    '</p><div id="productCalculatorSlot"></div>';
+    "</p>";
   var gradePicker = productGrades.length
     ? '<div class="grade-picker"><label for="detailGrade">' +
       l(

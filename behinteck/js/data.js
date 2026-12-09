@@ -18,7 +18,6 @@ window.BEHINTECK = {
       "stds": [
         "ASTM B265"
       ],
-      "price": "11–16 USD/kg",
       "heat": "Annealed",
       "color": "#7FA8C9"
     },
@@ -41,7 +40,6 @@ window.BEHINTECK = {
         "ASTM B265",
         "ASTM B338"
       ],
-      "price": "11–28 USD/kg",
       "heat": "Annealed",
       "color": "#6E97BC"
     },
@@ -63,7 +61,6 @@ window.BEHINTECK = {
         "ASTM B265",
         "ASTM B348"
       ],
-      "price": null,
       "heat": "Annealed",
       "color": "#5F86AF"
     },
@@ -84,7 +81,6 @@ window.BEHINTECK = {
       "stds": [
         "ASTM F67"
       ],
-      "price": "20–35 USD/kg",
       "heat": "Annealed / Spring",
       "color": "#4F76A0"
     },
@@ -106,7 +102,6 @@ window.BEHINTECK = {
         "ASTM B348",
         "AMS 4928"
       ],
-      "price": "16–55 USD/kg",
       "heat": "Annealed / Solution + Age",
       "color": "#3A5E82"
     },
@@ -128,7 +123,6 @@ window.BEHINTECK = {
         "ASTM B265",
         "ASTM B348"
       ],
-      "price": "85–180 USD/kg",
       "heat": "Annealed",
       "color": "#8A9BB4"
     },
@@ -150,7 +144,6 @@ window.BEHINTECK = {
         "ASTM B338",
         "ASTM B861"
       ],
-      "price": "28–38 USD/kg",
       "heat": "Annealed / Cold-worked",
       "color": "#7C8FA8"
     },
@@ -172,7 +165,6 @@ window.BEHINTECK = {
         "ASTM B265",
         "ASTM B338"
       ],
-      "price": "28–40 USD/kg",
       "heat": "Annealed",
       "color": "#9AA8B8"
     },
@@ -194,7 +186,6 @@ window.BEHINTECK = {
         "ASTM F136",
         "ISO 5832-3"
       ],
-      "price": "32–95 USD/kg",
       "heat": "Annealed (ELI)",
       "color": "#5C7899"
     }
@@ -395,7 +386,7 @@ window.BEHINTECK = {
         "GRD-009"
       ],
       "desc_en": "Extruded or forged billet — semi-finished material for further processing.",
-      "desc_fa": "شمش اکسترودی یا فورجشده — مواد نیمه‌تک‌پایان برای فرآیندهای بعدی.",
+      "desc_fa": "شمش اکسترودی یا فورجشده — آلیاژ نیمه‌تک‌پایان برای فرآیندهای بعدی.",
       "dims": "Per order / made-to-order",
       "status": "subject_to_confirmation"
     },
@@ -431,7 +422,7 @@ window.BEHINTECK = {
         "GRD-007"
       ],
       "desc_en": "Cold-drawn wire for welding electrodes, mesh and fastener stock.",
-      "desc_fa": "سیم سرد‌کشیده برای الکترود جوش، توری و مواد اولیه پیچ‌ومهره.",
+      "desc_fa": "سیم سرد‌کشیده برای الکترود جوش، توری و خوراک اولیه پیچ‌ومهره.",
       "dims": "0.5–6 mm dia",
       "status": "subject_to_confirmation"
     },
@@ -1278,7 +1269,7 @@ window.BEHINTECK = {
       "fa": "تجهیزات پزشکی و آزمایشگاهی",
       "icon": "⚕️",
       "desc_en": "Materials selection for medical and laboratory equipment. Suitability and regulatory requirements must be verified for each application.",
-      "desc_fa": "انتخاب مواد برای قطعات تجهیزات پزشکی و آزمایشگاهی؛ انطباق نهایی و الزامات هر کاربرد باید جداگانه تأیید شود.",
+      "desc_fa": "انتخاب آلیاژ برای قطعات تجهیزات پزشکی و آزمایشگاهی؛ انطباق نهایی و الزامات هر کاربرد باید جداگانه تأیید شود.",
       "grades": [
         "GRD-004",
         "GRD-009"
@@ -1294,7 +1285,7 @@ window.BEHINTECK = {
       "fa": "ساخت قطعات عمومی",
       "icon": "⚙️",
       "desc_en": "CNC machining stock, fasteners, wire and general industrial components for manufacturers of every scale.",
-      "desc_fa": "مواد اولیه تراشکاری CNC، پیچ‌ومهره، سیم و قطعات صنعتی عمومی برای تولیدکنندگان هر مقیاس.",
+      "desc_fa": "خوراک اولیه تراشکاری CNC، پیچ‌ومهره، سیم و قطعات صنعتی عمومی برای تولیدکنندگان هر مقیاس.",
       "grades": [
         "GRD-001",
         "GRD-002",

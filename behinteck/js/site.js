@@ -52,13 +52,12 @@
     "requestNow": "همین‌اکنون درخواست کنید",
     "rfqTitle": "فرم درخواست استعلام قیمت",
     "rfqNote": "فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.",
-    "weightCalc": "ماشین‌حساب وزن و برآورد قیمت",
+    "weightCalc": "ماشین‌حساب وزن و ابعاد",
     "selectGrade": "انتخاب آلیاژ و گرید",
     "selectForm": "شکل مقطع",
     "selectSize": "ابعاد (میلی‌متر)",
     "selectQty": "عدد / کیلوگرم",
     "totalWeight": "وزن کل",
-    "estPrice": "بازه تخمینی بازار",
     "addToQuoteCalc": "افزودن به درخواست استعلام",
     "draftEmpty": "هنوز هیچ آیتم‌ی در درخواست استعلام شما نیست.",
     "name": "نام کامل",
@@ -92,20 +91,20 @@
     "industryTitle": "صنعت | BEHINTECK — Industry",
     "productTitle": "محصول | BEHINTECK — Titanium Product",
     "articleTitle": "مقاله فنی | BEHINTECK — Technical Article",
-    "heroH1": "مواد پیشرفته،<br><em>عرضه‌ی مهندسی‌شده.</em>",
-    "heroLead": "اتصال هوش فنی مواد با زنجیره‌ی تأمین صنایع و الزامات مهندسی — از مشخصه فنی تا تحویل با گواهی MTC 3.1 و بازرسی PMI/XRF.",
-    "heroExplore": "کاوش در مواد <span class=\"arrow\">→</span>",
+    "heroH1": "آلیاژهای پیشرفته،<br><em>عرضه‌ی مهندسی‌شده.</em>",
+    "heroLead": "اتصال هوش فنی آلیاژ با زنجیره‌ی تأمین صنایع و الزامات مهندسی — از مشخصه فنی تا تحویل با گواهی MTC 3.1 و بازرسی PMI/XRF.",
+    "heroExplore": "کاوش در آلیاژ <span class=\"arrow\">→</span>",
     "heroSubmit": "ارسال استعلام",
-    "trust1t": "هوش مواد",
+    "trust1t": "هوش آلیاژ",
     "trust1p": "پایگاه جامع داده فنی گریدها، استانداردها و محصولات",
     "trust2t": "تخصص مهندسی",
-    "trust2p": "پشتیبانی فنی تخصصی از انتخاب ماده تا مشخصه سفارش",
+    "trust2p": "پشتیبانی فنی تخصصی از انتخاب آلیاژ تا مشخصه سفارش",
     "trust3t": "تأمین جهانی",
     "trust3p": "هماهنگی تأمین بر اساس مشخصات هر سفارش",
     "trust4t": "تضمین کیفیت",
     "trust4p": "منابع راستی‌آزمایی‌شده با گواهی MTC 3.1 و PMI/XRF",
-    "matHead": "خانواده‌های مواد",
-    "matViewAll": "مشاهده همه مواد <span class=\"arrow\">→</span>",
+    "matHead": "خانواده‌های آلیاژها",
+    "matViewAll": "مشاهده همه آلیاژ <span class=\"arrow\">→</span>",
     "matTi": "تیتانیوم",
     "matTiSub": "سبکی · استحکام",
     "matAl": "آلومینیوم",
@@ -117,13 +116,13 @@
     "matCu": "مس",
     "matCuSub": "هدایت · کارایی",
     "engHead": "مهندسی",
-    "engLead": "پشتیبانی فنی BEHINTECK در انتخاب ماده، انطباق استاندارد و راستی‌آزمایی زنجیره تأمین.",
+    "engLead": "پشتیبانی فنی BEHINTECK در انتخاب آلیاژ، انطباق استاندارد و راستی‌آزمایی زنجیره تأمین.",
     "engMore": "بیشتر درباره ما <span class=\"arrow\">→</span>",
     "el1": "<i>01</i> طراحی و مهندسی",
     "el2": "<i>02</i> ساخت و تولید",
     "el3": "<i>03</i> بازرسی و آزمون",
     "el4": "<i>04</i> پشتیبانی فنی",
-    "indHomeHead": "مواد در صنایع کلیدی",
+    "indHomeHead": "آلیاژ در صنایع کلیدی",
     "indViewAll": "مشاهده همه صنایع <span class=\"arrow\">→</span>",
     "indAero": "تجهیزات و ساخت قطعات عمومی",
     "indOil": "تجهیزات و ساخت قطعات عمومی",
@@ -131,7 +130,7 @@
     "indMed": "پزشکی",
     "indEnergy": "انرژی",
     "ctaHead": "مسیر تأمین صنعتی شما<br>اینجا آغاز می‌شود",
-    "ctaLead": "مواد مناسب را انتخاب کنید، استعلام را ارسال کنید — پاسخ در ۲۴ ساعت کاری با بازه قیمت شفاف و گواهی‌های معتبر.",
+    "ctaLead": "آلیاژ مناسب را انتخاب کنید، استعلام را ارسال کنید — پاسخ در ۲۴ ساعت کاری با بازه قیمت شفاف و گواهی‌های معتبر.",
     "ctaStart": "شروع استعلام <span class=\"arrow\">→</span>",
     "ctaContact": "تماس با تیم فنی",
     "prodH1": "محصولات در یک نگاه",
@@ -141,20 +140,20 @@
     "supSuffix": " تأمین‌کننده",
     "grH1": "گریدهای تیتانیوم",
     "grLead": "۹ گرید مرجع تیتانیوم — ترکیب شیمیایی، خواص مکانیکی، کاربرد و استانداردهای مرتبط. داده‌های فنی مبتنی بر مراجع استاندارد ASTM است.",
-    "priceSecH2": "جدول مرجع قیمت گریدهای تیتانیوم (۲۰۲۶)",
-    "priceSecLead": "بازه‌های قیمتی مرجع با واکس FOB چین برای سال ۲۰۲۶ — شاخص‌ها برای راهنمایی هستند، نه پیشنهاد قیمت.",
-    "priceSecNote": "منبع: تحلیل بازار ۲۰۲۶ — شاخص مرجع، نه پیشنهاد فروش.",
+    "gradeReferenceTitle": "جدول مرجع گریدهای تیتانیوم",
+    "gradeReferenceLead": "نام فنی، کاربردهای مرجع و استانداردهای مرتبط؛ انتخاب نهایی طبق الزامات سفارش.",
+    "gradeReferenceNote": "اطلاعات برای انتخاب اولیه است؛ صلاحیت کاربرد، تأیید پزشکی و ویرایش استاندارد باید جداگانه بررسی شود.",
+    "gradeReferenceEyebrow": "مرجع فنی گریدها",
     "specSecH2": "آلیاژهای ویژه",
-    "specSecLead": "اطلاعات مرجع آلیاژها برای بررسی و انتخاب اولیه ماده.",
+    "specSecLead": "اطلاعات مرجع آلیاژها برای بررسی و انتخاب اولیه آلیاژ.",
     "thGrade": "گرید / آلیاژ",
     "thTechName": "نام فنی",
     "thMainApp": "کاربرد اصلی",
-    "thRange": "بازه مرجع ۲۰۲۶",
     "thStd": "استاندارد پرکاربرد",
     "stdH1": "استانداردهای ASTM مرجع",
     "stdLead": "۸ استاندارد فنی ASTM که تولید و بازرسی محصولات تیتانیوم را حکم‌رانی می‌کنند — با حیطه ارائه، نسخه و محصولات مرتبط.",
     "indH1": "صنایع و کاربردهای تیتانیوم",
-    "indLead": "کاربردهای عمومی مواد در تجهیزات پزشکی و آزمایشگاهی، تصفیه آب، ساخت قطعات و معماری؛ انتخاب ماده تابع الزامات هر پروژه است.",
+    "indLead": "کاربردهای عمومی آلیاژ در تجهیزات پزشکی و آزمایشگاهی، تصفیه آب، ساخت قطعات و معماری؛ انتخاب آلیاژ تابع الزامات هر پروژه است.",
     "supH1": "دیتابیس کامل ۱۰۸ تأمین‌کننده تیتانیوم",
     "supLead": "دیتابیس راستی‌آزمایی‌شده تأمین‌کنندگان، انبارداران و فروشندگان تیتانیوم در ۱۹ کشور — با کشور، نقش زنجیره، تلفن، ایمیل و وب‌سایت.",
     "hsSupp": "تامین‌کننده تأییدشده",
@@ -215,7 +214,7 @@
     "abH1": "BEHINTECK، پلتفرم تخصصی<br><em>تیتانیوم و آلیاژهای خاص</em>",
     "abLead": "ما پلتفرم B2B مستقلی هستیم که تخصص متالورژی، توازن بين أفضل مبدأها در سراسر زنجیره تیتانیوم و شفافیت کامل خرید صنعتی را ترکیب می‌کنیم.",
     "abRoleH2": "نقش ما در زنجیره تیتانیوم",
-    "abRoleLead": "تمرکز BEHINTECK بر ارائه اطلاعات روشن مواد، بررسی نیاز سفارش و استعلام شفاف برای تجهیزات و ساخت قطعات عمومی است.",
+    "abRoleLead": "تمرکز BEHINTECK بر ارائه اطلاعات روشن آلیاژ، بررسی نیاز سفارش و استعلام شفاف برای تجهیزات و ساخت قطعات عمومی است.",
     "abFs1t": "کاتالوگ فنی مرجع",
     "abFs1p": "۱۳ شکل محصول، ۹ گرید، ۸ استاندارد ASTM و ۸ صنعت کلیدی با داده‌های فنی مبتنی بر استاندارد.",
     "abFs2t": "شبکه تأمین",
@@ -271,16 +270,12 @@
     "policyTag": "سياست",
     "linksTag": "لینک‌ها",
     "special": "خاص",
-    "priceTag": "شاخص قیمت · ۲۰۲۶",
-    "fobTag": "چین FOB",
-    "refRange": "بازه مرجع",
-    "priceAlert": "قیمت مرجع برای این گرید در گزارش منابع درج نشده است — برای استعلام دقیق با تیم فنی در تماس باشید.",
     "mechTitle": "داده‌های مکانیکی",
     "heatKey": "فرآیند حرارتی",
     "chemTitle": "ترکیب شیمیایی",
     "typeKey": "نوع",
     "dataTitle": "وضعیت داده‌ها",
-    "dataNote": "مقادیر مرجع منتشره استاندارد (حداقل/معمول). این صفحه تضمین مواد یا موجودی نیست؛ برای تعهد قطعی با تیم فنی تماس بگیرید.",
+    "dataNote": "مقادیر مرجع منتشره استاندارد (حداقل/معمول). این صفحه تضمین آلیاژ یا موجودی نیست؛ برای تعهد قطعی با تیم فنی تماس بگیرید.",
     "stdDataTitle": "داده‌های استاندارد",
     "keyCode": "کد",
     "keyPub": "ناشر",
@@ -295,9 +290,9 @@
     "nextTag": "بعدی",
     "docsTag": "مدرک",
     "stdRfqNote": "برای درخواست محصولات زیر این استاندارد، فرم استعلام را پر کنید و این استاندارد را در شرح مراجعه کنید.",
-    "indRfqNote": "برای تأمین مواد تیتانیوم در این صنعت، درخواست استعلام خود را با اشاره به کاربرد و استانداردهای مورد نیاز ارسال کنید.",
+    "indRfqNote": "برای تأمین آلیاژ تیتانیوم در این صنعت، درخواست استعلام خود را با اشاره به کاربرد و استانداردهای مورد نیاز ارسال کنید.",
     "indDocsNote": "برای مطالعه عمیق‌تر، brochur و دیتاشیتها مرتبط را از مدرک‌خانه دانلود کنید.",
-    "artRfqNote": "برای درخواست مواد مطابق با این مقاله، استعلام فنی خود را ارسال کنید.",
+    "artRfqNote": "برای درخواست آلیاژ مطابق با این مقاله، استعلام فنی خود را ارسال کنید.",
     "productInvalid": "كد محصول معتبر نیست.",
     "verificationTag": "تاییدسازی",
     "sourceLink": "منبع ↗",
@@ -307,9 +302,8 @@
     "abEyeRoad": "R&D Roadmap · پروپوزال پژوهشی",
     "abEyeAct": "90-Day Action Plan · برنامه ۹۰‌روزها",
     "abEyeData": "Data Integrity · اعتبارسنجی دیتابیس",
-    "grEyeMarket": "Market 2026 · نرخ مرجع بازار",
     "grEyeSpecial": "Specialty Alloys · آلیاژهای ویژه",
-    "navMaterials": "مواد",
+    "navMaterials": "آلیاژ",
     "navGradesStd": "گریدها و استانداردها",
     "navSearch": "جستجوی پیشرفته",
     "navEngineering": "مهندسی",
@@ -320,7 +314,7 @@
     "navCapabilities": "توانمندی‌ها",
     "navCareers": "فرصت‌های شغلی",
     "ftCompany": "شرکت",
-    "ftMaterialsProducts": "مواد و محصولات",
+    "ftMaterialsProducts": "آلیاژ و محصولات",
     "ftResources": "منابع",
     "ftNewsletter": "مشترک خبرنامه شوید",
     "ftEmailPh": "ایمیل شما",
@@ -338,13 +332,13 @@
     "statProducts": "محصول و گرید",
     "statCountries": "کشور",
     "tiHead": "هوش فنی",
-    "tiLead": "داده‌های عمیق مواد، استانداردها، خواص و بینش‌های مهندسی برای انتخاب و کاربرد مطمئن.",
+    "tiLead": "داده‌های عمیق آلیاژ، استانداردها، خواص و بینش‌های مهندسی برای انتخاب و کاربرد مطمئن.",
     "tiBtn": "کاوش در هوش فنی",
-    "ctaBandHead": "مواد یا نیاز تأمین دارید؟",
+    "ctaBandHead": "آلیاژ یا نیاز تأمین دارید؟",
     "ctaBandLead": "از تیم ما پشتیبانی تخصصی، تأمین رقابتی و پاسخ سریع بگیرید.",
     "ctaBandBtn": "ارسال استعلام شما",
-    "famHead": "خانواده‌های مواد",
-    "famLead": "دسته‌های مواد پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.",
+    "famHead": "خانواده‌های آلیاژها",
+    "famLead": "دسته‌های آلیاژ پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.",
     "indAuto": "خودرو",
     "rfqStep1": "مشخصات",
     "rfqStep2": "بازبینی",
@@ -357,7 +351,7 @@
     "rfqCatSs": "فولاد ضدزنگ",
     "rfqCatCu": "مس و برنز",
     "rfqCatOther": "سایر",
-    "rfqGradeLabel": "گرید / ماده",
+    "rfqGradeLabel": "گرید / آلیاژ",
     "rfqQtyLabel": "تعداد / مقدار",
     "rfqDetailsLabel": "جزئیات",
     "rfqAttach": "پیوست فایل",
@@ -375,7 +369,7 @@
     "tyCopy": "برای کپی روی شماره کلیک کنید.",
     "tyNew": "ارسال استعلام جدید",
     "tyHome": "بازگشت به خانه",
-    "navMatEng": "مهندسی مواد",
+    "navMatEng": "مهندسی آلیاژ",
     "navAudit": "ممیزی زنجیره تأمین",
     "navDocs": "مستندات فنی",
     "matCuDesc": "مس و برنزهای صنعتی با رسانایی بالا برای الکتروتکنیک و تجهیزات.",
@@ -388,7 +382,7 @@
     "spVal2": "اسفنج و بلوم تیتانیوم، ورق و میلگرد آلیاژهای خاص",
     "spVal3": "ISO 9001، AS9100، PED، MTC 3.1",
     "spVal4": "۲۵+ سال — ۱۰۰۰+ سفارش موفق",
-    "matPageTitle": "خانواده‌های مواد | BEHINTECK",
+    "matPageTitle": "خانواده‌های آلیاژها | BEHINTECK",
     "mtiPageTitle": "تیتانیوم | BEHINTECK",
     "gsPageTitle": "گریدها و استانداردها | BEHINTECK",
     "engPageTitle": "مهندسی | BEHINTECK",
@@ -403,12 +397,12 @@
     "discPageTitle": "سلب مسئولیت | BEHINTECK",
     "smPageTitle": "نقشه سایت | BEHINTECK",
     "rfqHead": "ارسال استعلام",
-    "rfqLead": "مشخصات مواد و نیازمندی‌های خود را ارسال کنید؛ کارشناسان ما با بهترین قیمت و زمان تحویل پاسخ می‌دهند.",
+    "rfqLead": "مشخصات آلیاژ و نیازمندی‌های خود را ارسال کنید؛ کارشناسان ما با بهترین قیمت و زمان تحویل پاسخ می‌دهند.",
     "rfqSubmit": "ارسال استعلام",
-    "rfqDesc": "ارسال استعلام خرید مواد در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی.",
+    "rfqDesc": "ارسال استعلام خرید آلیاژ در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی.",
     "rfqDetailsPh": "شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…",
     "navSuppliers": "نمایه تأمین‌کننده",
-    "matLead": "چهار خانواده اصلی مواد BEHINTECK با پوشش کامل اشکال، گریدها و استانداردهای بین‌المللی.",
+    "matLead": "چهار خانوادهٔ اصلی آلیاژها در BEHINTECK با پوشش کامل اشکال، گریدها و استانداردهای بین‌المللی.",
     "matTiDesc": "تیتانیوم خالص و آلیاژهای آن؛ عرضه به شکل میلگرد، ورق، لوله و فرم‌های ویژه با مشخصات موردنیاز سفارش.",
     "matAlDesc": "آلیاژهای آلومینیوم ۶xxx و ۷xxx با استحکام بالا برای ساختار و حمل‌ونقل.",
     "matNiDesc": "اینکانل، هاستلی و مونل برای محیط‌های خورنده و دمای بالا.",
@@ -432,28 +426,28 @@
     "gsSearchPh": "جستجوی گرید… مثلاً Gr.2، 316، Inconel 625",
     "gsNoRes": "موردی یافت نشد.",
     "gsStdHead": "استانداردهای مرجع",
-    "engC1t": "انتخاب ماده",
+    "engC1t": "انتخاب آلیاژ",
     "engC1p": "مقایسه گریدها بر اساس خواص، دما، خوردگی و بودجه.",
     "engC2t": "انطباق استاندارد",
     "engC2p": "تأیید ASTM، EN، ISO و دامنه‌های اجرایی قبل از سفارش.",
     "engC3t": "تحلیل شکست",
     "engC3p": "بررسی علت شکست قطعات و پیشنهاد جایگزین.",
     "engC4t": "ممیزی تأمین",
-    "engC4p": "ارزیابی تأمین‌کنندگان و شفافیت زنجیره مواد.",
+    "engC4p": "ارزیابی تأمین‌کنندگان و شفافیت زنجیره آلیاژ.",
     "resHead": "منابع",
     "resLead": "مقالات، دیتاشیت‌ها، کتابخانه استانداردها و راهنماهای فنی BEHINTECK.",
     "resC1t": "مقالات فنی",
-    "resC1p": "تحلیل‌های تخصصی مواد و صنایع.",
+    "resC1p": "تحلیل‌های تخصصی آلیاژ و صنایع.",
     "resC2t": "دیتاشیت‌ها",
     "resC2p": "خواص، ابعاد و مشخصات فنی گریدها.",
     "resC3t": "کتابخانه استانداردها",
-    "resC3p": "استانداردهای ASTM، EN و ISO مواد.",
+    "resC3p": "استانداردهای ASTM، EN و ISO آلیاژ.",
     "coHead": "درباره ما",
-    "coLead": "BEHINTECK پلتفرم تخصصی مواد پیشرفته و آلیاژهای خاص است؛ متصل‌کننده هوش فنی مواد به زنجیره تأمین صنایع.",
-    "coStory": "BEHINTECK بر انتخاب روشن مواد، مشخصات قابل بررسی و فرآیند ساده استعلام تمرکز دارد.",
+    "coLead": "BEHINTECK پلتفرم تخصصی آلیاژهای پیشرفته و آلیاژهای خاص است؛ متصل‌کننده هوش فنی آلیاژ به زنجیره تأمین صنایع.",
+    "coStory": "BEHINTECK بر انتخاب روشن آلیاژ، مشخصات قابل بررسی و فرآیند ساده استعلام تمرکز دارد.",
     "coStatsHead": "در یک نگاه",
     "carHead": "فرصت‌های شغلی",
-    "carLead": "به تیم BEHINTECK بپیوندید و در صنعت مواد پیشرفته اثر بگذارید.",
+    "carLead": "به تیم BEHINTECK بپیوندید و در صنعت آلیاژهای پیشرفته اثر بگذارید.",
     "carNoOpen": "فعلاً موقعیت شغلی خالی نداریم؛ رزومه خود را برای همکاری آینده بفرستید.",
     "carMail": "ارسال رزومه",
     "manHead": "زنجیره تأمین و تولید",
@@ -514,7 +508,7 @@
     "discS3p": "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید.",
     "ftMadeBy": "ساخته شده توسط",
     "crRole": "سازنده و توسعه‌دهنده پلتفرم BEHINTECK",
-    "crBio": "طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین مواد.",
+    "crBio": "طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین آلیاژ.",
     "crSk1": "توسعه وب",
     "crSk2": "طراحی رابط کاربری",
     "crSk3": "مهندسی نرم‌افزار",
@@ -535,7 +529,7 @@
     "toolFlat": "ورق، صفحه و نوار",
     "toolTube": "لوله و اتصالات",
     "toolSpecial": "سیم، فورج و فرم‌های ویژه",
-    "toolCalculator": "ماشین‌حساب اختیاری وزن و ابعاد",
+    "toolCalculator": "ماشین‌حساب وزن و ابعاد",
     "toolShape": "شکل مقطع",
     "toolRound": "میلگرد گرد",
     "toolSheetShape": "ورق مستطیلی",
@@ -607,13 +601,12 @@
     "requestNow": "Request now",
     "rfqTitle": "Request for Quotation",
     "rfqNote": "Files are checked in your browser only; nothing is uploaded.",
-    "weightCalc": "Weight & cost estimator",
+    "weightCalc": "Weight & dimension calculator",
     "selectGrade": "Select alloy & grade",
     "selectForm": "Cross-section",
     "selectSize": "Dimensions (mm)",
     "selectQty": "Pieces / kg",
     "totalWeight": "Total weight",
-    "estPrice": "Estimated market range",
     "addToQuoteCalc": "Add to quote request",
     "draftEmpty": "Your quote request is still empty.",
     "name": "Full name",
@@ -647,9 +640,9 @@
     "industryTitle": "Industry | BEHINTECK",
     "productTitle": "Product | BEHINTECK — Titanium Product",
     "articleTitle": "Technical Article | BEHINTECK",
-    "heroH1": "Advanced Materials.<br><em>Engineered Supply.</em>",
+    "heroH1": "Advanced Alloys.<br><em>Engineered Supply.</em>",
     "heroLead": "Connecting technical material intelligence with industrial sourcing and engineering requirements — from specification to delivery with MTC 3.1 certification and PMI/XRF testing.",
-    "heroExplore": "Explore Materials <span class=\"arrow\">→</span>",
+    "heroExplore": "Explore Alloys <span class=\"arrow\">→</span>",
     "heroSubmit": "Submit RFQ",
     "trust1t": "Material Intelligence",
     "trust1p": "Comprehensive database of grades, standards and products",
@@ -659,8 +652,8 @@
     "trust3p": "Sourcing coordination based on each order’s specifications",
     "trust4t": "Quality Assurance",
     "trust4p": "Verified sources with MTC 3.1 certification and PMI/XRF",
-    "matHead": "Material Families",
-    "matViewAll": "View All Materials <span class=\"arrow\">→</span>",
+    "matHead": "Alloy Families",
+    "matViewAll": "View All Alloys <span class=\"arrow\">→</span>",
     "matTi": "Titanium",
     "matTiSub": "Strength. Lightweight.",
     "matAl": "Aluminum",
@@ -678,7 +671,7 @@
     "el2": "<i>02</i> Manufacturing",
     "el3": "<i>03</i> Inspection & Testing",
     "el4": "<i>04</i> Technical Support",
-    "indHomeHead": "Materials Across Industries",
+    "indHomeHead": "Alloys Across Industries",
     "indViewAll": "View Industries <span class=\"arrow\">→</span>",
     "indAero": "Equipment and general component manufacturing",
     "indOil": "Equipment and general component manufacturing",
@@ -696,15 +689,15 @@
     "supSuffix": " suppliers",
     "grH1": "Titanium Grades",
     "grLead": "9 reference titanium grades — chemical composition, mechanical properties, applications and related standards. All technical values are published ASTM reference data.",
-    "priceSecH2": "Titanium Grade Price Reference Table (2026)",
-    "priceSecLead": "Reference price ranges with China FOB markers for 2026 — indicators for guidance, not offers.",
-    "priceSecNote": "Source: 2026 market analysis — reference indicators, not an offer to sell.",
+    "gradeReferenceTitle": "Titanium grade reference",
+    "gradeReferenceLead": "Technical names, reference applications and specifications; final selection follows order requirements.",
+    "gradeReferenceNote": "Selection reference only; application suitability, medical approval and standard edition require independent verification.",
+    "gradeReferenceEyebrow": "Technical grade reference",
     "specSecH2": "Specialty alloys",
     "specSecLead": "Alloy reference information for initial material review and selection.",
     "thGrade": "Grade / Alloy",
     "thTechName": "Technical name",
     "thMainApp": "Main application",
-    "thRange": "2026 reference range",
     "thStd": "Common standard",
     "stdH1": "Reference ASTM Standards",
     "stdLead": "8 technical ASTM standards governing titanium product manufacturing and inspection — with scope, edition and applicable products.",
@@ -826,10 +819,6 @@
     "policyTag": "Policy",
     "linksTag": "Links",
     "special": "Special",
-    "priceTag": "Price index · 2026",
-    "fobTag": "China FOB",
-    "refRange": "Reference range",
-    "priceAlert": "No reference price for this grade in the sources report — contact our technical team for an exact quote.",
     "mechTitle": "Mechanical data",
     "heatKey": "Heat condition",
     "chemTitle": "Chemical composition",
@@ -862,9 +851,8 @@
     "abEyeRoad": "R&D Roadmap",
     "abEyeAct": "90-Day Action Plan",
     "abEyeData": "Data Integrity",
-    "grEyeMarket": "Market 2026",
     "grEyeSpecial": "Specialty Alloys",
-    "navMaterials": "Materials",
+    "navMaterials": "Alloys",
     "navGradesStd": "Grades & Standards",
     "navSearch": "Advanced Search",
     "navEngineering": "Engineering",
@@ -875,7 +863,7 @@
     "navCapabilities": "Capabilities",
     "navCareers": "Careers",
     "ftCompany": "Company",
-    "ftMaterialsProducts": "Materials & Products",
+    "ftMaterialsProducts": "Alloys & Products",
     "ftResources": "Resources",
     "ftNewsletter": "Subscribe to our newsletter",
     "ftEmailPh": "Your email address",
@@ -898,7 +886,7 @@
     "ctaBandHead": "Have a Material or Sourcing Requirement?",
     "ctaBandLead": "Get expert support, competitive supply and fast response from our team.",
     "ctaBandBtn": "Submit Your RFQ",
-    "famHead": "Material Families",
+    "famHead": "Alloy Families",
     "famLead": "Explore our premium material categories for industrial applications.",
     "indAuto": "Automotive",
     "rfqStep1": "Specifications",
@@ -943,7 +931,7 @@
     "spVal2": "Titanium sponge & billet, specialty alloy plate and bar",
     "spVal3": "ISO 9001, AS9100, PED, MTC 3.1",
     "spVal4": "25+ years — 1000+ successful orders",
-    "matPageTitle": "Material Families | BEHINTECK",
+    "matPageTitle": "Alloy Families | BEHINTECK",
     "mtiPageTitle": "Titanium | BEHINTECK",
     "gsPageTitle": "Grades & Standards | BEHINTECK",
     "engPageTitle": "Engineering | BEHINTECK",
@@ -963,7 +951,7 @@
     "rfqDesc": "Submit a material inquiry in three steps: specifications, review and submit — with technical file attachments.",
     "rfqDetailsPh": "Product form, dimensions, standard, certificates, delivery time…",
     "navSuppliers": "Supplier Profile",
-    "matLead": "BEHINTECK's four core material families with full coverage of forms, grades and international standards.",
+    "matLead": "BEHINTECK's core alloy families with full coverage of forms, grades and international standards.",
     "matTiDesc": "Commercially pure titanium and alloys in bar, sheet, tube and special forms to order-specific requirements.",
     "matAlDesc": "High-strength 6xxx and 7xxx aluminium alloys for structures and transportation.",
     "matNiDesc": "Inconel, Hastelloy and Monel for corrosive and high-temperature environments.",
@@ -1090,7 +1078,7 @@
     "toolFlat": "Sheet, plate & strip",
     "toolTube": "Pipe, tube & fittings",
     "toolSpecial": "Wire, forgings & special forms",
-    "toolCalculator": "Optional weight & dimension calculator",
+    "toolCalculator": "Weight & dimension calculator",
     "toolShape": "Cross-section",
     "toolRound": "Round bar",
     "toolSheetShape": "Rectangular sheet",
@@ -1300,7 +1288,7 @@
         '<div class="cm-avatar" aria-hidden="true">R</div>' +
         '<h3 class="cm-name">RwinFu</h3>' +
         '<p class="cm-role" data-i18n="crRole">سازنده و توسعه‌دهنده پلتفرم BEHINTECK</p>' +
-        '<p class="cm-bio" data-i18n="crBio">طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین مواد.</p>' +
+        '<p class="cm-bio" data-i18n="crBio">طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین آلیاژ.</p>' +
         '<div class="cm-skills">' +
         '<span class="chip" data-i18n="crSk1">توسعه وب</span>' +
         '<span class="chip" data-i18n="crSk2">طراحی رابط کاربری</span>' +
@@ -1389,56 +1377,6 @@
     remove: function (key) { setDraft(getDraft().filter(function (i) { return i.key !== key; })); }
   };
 
-  /* ---------- weight calculator ---------- */
-  var calcDensity = 4.51;
-  /* formulas compute weight in kg using cm units:
-     round: π(d/2)²·len cm³ × g/cm³ ÷ 1000  |  sheet: 100×200cm × (d/10)cm × len sheets
-     tube: π(R²−r²)·len with 1mm wall            */
-  var FORMS = {
-    round: { fa: "میلگرد (Round Bar)", en: "Round Bar", formula: function (d, len) { return Math.PI * (d / 20) * (d / 20) * (len / 10) * calcDensity / 1000; } },
-    sheet: { fa: "ورق / صفحه (Sheet/Plate)", en: "Sheet / Plate", formula: function (d, len) { return 100 * 200 * (d / 10) * calcDensity * len / 1000; } },
-    tube: { fa: "لوله (Pipe / Tube)", en: "Pipe / Tube", formula: function (d, len) { return Math.PI * (Math.pow(d / 20, 2) - Math.pow((d - 2) / 20, 2)) * (len / 10) * calcDensity / 1000; } }
-  };
-  function calcWeight() {
-    var sel = document.getElementById("calcForm");
-    var gSel = document.getElementById("calcGrade");
-    var dIn = document.getElementById("calcD");
-    var lIn = document.getElementById("calcL");
-    var outW = document.getElementById("calcWeightOut");
-    var outP = document.getElementById("calcPriceOut");
-    var btn = document.getElementById("calcAdd");
-    if (!sel || !gSel) return;
-    var form = FORMS[sel.value];
-    var g = gradeById(gSel.value);
-    function run() {
-      g = gradeById(gSel.value);
-      if (!g || !form) return;
-      calcDensity = parseFloat(g.density) || 4.51;
-      var d = parseFloat(dIn.value) || 0, l = parseFloat(lIn.value) || 0;
-      if (d <= 0 || l <= 0) return;
-      var w = form.formula(d, l) || 0;
-      var p = g.price ? g.price.replace(/[^\d–-]/g, "") : null;
-      var pTxt = "";
-      if (p) {
-        var parts = p.split("–");
-        var lo = parseFloat(parts[0]) || 0, hi = parseFloat(parts[1]) || lo * 1.4;
-        pTxt = "$" + (w * lo).toFixed(0) + " – $" + (w * hi).toFixed(0) + " (" + w.toFixed(2) + " kg)";
-      } else {
-        pTxt = w.toFixed(2) + " kg";
-      }
-      outW.textContent = w.toFixed(2) + " kg";
-      outP.textContent = pTxt;
-      if (btn) btn.disabled = false;
-    }
-    sel.addEventListener("change", run); gSel.addEventListener("change", run);
-    dIn.addEventListener("input", run); lIn.addEventListener("input", run);
-    if (btn) btn.addEventListener("click", function () {
-      var spec = (dIn.value || "—") + " × " + (lIn.value || "—") + " mm · " + g.code + " · " + form.en;
-      window.BEHINTECK_RFQ.add({ id: "calc-" + g.id + "-" + Date.now(), name: g.code + " — " + form.en, spec: spec, qty: 1 });
-      flash(btn, t("addedToQuote"));
-    });
-  }
-
   function flash(el, msg) {
     var old = el.textContent;
     el.textContent = msg;
@@ -1478,7 +1416,6 @@
     injectLayout();
     applyLang();
     renderDraft();
-    calcWeight();
     var sendBtn = document.getElementById("rfqSend");
     if (sendBtn) sendBtn.addEventListener("click", function (e) {
       e.preventDefault();
