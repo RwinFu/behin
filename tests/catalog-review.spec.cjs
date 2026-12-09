@@ -917,3 +917,42 @@ test("BEHINTECH spelling appears consistently in visible branding and canonical 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("principle cards retain readable contrast inside the navy band in fa/en", async () => {
+  const { ctx, page, errors } = await open();
+  const luminance = (rgb) => rgb.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (fg, bg) => {
+    const a = luminance(fg), b = luminance(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/about.html");
+      const section = page.locator(".principles-section");
+      await section.scrollIntoViewIfNeeded();
+      assert.equal(await section.locator(".plate").count(), 4);
+      const colors = await section.evaluate(el => {
+        const rgb = (e, property) => getComputedStyle(e)[property].match(/[\d.]+/g).map(Number);
+        return {
+          band: rgb(el, "backgroundColor"),
+          heading: rgb(el.querySelector("h2"), "color"),
+          cards: [...el.querySelectorAll(".plate")].map(card => ({
+            background: rgb(card, "backgroundColor"),
+            text: [...card.querySelectorAll("h3,p,.fs-num")].map(e => rgb(e, "color")),
+          })),
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      assert.ok(contrast(colors.heading, colors.band) >= 4.5);
+      for (const card of colors.cards) {
+        assert.deepEqual(card.background, [255, 255, 255]);
+        for (const color of card.text) assert.ok(contrast(color, card.background) >= 4.5, `${lang}/${width}: ${color}`);
+      }
+      assert.equal(colors.overflow, false);
+    }
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
