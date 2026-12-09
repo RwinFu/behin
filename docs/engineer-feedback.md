@@ -116,3 +116,8 @@ The owner supplied a second, long-page reference and asked for the page's sectio
 - Rebuilt all 84 datasheets and the two complete catalogs with the corrected brand. Canonical catalog filenames are `BEHINTECH-Catalog.pdf` and `BEHINTECH-Catalog-en.pdf`. The two old catalog URLs remain as byte-identical compatibility copies with corrected content.
 
 - Verification: all 17 Chromium test groups pass. The new bilingual regression visits every HTML route, checks visible brand/title spelling and confirms canonical/legacy catalog downloads are byte-identical. All 88 PDF files passed page-count checks (84 single-page sheets plus four 42-page catalog files including aliases), with BEHINTECH and no old spelling on every page. JavaScript syntax and `git diff --check` pass.
+
+## About-page principles contrast correction
+
+- Fixed the four white principle cards inheriting inverse (near-white) text from their navy parent. Scoped light-surface text tokens to `.principles-section .plate` in light mode; headings/numbers are navy and descriptions dark gray. The navy band, light section heading, card backgrounds, content and layout remain unchanged.
+- Verified the corrected Persian rendering visually. All 18 Chromium test groups pass. New coverage checks every card's heading/description/number and the band heading for at least 4.5:1 contrast in Persian and English at desktop (1440px) and mobile (390px), retaining white cards and no horizontal overflow. `git diff --check` passes.

@@ -1906,3 +1906,11 @@ html[lang="fa"] .grade-reference-section > .wrap > p {
 .eyebrow {
   font-weight: 700;
 }
+
+/* White principle cards are light surfaces inside a navy band. Keep the
+   inverse text tokens local so headings and inline paragraph colors agree. */
+html[data-theme="light"] .principles-section .plate {
+  --txt-inv: #173454;
+  --txt-inv-mute: #454f5c;
+  color: #173454;
+}
