@@ -16,7 +16,7 @@
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
 <link href="css/catalog-tools.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="organized-product-page">
 <div class="scroll-progress"></div>
 <div id="header-slot"></div>
 <main id="app" style="min-height:70vh;"></main>
@@ -26,96 +26,7 @@
 <script src="js/datasets.js"></script>
 <script src="js/site.js"></script>
 <script src="js/motion.js"></script>
-<script>
-(function(){
-  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
-  var id = new URLSearchParams(location.search).get("id") || "PRD-001";
-  var p = H.find("products", id);
-  var app = document.getElementById("app");
-
-  if (!p) {
-    app.innerHTML = '<section data-aos="fade-up" class="section"><div class="wrap center"><h1>' + t("notFound") + '</h1><p class="lead mt-2">' + t("productInvalid") + ' <a href="products.html" style="color:var(--navy);font-weight:700;">' + t("backToCatalog") + '</a></p></div></section>';
-    return;
-  }
-  p = Object.assign({}, p);
-  if (window.BEHINTECK_I18N.lang() === "fa") { p.name = p.fa; p.desc_en = p.desc_fa; }
-  document.title = p.name + " | BEHINTECK";
-
-  var st = p.status === "available_for_sourcing"
-    ? '<span class="pill-status pill-ok">' + t("available") + "</span>"
-    : '<span class="pill-status pill-wait">' + t("confirm") + "</span>";
-
-  var gradesRows = p.grades.map(function(g){
-    var gd = H.find("grades", g);
-    if (!gd) {
-      var al = (D.alloys||[]).filter(function(a){ return a.name.toLowerCase().indexOf(g.toLowerCase())>=0 || g.toLowerCase().indexOf(a.name.toLowerCase())>=0; })[0];
-      return '<tr><td><span class="mono">' + g + "</span></td><td>" + (al?al.designation:g) + "</td>" +
-        '<td style="font-family:var(--ff-mono);font-size:.85rem;">' + (al?al.uns:"—") + "</td>" +
-        '<td>' + (al?t("special"):"—") + '</td><td>—</td><td>' + (al?al.fa:g) + "</td></tr>";
-    }
-    return '<tr style="cursor:pointer;" onclick="location.href=\'grade.html?id=' + g + '\'">' +
-      '<td><span class="mono">' + gd.code + "</span></td><td>" + gd.designation + "</td>" +
-      '<td style="font-family:var(--ff-mono);font-size:.85rem;">' + gd.uns + "</td>" +
-      "<td>" + gd.density + "</td><td>≥ " + gd.uts + " MPa</td><td>" + (window.BEHINTECK_I18N.lang() === "fa" ? gd.apps_fa : gd.apps_en) + "</td></tr>";
-  }).join("");
-
-  var std = D.standards.filter(function(s){ return s.code === p.std; })[0];
-  var stdHtml = std ? '<a class="plate" href="standard.html?id=' + std.id + '" style="text-decoration:none;"><div class="plate-head"><span class="ph-title">' + std.code + " · " + std.edition + '</span><span class="ph-tag">' + t("governingStandard") + "</span></div><div class=\"plate-body\"><div class=\"plate-row\"><span class=\"pr-key\">Title</span><span class=\"pr-val\">" + std.title + "</span></div><div class=\"plate-row\"><span class=\"pr-key\">Scope</span><span class=\"pr-val\">" + std.scope + "</span></div></div></a>" : "";
-
-  app.innerHTML =
-  '<section class="page-head" style="padding-bottom:56px;"><div class="wrap">' +
-  '<div class="breadcrumb"><a href="index.html">' + t("home") + '</a><span>/</span><a href="products.html">' + t("products") + '</a><span>/</span><span>' + p.id + "</span></div>" +
-  '<h1>' + p.name + " <span style=\"font-size:.45em;color:var(--titanium);font-family:var(--ff-mono);letter-spacing:.1em;\">" + p.id + "</span></h1>" +
-  '<p class="lead mt-2">' + p.desc_fa + "</p>" +
-  "</div></section>" +
-
-  '<section data-aos="fade-up" class="section" style="padding-top:48px;"><div class="wrap">' +
-  '<div class="grid-2" style="gap:44px;align-items:start;">' +
-    '<div><div class="card-media" style="border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:4/3;"><img src="images/' + p.img + '" alt="' + p.name + '" fetchpriority="high" decoding="async"></div>' +
-    '<div class="plate mt-3"><div class="plate-head"><span class="ph-title">' + p.id + " · " + p.cat + '</span><span class="ph-tag">' + p.std + "</span></div><div class=\"plate-body\">" +
-    '<div class="plate-row"><span class="pr-key" data-i18n="category">دسته</span><span class="pr-val">' + p.cat + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key" data-i18n="dimensions">مشخصات معمول</span><span class="pr-val">' + p.dims + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key" data-i18n="sourcingStatus">وضعیت عرضه</span><span class="pr-val">' + st + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key" data-i18n="governingStandard">استاندارد غالب</span><span class="pr-val">' + p.std + "</span></div>" +
-    "</div></div></div>" +
-
-    '<div><span class="eyebrow">' + t("refEyebrow") + '</span>' +
-    '<h2 class="mt-2">' + p.name + " — " + t("specifications") + "</h2>" +
-    '<p class="lead mt-2">' + p.desc_en + "</p>" +
-    '<div class="mt-3" style="display:flex;gap:12px;flex-wrap:wrap;">' +
-    '<a class="btn magnetic ripple btn-gold " href="rfq.html">' + t("requestQuote") + ' <span class="arrow">→</span></a>' +
-    '<a class="btn magnetic ripple btn-outline " href="products.html">' + t("backToList") + "</a>" +
-    "</div>" +
-    '<div class="alert mt-3">' + t("alertRef") + '</div>' +
-    stdHtml +
-    "</div></div>" +
-
-  '<div class="mt-4"><h3>' + t("typicalGrades") + " — " + p.grades.length + "</h3>" +
-  '<div class="ttable-scroll mt-2"><table class="ttable"><thead><tr><th>' + t("grade") + "</th><th>Designation</th><th>UNS</th><th>" + t("density") + '</th><th>' + t("tensile") + "</th><th>" + t("applications") + "</th></tr></thead><tbody>" + gradesRows + "</tbody></table></div></div>" +
-
-  '<div class="grid-3 mt-4">' +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("technicalData") + '</span><span class="ph-tag">REF</span></div><div class="plate-body">' +
-    '<div class="plate-row"><span class="pr-key">' + p.id + '</span><span class="pr-val">' + p.id + '</span></div>' +
-    '<div class="plate-row"><span class="pr-key">' + t("category") + "</span><span class=\"pr-val\">" + p.cat + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key">' + t("grade") + "</span><span class=\"pr-val\">" + p.grades.length + " " + t("gradesUnit") + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key">' + t("governingStandard") + '</span><span class="pr-val">' + p.std + "</span></div>" +
-    "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("sourcingStatus") + '</span><span class="ph-tag">' + t("policyTag") + '</span></div><div class="plate-body">' +
-    '<div class="plate-row"><span class="pr-key">' + t("status") + '</span><span class="pr-val">' + st + "</span></div>" +
-    '<div class="plate-row"><span class="pr-key">MTC</span><span class="pr-val">EN 10204 3.1</span></div>' +
-    '<div class="plate-row"><span class="pr-key">' + t("verificationTag") + '</span><span class="pr-val">PMI / XRF</span></div>' +
-    "</div></div>" +
-    '<div class="plate" data-aos="fade-up"><div class="plate-head"><span class="ph-title">' + t("related") + '</span><span class="ph-tag">' + t("linksTag") + '</span></div><div class="plate-body">' +
-    '<a class="plate-row" style="color:inherit;" href="grades.html"><span class="pr-key">' + t("grades") + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>" +
-    '<a class="plate-row" style="color:inherit;" href="standards.html"><span class="pr-key">' + t("standards") + '</span><span class="pr-val" style="color:var(--navy);">' + t("viewDetail") + " →</span></a>" +
-    '<a class="plate-row" style="color:inherit;" href="rfq.html"><span class="pr-key">' + t("rfq") + '</span><span class="pr-val" style="color:var(--navy);">' + t("requestNow") + " →</span></a>" +
-    "</div></div></div>" +
-  "</div></section>";
-
-  document.querySelectorAll("[data-i18n]").forEach(function(el){
-    el.textContent = t(el.getAttribute("data-i18n"));
-  });
-})();
-</script>
+<script src="js/catalog-sections.js"></script>
+<script src="js/product-detail.js"></script>
 <script defer="True" src="js/catalog-tools.js"></script></body>
 </html>

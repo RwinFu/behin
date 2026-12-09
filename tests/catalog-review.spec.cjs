@@ -666,3 +666,92 @@ test("reference-style range has eight complete families, honest spec cards and f
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("ordered product sections, grade selection, matrix and download anchors work in both languages", async () => {
+  const { ctx, page, errors } = await open();
+  const ids = [
+    "product-specs",
+    "product-grades",
+    "product-forms",
+    "product-standards",
+    "specification-matrix",
+    "product-downloads",
+  ];
+  for (const lang of ["fa", "en"]) {
+    await language(page, lang);
+    for (const width of [320, 390, 760, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + "/product.html?id=PRD-001");
+      assert.deepEqual(
+        await page
+          .locator("#app > .detail-section")
+          .evaluateAll((els) => els.map((el) => el.id)),
+        ids,
+      );
+      assert.equal(await page.locator(".section-navigation a").count(), 6);
+      assert.equal(
+        await page.locator(".full-spec-matrix tbody tr").count(),
+        42,
+      );
+      assert.equal(await page.locator(".detail-form-grid a").count(), 8);
+      assert.equal(
+        await page.locator("#product-specs .optional-calculator").count(),
+        1,
+      );
+      await page.selectOption("#detailGrade", "GRD-005");
+      assert.ok(
+        (await page.locator("#gradeDetail").innerText()).includes("Ti-6Al-4V"),
+      );
+      assert.ok(
+        (await page.locator("#gradeDetail").innerText()).includes("895 MPa"),
+      );
+      assert.equal(
+        await page.locator(".standard-reference-table tbody tr").count(),
+        1,
+      );
+      const suffix = lang === "en" ? "-en" : "";
+      assert.equal(
+        await page
+          .locator(
+            `#product-downloads a[download][href="downloads/PRD-001${suffix}.pdf"]`,
+          )
+          .count(),
+        1,
+      );
+      await page
+        .locator('.section-navigation a[href="#product-standards"]')
+        .click();
+      await page.waitForFunction(() => location.hash === "#product-standards");
+      assert.ok(
+        (await page.locator("#product-standards").boundingBox()).y >= 73,
+      );
+      assert.ok(
+        await page
+          .locator("#product-standards")
+          .evaluate((el) => el.getBoundingClientRect().top < innerHeight - 100),
+      );
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+    }
+    await page.goto(BASE + "/product.html?id=TI-MESH-001");
+    assert.equal(await page.locator("#detailGrade").count(), 0);
+    assert.ok(
+      !/895 MPa|Ti-6Al-4V/.test(await page.locator("#gradeDetail").innerText()),
+    );
+    assert.equal(await page.locator(".standard-reference-table").count(), 0);
+    await page.goto(BASE + "/products.html");
+    assert.deepEqual(
+      await page
+        .locator(".section-navigation a")
+        .evaluateAll((els) => els.map((el) => el.hash)),
+      ["#range-products", "#range-matrix", "#range-downloads"],
+    );
+    assert.equal(await page.locator("#range-matrix tbody tr").count(), 42);
+    assert.equal(await page.locator("#range-downloads a[download]").count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

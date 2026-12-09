@@ -1186,3 +1186,503 @@ html[data-theme="light"] .range-card:hover {
     padding-inline: 11px;
   }
 }
+
+/* Ordered technical sections: a calm reading rhythm, with persistent local navigation. */
+.organized-product-page {
+  background: #f4f6f9 !important;
+}
+.organized-product-page .page-head {
+  padding: 32px 0 28px !important;
+  background: #f4f6f9 !important;
+  border-bottom: 1px solid #dce1e8;
+}
+.organized-product-page .page-head::before {
+  display: none;
+}
+.organized-product-page .page-head h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  color: #173454 !important;
+  line-height: 1.4;
+}
+.organized-product-page .page-head .lead {
+  max-width: 860px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.organized-product-page .breadcrumb {
+  margin-bottom: 12px;
+}
+.section-navigation {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 80;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
+  border-block: 1px solid #dce1e8;
+  max-width: 100%;
+}
+.section-navigation-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  align-items: center;
+  min-height: 60px;
+}
+.section-navigation a {
+  display: block;
+  flex: none;
+  white-space: nowrap;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #51657e;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.section-navigation a:hover {
+  background: #edf2f9;
+  color: #173454;
+}
+.section-navigation a[aria-current="location"] {
+  background: #173454;
+  color: white;
+}
+.section-navigation a:focus-visible,
+.matrix-scroll:focus-visible {
+  outline: 2px solid #315f92;
+  outline-offset: -3px;
+}
+.detail-section {
+  padding: 34px 0;
+  scroll-margin-top: calc(var(--header-h) + 76px);
+}
+#range-products {
+  scroll-margin-top: calc(var(--header-h) + 76px);
+}
+.detail-section + .detail-section {
+  border-top: 1px solid #e2e7ef;
+}
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 19px;
+}
+.section-heading h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.5;
+  color: #173454 !important;
+  margin: 0;
+}
+.section-heading p {
+  font-size: 12px;
+  color: #6d7b8b;
+  line-height: 1.8;
+  margin-top: 5px;
+  max-width: 850px;
+}
+.section-index {
+  font: 700 10px var(--ff-mono);
+  background: #e1ebfa;
+  color: #173454;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin-top: 7px;
+  flex: none;
+}
+.technical-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  border: 1px solid #dce1e8;
+  border-radius: 14px;
+  padding: 25px;
+  background: white;
+  align-items: center;
+}
+.technical-copy,
+.technical-photo {
+  min-width: 0;
+}
+.technical-copy h3 {
+  font-size: 18px;
+  color: #173454;
+  margin-bottom: 12px;
+}
+.section-specs > div {
+  display: grid;
+  grid-template-columns: minmax(105px, 1fr) minmax(0, 1.7fr);
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e8ecf1;
+  align-items: baseline;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.section-specs > div:last-child {
+  border-bottom: 0;
+}
+.section-specs dt {
+  color: #69798a;
+  font-weight: 500;
+}
+.section-specs dd {
+  color: #173454;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.technical-photo {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #edf1f6;
+}
+.technical-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+.technical-photo figcaption {
+  padding: 11px 16px;
+  text-align: center;
+  font: 11px var(--ff-mono);
+  color: #52677f;
+  background: #f5f7fa;
+  line-height: 1.7;
+}
+.section-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.section-actions .btn {
+  font-size: 12px;
+  padding: 10px 16px;
+}
+.section-disclaimer {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #6a798b;
+  margin: 14px 0;
+}
+#productCalculatorSlot .optional-calculator {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  background: white;
+}
+.grade-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.grade-picker label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4c617c;
+}
+.grade-picker select {
+  padding: 10px 14px;
+  border: 1px solid #cfdae8;
+  border-radius: 8px;
+  background: white;
+  color: #173454;
+  font-size: 13px;
+  max-width: 100%;
+  min-width: 220px;
+}
+.selected-grade-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  margin: 12px 0 16px;
+  flex-wrap: wrap;
+  color: #173454;
+}
+.selected-grade-title h3 {
+  font-size: 20px;
+}
+.selected-grade-title h3 span {
+  font-size: 14px;
+  color: #738298;
+  font-weight: 500;
+}
+.selected-grade-title > a {
+  font-size: 12px;
+  font-weight: 700;
+}
+.grade-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.grade-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.reference-panel {
+  background: white;
+  border: 1px solid #dce1e8;
+  border-radius: 12px;
+  padding: 21px;
+  min-width: 0;
+  color: #173454;
+}
+.reference-panel h3,
+.reference-panel h4 {
+  font-size: 15px;
+  margin-bottom: 13px;
+  color: #173454;
+}
+.reference-panel p {
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.reference-panel .section-specs > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  font-size: 11px;
+  gap: 10px;
+}
+.related-grade-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.related-grade-links a {
+  padding: 7px 10px;
+  background: #f1f5fb;
+  border: 1px solid #dce5f1;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #173454;
+}
+.related-grade-links a span {
+  color: #6d8099;
+}
+.detail-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.detail-form-card {
+  background: white;
+  border: 1px solid #dce1e8;
+  border-radius: 11px;
+  overflow: hidden;
+  min-width: 0;
+}
+.detail-form-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  background: #edf1f5;
+}
+.detail-form-card > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px;
+  gap: 8px;
+  color: #173454;
+  font-size: 12px;
+  font-weight: 700;
+}
+.detail-form-card:hover {
+  border-color: #a4b9d4;
+  box-shadow: 0 4px 15px #1734540c;
+}
+.matrix-scroll {
+  overflow: auto;
+  max-height: 560px;
+  border: 1px solid #dce1e8;
+  border-radius: 11px;
+  margin-top: 16px;
+  scrollbar-width: thin;
+  background: white;
+}
+.section-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  font-size: 11px;
+  color: #173454;
+  min-width: 650px;
+}
+.section-table caption {
+  text-align: start;
+  padding: 12px 16px;
+  background: #e8eef7;
+  color: #173454;
+  font-weight: 700;
+  caption-side: top;
+}
+.section-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.section-table thead th {
+  background: #173454;
+  color: white;
+  font-weight: 700;
+}
+.section-table th,
+.section-table td {
+  text-align: start;
+  padding: 13px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.8;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+.section-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+.section-table tbody th {
+  font-weight: 700;
+  min-width: 180px;
+}
+.section-table a {
+  text-decoration: underline;
+  text-decoration-color: #bfcee0;
+  text-underline-offset: 3px;
+}
+.section-table small {
+  display: block;
+  font: 10px var(--ff-mono);
+  color: #8190a1;
+  margin-top: 3px;
+}
+.standard-reference-table td p {
+  color: #718196;
+  margin-top: 5px;
+}
+.download-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px;
+  border: 1px solid #d5dfec;
+  border-radius: 12px;
+  background: #eaf0f8;
+  color: #173454;
+}
+.download-panel h3 {
+  font-size: 18px;
+  color: #173454;
+  margin-bottom: 6px;
+}
+.download-panel p {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 440px;
+  color: #61738a;
+}
+.download-panel-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 55%;
+}
+.download-panel .btn {
+  font-size: 12px;
+  padding: 11px 16px;
+}
+.download-panel .text-link {
+  font-size: 11px;
+  text-decoration: underline;
+  padding: 8px;
+}
+@media (max-width: 1000px) {
+  .grade-information-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grade-information-grid > :last-child {
+    grid-column: 1/-1;
+  }
+  .technical-panel {
+    gap: 20px;
+    padding: 20px;
+  }
+  .download-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .download-panel-actions {
+    max-width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .detail-section {
+    padding-block: 26px;
+  }
+  .technical-panel,
+  .grade-information-grid,
+  .grade-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .technical-panel {
+    padding: 17px;
+  }
+  .technical-photo {
+    grid-row: 1;
+  }
+  .detail-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .detail-form-card img {
+    height: 100px;
+  }
+  .detail-form-card > span {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .section-heading {
+    gap: 8px;
+  }
+  .section-navigation-links {
+    padding-inline: 14px;
+    min-height: 54px;
+  }
+  .section-navigation a {
+    font-size: 11px;
+    padding: 9px 11px;
+  }
+  .section-specs > div {
+    grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.5fr);
+  }
+  .grade-picker {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-picker select {
+    width: 100%;
+    min-width: 0;
+  }
+  .download-panel {
+    padding: 20px;
+  }
+  .download-panel-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+}

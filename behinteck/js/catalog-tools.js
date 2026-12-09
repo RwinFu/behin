@@ -481,6 +481,7 @@
         esc(t("toolCalcNote")) +
         "</p>";
       var anchor =
+        document.getElementById("productCalculatorSlot") ||
         document.querySelector("main") ||
         document.querySelector("#productGrid").parentElement;
       anchor.appendChild(calc);

@@ -340,4 +340,37 @@
   });
   document.getElementById("noResults").appendChild(reset);
   render();
+  var S = window.BEHINTECK_SECTIONS;
+  if (S) {
+    document.querySelector(".page-head").insertAdjacentHTML(
+      "afterend",
+      S.nav([
+        [
+          "range-products",
+          S.label("محصولات و دسته‌ها", "Products and families"),
+        ],
+        ["range-matrix", S.label("جدول مشخصات", "Specification matrix")],
+        ["range-downloads", S.label("دانلودها", "Downloads")],
+      ]),
+    );
+    document
+      .getElementById("range-products")
+      .insertAdjacentHTML(
+        "afterend",
+        '<section class="detail-section" id="range-matrix"><div class="wrap">' +
+          S.heading(
+            "02",
+            S.label(
+              "جدول مشخصات — تمام محصولات",
+              "Specification matrix — full product list",
+            ),
+          ) +
+          S.matrix() +
+          '</div></section><section class="detail-section" id="range-downloads"><div class="wrap">' +
+          S.heading("03", S.label("دانلود مدارک", "Download documents")) +
+          S.downloads() +
+          "</div></section>",
+      );
+    S.trackNav();
+  }
 })();
