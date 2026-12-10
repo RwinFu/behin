@@ -1159,3 +1159,28 @@ test('regression: dimension edits change the rendered mesh, not only text labels
     assert.deepEqual(errors, []);
   } finally { await webgl.close(); }
 });
+
+test('3D calculator entry is navy with white text in both languages and on mobile', async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ['fa', 'en']) {
+    await language(page, lang);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(BASE + '/products.html');
+      await page.locator('#floatingCalculator > summary').click();
+      const link = page.locator('#floatingCalculator .calculator-open-3d');
+      const colors = () => link.evaluate(el => {
+        const s = getComputedStyle(el);
+        return [s.backgroundColor, s.color, s.borderTopColor];
+      });
+      await page.mouse.move(1, 1);
+      assert.deepEqual(await colors(), ['rgb(23, 52, 84)', 'rgb(255, 255, 255)', 'rgb(23, 52, 84)']);
+      await link.hover();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.calculator-open-3d')).backgroundColor === 'rgb(15, 36, 56)');
+      assert.deepEqual(await colors(), ['rgb(15, 36, 56)', 'rgb(255, 255, 255)', 'rgb(15, 36, 56)']);
+      await link.click();
+      await page.waitForURL('**/calculator.html');
+    }
+  }
+  assert.deepEqual(errors, []); await ctx.close();
+});

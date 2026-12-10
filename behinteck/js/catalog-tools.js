@@ -492,7 +492,7 @@
       closeCalc.addEventListener("click", dismissCalc);
       var fullCalc = document.createElement("a");
       fullCalc.href = "calculator.html";
-      fullCalc.className = "btn btn-outline btn-sm calculator-open-3d";
+      fullCalc.className = "btn btn-primary btn-sm calculator-open-3d";
       fullCalc.textContent = t("calc3dOpen");
       calcSummary.insertAdjacentElement("afterend", fullCalc);
       calc.appendChild(closeCalc);
