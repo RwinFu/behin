@@ -47,3 +47,7 @@ Public Persian material wording now uses «آلیاژ» and English alloy-family
 Open `calculator.html` for the locally rendered, bilingual round-bar / sheet / tube workspace. The existing floating calculator and downloads menu link to it. Geometry uses locally vendored MIT-licensed Three.js (see `js/vendor/README.md`); no CDN is needed. Cross-section dimensions are mm, length is m, density is g/cm³, results are kg/m and kg. Theoretical values are not certified weights; very thin preview geometry is exaggerated for visibility.
 
 Pure arithmetic tests: `node --test tests/weight-math.spec.cjs`. Browser and software-WebGL coverage: `node --test tests/catalog-review.spec.cjs` with Playwright installed and the site served on port 8080 (`BASE_URL` / `CHROMIUM_PATH` may override defaults).
+
+### Precision Lab controls
+
+The illustrated form cards and select stay synchronized. The studio includes perspective/end/top camera presets, projected dimension callouts, a wireframe toggle, zoom readout and a PNG snapshot of the current calculation. All rendering and export run locally; the metallic reflection environment and ground shadow are generated procedurally. Snapshot files contain the actual entered dimensions and theoretical-mass disclaimer; schematic geometry is never used for arithmetic.

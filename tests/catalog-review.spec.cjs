@@ -1056,3 +1056,74 @@ test('weight calculation remains usable without WebGL', async () => {
   assert.notEqual(await page.locator('#modelTotal').innerText(), original);
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('Precision Lab synchronizes shape cards, camera presets, dimensions, wireframe and PNG export', async () => {
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  try {
+    for (const lang of ['fa', 'en']) {
+      await language(page, lang);
+      await page.goto(BASE + '/calculator.html');
+      await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+      await page.fill('#modelQuantity', '3');
+      await page.fill('#modelDensity', '4.43');
+      for (const shape of ['tube', 'sheet', 'round']) {
+        await page.locator('.weight-shape-strip [data-shape="' + shape + '"]').click();
+        assert.equal(await page.inputValue('#modelShape'), shape);
+        assert.equal(await page.inputValue('#modelQuantity'), '3');
+        assert.equal(await page.inputValue('#modelDensity'), '4.43');
+        assert.equal(await page.locator('.weight-shape-strip [aria-pressed="true"]').count(), 1);
+        const expected = shape === 'round' ? 2 : 3;
+        assert.equal(await page.locator('#modelAnnotations span').count(), expected);
+      }
+      const total = await page.locator('#modelTotal').innerText();
+      await page.locator('#modelDimensionsToggle').click();
+      assert.equal(await page.locator('#modelDimensionsToggle').getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.locator('#modelAnnotations').isVisible(), false);
+      await page.locator('#modelDimensionsToggle').click();
+      assert.equal(await page.locator('#modelAnnotations').isVisible(), true);
+      await page.locator('#modelWireframe').click();
+      assert.equal(await page.locator('#modelWireframe').getAttribute('aria-pressed'), 'true');
+      await page.locator('#modelWireframe').click();
+      for (const view of ['end', 'top', 'iso']) {
+        await page.locator('[data-view="' + view + '"]').click();
+        assert.equal(await page.locator('[data-view="' + view + '"]').getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('.weight-view-presets [aria-pressed="true"]').count(), 1);
+      }
+      await page.locator('#modelZoomIn').click();
+      assert.equal(await page.locator('#modelZoomLevel').innerText(), '115%');
+      await page.locator('#modelResetView').click();
+      assert.equal(await page.locator('#modelZoomLevel').innerText(), '100%');
+      assert.equal(await page.locator('#modelTotal').innerText(), total);
+      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#modelSnapshot').click()]);
+      assert.equal(download.suggestedFilename(), 'BEHINTECH-round-calculation.png');
+      const data = fs.readFileSync(await download.path());
+      assert.equal(data.subarray(1, 4).toString(), 'PNG');
+      assert.equal(data.readUInt32BE(16), 1600);
+      assert.equal(data.readUInt32BE(20), 1120);
+      assert.ok(data.length > 10000);
+      assert.ok((await page.locator('#modelSnapshotStatus').innerText()).length > 5);
+      await page.fill('#modelLength', '0');
+      await page.locator('#modelSnapshot').click();
+      assert.ok((await page.locator('#modelSnapshotStatus').innerText()).length > 5);
+      assert.equal(await page.locator('#modelAnnotations span').count(), 0);
+      await page.fill('#modelLength', '2');
+      for (const width of [320, 390, 760, 1440]) {
+        await page.setViewportSize({ width, height: 1000 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, lang + '/' + width);
+        await page.locator('#modelZoomIn').click();
+        const bounds = await page.locator('#modelAnnotations').evaluate(el => {
+          const parent = el.getBoundingClientRect();
+          return [...el.children].filter(node => !node.hidden).every(node => {
+            const r = node.getBoundingClientRect();
+            return r.left >= parent.left - 1 && r.right <= parent.right + 1 && r.top >= parent.top - 1 && r.bottom <= parent.bottom + 1;
+          });
+        });
+        assert.equal(bounds, true, 'dimension callouts remain inside viewport');
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally { await webgl.close(); }
+});
