@@ -441,7 +441,7 @@
       calc.innerHTML =
         "<summary>" +
         esc(t("toolCalculator")) +
-        '</summary><div class="calculator-grid"><label>' +
+        ' <span class="calculator-3d-badge">3D</span></summary><div class="calculator-grid"><label>' +
         esc(t("toolShape")) +
         '<select id="weightShape"><option value="round">' +
         esc(t("toolRound")) +
@@ -494,7 +494,7 @@
       fullCalc.href = "calculator.html";
       fullCalc.className = "btn btn-outline btn-sm calculator-open-3d";
       fullCalc.textContent = t("calc3dOpen");
-      calc.appendChild(fullCalc);
+      calcSummary.insertAdjacentElement("afterend", fullCalc);
       calc.appendChild(closeCalc);
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && calc.open) dismissCalc();

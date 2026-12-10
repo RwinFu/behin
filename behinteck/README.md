@@ -51,3 +51,5 @@ Pure arithmetic tests: `node --test tests/weight-math.spec.cjs`. Browser and sof
 ### Precision Lab controls
 
 The illustrated form cards and select stay synchronized. The studio includes perspective/end/top camera presets, projected dimension callouts, a wireframe toggle, zoom readout and a PNG snapshot of the current calculation. All rendering and export run locally; the metallic reflection environment and ground shadow are generated procedurally. Snapshot files contain the actual entered dimensions and theoretical-mass disclaimer; schematic geometry is never used for arithmetic.
+
+Preview geometry is isolated in `js/preview-geometry.mjs`: independently responsive schematic dimensions, never used for physical mass. Run `node --test tests/preview-geometry.spec.cjs` for geometry mapping regressions. Browser coverage also compares the actual mesh with labels hidden, preventing a numeric-only update from passing as a visual update.

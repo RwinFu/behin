@@ -1,5 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 import { calculateWeight } from "./weight-math.mjs";
+import { previewGeometry } from "./preview-geometry.mjs";
 
 function init() {
   const I = window.BEHINTECK_I18N;
@@ -140,12 +141,11 @@ function init() {
   function updateModel(v) {
     if (!geometryGroup) return;
     clearModel();
-    // Normalize overall length; exaggerate sub-pixel cross-sections for legibility.
-    const length = 5.4,
-      mmLength = v.length * 1000;
-    const transverse = (mm) =>
-      THREE.MathUtils.clamp((mm / mmLength) * length, 0.18, 2.8);
-    const diameter = Math.max(1.05, transverse(v.diameter));
+    // Schematic dimensions respond independently to edits. Arithmetic uses only
+    // calculateWeight(), never these legibility-adjusted preview dimensions.
+    const { length, diameter, width, thickness, innerRadius } =
+      previewGeometry(v);
+    const halfLength = length / 2;
     let geometry;
     if (v.shape === "round") {
       geometry = new THREE.CylinderGeometry(
@@ -156,17 +156,10 @@ function init() {
       );
       geometry.rotateZ(Math.PI / 2);
     } else if (v.shape === "sheet") {
-      geometry = new THREE.BoxGeometry(
-        length,
-        transverse(v.thickness),
-        Math.max(1.8, transverse(v.width)),
-      );
+      geometry = new THREE.BoxGeometry(length, thickness, width);
     } else {
       const radius = diameter / 2;
-      const inner = Math.min(
-        radius - 0.035,
-        radius * (1 - (v.thickness * 2) / v.diameter),
-      );
+      const inner = innerRadius;
       const cross = new THREE.Shape();
       cross.absarc(0, 0, radius, 0, Math.PI * 2, false);
       const hole = new THREE.Path();
@@ -223,41 +216,39 @@ function init() {
       annotationLayer.appendChild(node);
       annotations.push({ node, point: new THREE.Vector3(...anchor) });
     }
-    const y =
-      -(v.shape === "sheet" ? transverse(v.thickness) / 2 : diameter / 2) -
-      0.55;
+    const y = -(v.shape === "sheet" ? thickness / 2 : diameter / 2) - 0.55;
     dimension(
-      [-2.7, y, 0],
-      [2.7, y, 0],
+      [-halfLength, y, 0],
+      [halfLength, y, 0],
       [0, y - 0.12, 0],
       "L · " + v.length + " m",
     );
     if (v.shape !== "sheet") {
       dimension(
-        [3.2, -diameter / 2, 0],
-        [3.2, diameter / 2, 0],
-        [3.65, 0, 0],
+        [halfLength + 0.5, -diameter / 2, 0],
+        [halfLength + 0.5, diameter / 2, 0],
+        [halfLength + 0.95, 0, 0],
         "D · " + v.diameter + " mm",
       );
       if (v.shape === "tube")
         dimension(
-          [2.7, diameter / 2, 0],
-          [2.7, diameter / 2 + 0.5, 0],
-          [2.7, diameter / 2 + 0.7, 0],
+          [halfLength, diameter / 2, 0],
+          [halfLength, diameter / 2 + 0.5, 0],
+          [halfLength, diameter / 2 + 0.7, 0],
           "t · " + v.thickness + " mm",
         );
     } else {
-      const w = Math.max(1.8, transverse(v.width));
+      const w = width;
       dimension(
-        [3.2, 0, -w / 2],
-        [3.2, 0, w / 2],
-        [3.65, 0.1, 0],
+        [halfLength + 0.5, 0, -w / 2],
+        [halfLength + 0.5, 0, w / 2],
+        [halfLength + 0.95, 0.1, 0],
         "W · " + v.width + " mm",
       );
       dimension(
-        [-2.7, transverse(v.thickness) / 2, 0],
-        [-2.7, transverse(v.thickness) / 2 + 0.5, 0],
-        [-2.7, transverse(v.thickness) / 2 + 0.7, 0],
+        [-halfLength, thickness / 2, 0],
+        [-halfLength, thickness / 2 + 0.5, 0],
+        [-halfLength, thickness / 2 + 0.7, 0],
         "t · " + v.thickness + " mm",
       );
     }

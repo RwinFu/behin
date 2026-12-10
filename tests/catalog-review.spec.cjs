@@ -1127,3 +1127,35 @@ test('Precision Lab synchronizes shape cards, camera presets, dimensions, wirefr
     assert.deepEqual(errors, []);
   } finally { await webgl.close(); }
 });
+
+test('regression: dimension edits change the rendered mesh, not only text labels', async () => {
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1440, height: 1100 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  try {
+    await page.goto(BASE + '/calculator.html');
+    await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+    await page.locator('#modelDimensionsToggle').click();
+    // Hide every DOM overlay so a label-only change cannot make this pass.
+    await page.addStyleTag({ content: '#modelAnnotations,.weight-axis,#header-slot{visibility:hidden!important}' });
+    const canvas = page.locator('#modelViewport canvas');
+    for (const [shape, input, value] of [
+      ['round', '#modelDiameter', '40'], ['round', '#modelLength', '2'],
+      ['sheet', '#modelWidth', '200'], ['sheet', '#modelThickness', '4'],
+      ['tube', '#modelDiameter', '40'], ['tube', '#modelThickness', '4'],
+    ]) {
+      await page.selectOption('#modelShape', shape);
+      const before = await canvas.screenshot();
+      const oldValue = await page.inputValue(input);
+      await page.fill(input, value);
+      assert.ok(!before.equals(await canvas.screenshot()), shape + '/' + input + ' must alter mesh pixels');
+      await page.fill(input, oldValue);
+    }
+    const before = await canvas.screenshot();
+    await page.fill('#modelQuantity', '5');
+    await page.fill('#modelDensity', '7.85');
+    assert.ok(before.equals(await canvas.screenshot()), 'mass-only inputs must not alter mesh');
+    assert.deepEqual(errors, []);
+  } finally { await webgl.close(); }
+});
