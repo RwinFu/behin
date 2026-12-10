@@ -1,0 +1,404 @@
+<!doctype html>
+<html data-theme="light" lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-i18n-title="calc3dTitle">
+      ماشین‌حساب سه‌بعدی وزن | BEHINTECH
+    </title>
+    <meta
+      name="description"
+      content="Interactive 3D alloy weight calculator for round bars, plates and tubes. BEHINTECH."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/catalog-tools.css" />
+    <link rel="stylesheet" href="css/calculator-3d.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/datasets.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/catalog-tools.js"></script>
+    <script type="module" src="js/calculator-3d.js"></script>
+  </head>
+  <body>
+    <a class="skip-content" href="#content">رفتن به محتوا / Skip to content</a>
+    <div id="header-slot"></div>
+    <main id="content" class="weight-workspace">
+      <section class="page-head">
+        <div class="wrap">
+          <span class="eyebrow">BEHINTECH / PRECISION LAB</span>
+          <h1 data-i18n="calc3dTitle">ماشین‌حساب سه‌بعدی وزن</h1>
+          <p class="lead" data-i18n="calc3dIntro">
+            ابعاد را وارد کنید، قطعه را بچرخانید و وزن نظری آلیاژ را ببینید.
+          </p>
+        </div>
+      </section>
+      <section class="section tight">
+        <div class="wrap">
+          <div
+            class="weight-shape-strip"
+            role="group"
+            aria-label="Cross-section"
+          >
+            <button type="button" data-shape="round" aria-pressed="true">
+              <svg viewBox="0 0 76 48" aria-hidden="true">
+                <path d="M16 34 57 13 65 23 24 44Z" />
+                <ellipse
+                  cx="20"
+                  cy="38"
+                  rx="7"
+                  ry="9"
+                  transform="rotate(-35 20 38)"
+                />
+                <path d="m16 30 40-20c7-3 16 9 9 14" /></svg
+              ><span
+                ><b data-i18n="toolRound">میلگرد گرد</b
+                ><small>01 / SOLID</small></span
+              ><i aria-hidden="true">↗</i>
+            </button>
+            <button type="button" data-shape="sheet" aria-pressed="false">
+              <svg viewBox="0 0 76 48" aria-hidden="true">
+                <path d="m9 27 42-20 20 13-42 20Z" />
+                <path d="M9 27v5l20 13 42-20v-5M29 40v5" /></svg
+              ><span
+                ><b data-i18n="toolSheetShape">ورق</b
+                ><small>02 / PLATE</small></span
+              ><i aria-hidden="true">↗</i>
+            </button>
+            <button type="button" data-shape="tube" aria-pressed="false">
+              <svg viewBox="0 0 76 48" aria-hidden="true">
+                <path d="m17 28 39-20c9-5 20 12 11 17L28 45" />
+                <ellipse
+                  cx="22"
+                  cy="36"
+                  rx="10"
+                  ry="13"
+                  transform="rotate(-35 22 36)"
+                />
+                <ellipse
+                  cx="22"
+                  cy="36"
+                  rx="5"
+                  ry="7"
+                  transform="rotate(-35 22 36)"
+                /></svg
+              ><span
+                ><b data-i18n="toolTubeShape">لوله</b
+                ><small>03 / HOLLOW</small></span
+              ><i aria-hidden="true">↗</i>
+            </button>
+          </div>
+          <div class="weight-layout">
+            <form id="modelForm" class="weight-panel" novalidate>
+              <div class="weight-panel-heading">
+                <span class="weight-step">01</span>
+                <h2 data-i18n="calc3dInputs">شکل و ابعاد قطعه</h2>
+              </div>
+              <label for="modelShape" data-i18n="toolShape">شکل مقطع</label>
+              <select id="modelShape" name="shape">
+                <option value="round" data-i18n="toolRound">میلگرد گرد</option>
+                <option value="sheet" data-i18n="toolSheetShape">ورق</option>
+                <option value="tube" data-i18n="toolTubeShape">لوله</option>
+              </select>
+              <label for="modelAlloy" data-i18n="calc3dAlloy"
+                >چگالی مرجع آلیاژ</label
+              >
+              <select id="modelAlloy">
+                <option value="4.51" data-i18n="calc3dTitanium">
+                  تیتانیوم خالص — 4.51
+                </option>
+                <option value="4.43">Ti-6Al-4V — 4.43</option>
+                <option value="7.85" data-i18n="calc3dSteel">
+                  فولاد کربنی — 7.85
+                </option>
+                <option value="2.7" data-i18n="calc3dAluminum">
+                  آلومینیوم — 2.70
+                </option>
+                <option value="custom" data-i18n="calc3dCustom">
+                  چگالی دلخواه
+                </option>
+              </select>
+              <p class="weight-help" data-i18n="calc3dDensityNote">
+                چگالی‌ها تقریبی‌اند؛ مقدار گرید سفارش را تأیید کنید.
+              </p>
+              <div class="weight-fields">
+                <label data-field="density"
+                  ><span data-i18n="toolDensity">چگالی (g/cm³)</span
+                  ><input
+                    id="modelDensity"
+                    name="density"
+                    type="number"
+                    min="0.001"
+                    step="any"
+                    value="4.51"
+                    inputmode="decimal"
+                    required
+                /></label>
+                <label data-field="diameter"
+                  ><span data-i18n="calc3dDiameter">قطر خارجی D (mm)</span
+                  ><input
+                    id="modelDiameter"
+                    name="diameter"
+                    type="number"
+                    min="0.001"
+                    step="any"
+                    value="20"
+                    inputmode="decimal"
+                    required
+                /></label>
+                <label data-field="width"
+                  ><span data-i18n="calc3dWidth">عرض W (mm)</span
+                  ><input
+                    id="modelWidth"
+                    name="width"
+                    type="number"
+                    min="0.001"
+                    step="any"
+                    value="100"
+                    inputmode="decimal"
+                    required
+                /></label>
+                <label data-field="thickness"
+                  ><span data-i18n="calc3dThickness">ضخامت t (mm)</span
+                  ><input
+                    id="modelThickness"
+                    name="thickness"
+                    type="number"
+                    min="0.001"
+                    step="any"
+                    value="2"
+                    inputmode="decimal"
+                    required
+                /></label>
+                <label data-field="length"
+                  ><span data-i18n="calc3dLength">طول L (m)</span
+                  ><input
+                    id="modelLength"
+                    name="length"
+                    type="number"
+                    min="0.001"
+                    step="any"
+                    value="1"
+                    inputmode="decimal"
+                    required
+                /></label>
+                <label data-field="quantity"
+                  ><span data-i18n="toolQuantity">تعداد</span
+                  ><input
+                    id="modelQuantity"
+                    name="quantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                    inputmode="numeric"
+                    required
+                /></label>
+              </div>
+              <div class="weight-live-note">
+                <span aria-hidden="true"></span
+                ><span data-i18n="calcProLive"
+                  >محاسبهٔ زنده · بدون نیاز به ارسال</span
+                >
+              </div>
+              <p
+                id="modelError"
+                class="weight-error"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <button
+                type="reset"
+                class="btn btn-outline"
+                data-i18n="calc3dReset"
+              >
+                بازنشانی مقادیر
+              </button>
+            </form>
+            <div class="weight-visual-column">
+              <div class="weight-stage" id="modelStage">
+                <div class="weight-stage-top">
+                  <span class="weight-stage-badge"
+                    ><i aria-hidden="true"></i> LIVE STUDIO
+                    <span class="weight-stage-version">/ 01</span></span
+                  ><span id="modelShapeName"></span>
+                </div>
+                <div class="weight-studio-toolbar">
+                  <div
+                    class="weight-view-presets"
+                    role="group"
+                    aria-label="Camera views"
+                  >
+                    <button
+                      type="button"
+                      data-view="iso"
+                      aria-pressed="true"
+                      data-i18n="calcProIso"
+                    >
+                      پرسپکتیو
+                    </button>
+                    <button
+                      type="button"
+                      data-view="end"
+                      aria-pressed="false"
+                      data-i18n="calcProEnd"
+                    >
+                      مقطع
+                    </button>
+                    <button
+                      type="button"
+                      data-view="top"
+                      aria-pressed="false"
+                      data-i18n="calcProTop"
+                    >
+                      بالا
+                    </button>
+                  </div>
+                  <span class="weight-scale-note" data-i18n="calcProSchematic"
+                    >نمای شماتیک</span
+                  >
+                </div>
+                <div
+                  id="modelViewport"
+                  tabindex="0"
+                  role="group"
+                  data-i18n-aria-label="calc3dViewer"
+                  aria-label="نمای سه‌بعدی قطعه"
+                >
+                  <div id="modelAnnotations" aria-hidden="true"></div>
+                  <div class="weight-axis" aria-hidden="true">
+                    <span>X</span><span>Y</span><span>Z</span>
+                  </div>
+                </div>
+                <div class="weight-fallback" id="modelFallback" hidden>
+                  <span class="weight-fallback-icon" aria-hidden="true"
+                    >3D</span
+                  >
+                  <p data-i18n="calc3dFallback">
+                    نمایش سه‌بعدی در این مرورگر در دسترس نیست. محاسبهٔ وزن همچنان
+                    فعال است.
+                  </p>
+                </div>
+                <div
+                  id="modelDimensions"
+                  class="weight-dimension-key"
+                  dir="ltr"
+                ></div>
+                <div
+                  class="weight-view-controls"
+                  role="group"
+                  aria-label="3D view controls"
+                >
+                  <button
+                    type="button"
+                    id="modelRotate"
+                    data-i18n="calc3dRotate"
+                  >
+                    چرخش ↶</button
+                  ><button
+                    type="button"
+                    id="modelZoomIn"
+                    data-i18n="calc3dZoomIn"
+                  >
+                    بزرگ‌نمایی +</button
+                  ><button
+                    type="button"
+                    id="modelZoomOut"
+                    data-i18n="calc3dZoomOut"
+                  >
+                    کوچک‌نمایی −</button
+                  ><button
+                    type="button"
+                    id="modelResetView"
+                    data-i18n="calc3dViewReset"
+                  >
+                    نمای اولیه
+                  </button>
+                </div>
+                <div class="weight-studio-options">
+                  <button
+                    type="button"
+                    id="modelDimensionsToggle"
+                    aria-pressed="true"
+                    data-i18n="calcProDimensions"
+                  >
+                    اندازه‌گذاری
+                  </button>
+                  <button
+                    type="button"
+                    id="modelWireframe"
+                    aria-pressed="false"
+                    data-i18n="calcProWireframe"
+                  >
+                    نمای شبکه‌ای
+                  </button>
+                  <span id="modelZoomLevel" class="weight-zoom-level" dir="ltr"
+                    >100%</span
+                  >
+                  <button
+                    type="button"
+                    id="modelSnapshot"
+                    data-i18n="calcProSnapshot"
+                  >
+                    ذخیرهٔ تصویر ↗
+                  </button>
+                </div>
+                <p
+                  id="modelSnapshotStatus"
+                  class="weight-snapshot-status"
+                  role="status"
+                ></p>
+                <p class="weight-stage-hint" data-i18n="calc3dHint">
+                  برای چرخش بکشید · کلیدهای جهت برای چرخش · + / − برای زوم
+                </p>
+              </div>
+              <div class="weight-results" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span data-i18n="calc3dPerMeter">وزن هر متر</span
+                  ><output id="modelPerMeter">—</output><small>kg/m</small>
+                </div>
+                <div>
+                  <span data-i18n="calc3dPerPiece">وزن هر قطعه</span
+                  ><output id="modelPerPiece">—</output><small>kg</small>
+                </div>
+                <div class="weight-result-total">
+                  <span data-i18n="calc3dTotal">وزن کل سفارش</span
+                  ><output id="modelTotal">—</output><small>kg</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="weight-session-summary">
+            <span class="weight-session-badge">Σ</span>
+            <div>
+              <strong data-i18n="calcProSummary">خلاصهٔ قطعه</strong>
+              <p id="modelSummary"></p>
+            </div>
+            <span class="weight-theory-note" data-i18n="calcProTheory"
+              >وزن نظری، نه وزن تأییدشده</span
+            >
+          </div>
+          <div class="weight-notes">
+            <div>
+              <h2 data-i18n="calc3dMethod">روش محاسبه</h2>
+              <p id="modelFormula" dir="ltr"></p>
+            </div>
+            <p data-i18n="calc3dNote">
+              وزن نظری بر پایهٔ حجم × چگالی است؛ تلرانس ابعادی، پوشش و پرت لحاظ
+              نشده‌اند. مدل شماتیک و خارج از مقیاس واقعی است؛ ابعاد نمایشی برای
+              خوانایی تنظیم می‌شوند و در محاسبهٔ وزن به کار نمی‌روند. این ابزار
+              جایگزین وزن‌کشی یا گواهی آلیاژ نیست.
+            </p>
+            <a class="btn btn-outline" href="rfq.html" data-i18n="rfq"
+              >استعلام قیمت</a
+            >
+          </div>
+          <noscript
+            >برای محاسبه و نمایش سه‌بعدی، JavaScript را فعال کنید. Enable
+            JavaScript to use the calculator.</noscript
+          >
+        </div>
+      </section>
+    </main>
+    <div id="footer-slot"></div>
+  </body>
+</html>

@@ -956,3 +956,206 @@ test("principle cards retain readable contrast inside the navy band in fa/en", a
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('3D weight workspace computes live masses, validates geometry and is linked from existing tools', async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ['fa', 'en']) {
+    await language(page, lang);
+    await page.goto(BASE + '/calculator.html');
+    await page.waitForFunction(() => document.querySelector('#modelTotal').textContent !== '—');
+    assert.equal(await page.locator('.floating-calculator').count(), 0);
+    assert.ok((await page.title()).includes('BEHINTECH'));
+    assert.ok(await page.locator('h1').innerText() === (lang === 'fa' ? 'ماشین‌حساب سه‌بعدی وزن' : '3D weight calculator'));
+    assert.equal(await page.locator('#modelWidth').isVisible(), false);
+    assert.equal(await page.locator('#modelThickness').isVisible(), false);
+    const mass = () => page.locator('#modelTotal').innerText();
+    const initial = await mass();
+    await page.fill('#modelQuantity', '2');
+    assert.notEqual(await mass(), initial);
+    await page.selectOption('#modelShape', 'sheet');
+    assert.equal(await page.locator('#modelDiameter').isVisible(), false);
+    assert.equal(await page.locator('#modelWidth').isVisible(), true);
+    assert.equal(await page.locator('#modelThickness').isVisible(), true);
+    await page.selectOption('#modelShape', 'tube');
+    await page.fill('#modelThickness', '10');
+    assert.equal(await mass(), '—');
+    assert.equal(await page.locator('#modelThickness').getAttribute('aria-invalid'), 'true');
+    assert.ok((await page.locator('#modelError').innerText()).length > 10);
+    await page.fill('#modelThickness', '2');
+    assert.notEqual(await mass(), '—');
+    await page.fill('#modelQuantity', '1.5');
+    assert.equal(await mass(), '—');
+    await page.locator('#modelForm button[type=reset]').click();
+    await page.waitForFunction(() => document.querySelector('#modelQuantity').value === '1');
+    await page.waitForFunction(expected => document.querySelector('#modelTotal').textContent === expected, initial);
+    assert.equal(await mass(), initial);
+    await page.selectOption('#modelAlloy', '7.85');
+    assert.equal(await page.inputValue('#modelDensity'), '7.85');
+    assert.notEqual(await mass(), initial);
+    await page.fill('#modelDensity', '8');
+    assert.equal(await page.inputValue('#modelAlloy'), 'custom');
+    for (const width of [320, 390, 760, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, lang + '/' + width);
+    }
+    await page.goto(BASE + '/products.html');
+    await page.locator('#floatingCalculator > summary').click();
+    assert.equal(await page.locator('#floatingCalculator a[href="calculator.html"]').count(), 1);
+    await page.locator('#floatingCalculator a[href="calculator.html"]').click();
+    await page.waitForURL('**/calculator.html');
+    assert.equal(await page.locator('.site-footer a[href="calculator.html"]').count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('3D renderer supports real shape geometry, keyboard/pointer orbit, zoom and reset', async () => {
+  // Exercise WebGL explicitly using a software renderer in headless CI.
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1200, height: 1000 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto(BASE + '/calculator.html');
+  await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+  const view = page.locator('#modelViewport');
+  assert.equal(await view.locator('canvas').count(), 1);
+  const image = async () => view.screenshot();
+  const original = await image();
+  await view.focus(); await page.keyboard.press('ArrowRight');
+  assert.ok(!(await image()).equals(original));
+  await page.locator('#modelResetView').click();
+  const box = await view.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 30); await page.mouse.up();
+  assert.ok(!(await image()).equals(original));
+  await page.locator('#modelZoomIn').click();
+  await page.locator('#modelZoomOut').click();
+  for (const shape of ['tube', 'sheet', 'round']) {
+    await page.selectOption('#modelShape', shape);
+    assert.equal(await view.getAttribute('data-shape'), shape);
+  }
+  await page.setViewportSize({ width: 390, height: 950 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(errors, []); await webgl.close();
+});
+
+test('weight calculation remains usable without WebGL', async () => {
+  const { ctx, page, errors } = await open();
+  await ctx.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return /webgl/i.test(type) ? null : get.call(this, type, ...args);
+    };
+  });
+  await page.goto(BASE + '/calculator.html');
+  await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'fallback');
+  assert.equal(await page.locator('#modelFallback').isVisible(), true);
+  assert.equal(await page.locator('#modelRotate').isDisabled(), true);
+  const original = await page.locator('#modelTotal').innerText();
+  await page.fill('#modelLength', '2');
+  assert.notEqual(await page.locator('#modelTotal').innerText(), original);
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('Precision Lab synchronizes shape cards, camera presets, dimensions, wireframe and PNG export', async () => {
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  try {
+    for (const lang of ['fa', 'en']) {
+      await language(page, lang);
+      await page.goto(BASE + '/calculator.html');
+      await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+      await page.fill('#modelQuantity', '3');
+      await page.fill('#modelDensity', '4.43');
+      for (const shape of ['tube', 'sheet', 'round']) {
+        await page.locator('.weight-shape-strip [data-shape="' + shape + '"]').click();
+        assert.equal(await page.inputValue('#modelShape'), shape);
+        assert.equal(await page.inputValue('#modelQuantity'), '3');
+        assert.equal(await page.inputValue('#modelDensity'), '4.43');
+        assert.equal(await page.locator('.weight-shape-strip [aria-pressed="true"]').count(), 1);
+        const expected = shape === 'round' ? 2 : 3;
+        assert.equal(await page.locator('#modelAnnotations span').count(), expected);
+      }
+      const total = await page.locator('#modelTotal').innerText();
+      await page.locator('#modelDimensionsToggle').click();
+      assert.equal(await page.locator('#modelDimensionsToggle').getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.locator('#modelAnnotations').isVisible(), false);
+      await page.locator('#modelDimensionsToggle').click();
+      assert.equal(await page.locator('#modelAnnotations').isVisible(), true);
+      await page.locator('#modelWireframe').click();
+      assert.equal(await page.locator('#modelWireframe').getAttribute('aria-pressed'), 'true');
+      await page.locator('#modelWireframe').click();
+      for (const view of ['end', 'top', 'iso']) {
+        await page.locator('[data-view="' + view + '"]').click();
+        assert.equal(await page.locator('[data-view="' + view + '"]').getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('.weight-view-presets [aria-pressed="true"]').count(), 1);
+      }
+      await page.locator('#modelZoomIn').click();
+      assert.equal(await page.locator('#modelZoomLevel').innerText(), '115%');
+      await page.locator('#modelResetView').click();
+      assert.equal(await page.locator('#modelZoomLevel').innerText(), '100%');
+      assert.equal(await page.locator('#modelTotal').innerText(), total);
+      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#modelSnapshot').click()]);
+      assert.equal(download.suggestedFilename(), 'BEHINTECH-round-calculation.png');
+      const data = fs.readFileSync(await download.path());
+      assert.equal(data.subarray(1, 4).toString(), 'PNG');
+      assert.equal(data.readUInt32BE(16), 1600);
+      assert.equal(data.readUInt32BE(20), 1120);
+      assert.ok(data.length > 10000);
+      assert.ok((await page.locator('#modelSnapshotStatus').innerText()).length > 5);
+      await page.fill('#modelLength', '0');
+      await page.locator('#modelSnapshot').click();
+      assert.ok((await page.locator('#modelSnapshotStatus').innerText()).length > 5);
+      assert.equal(await page.locator('#modelAnnotations span').count(), 0);
+      await page.fill('#modelLength', '2');
+      for (const width of [320, 390, 760, 1440]) {
+        await page.setViewportSize({ width, height: 1000 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, lang + '/' + width);
+        await page.locator('#modelZoomIn').click();
+        const bounds = await page.locator('#modelAnnotations').evaluate(el => {
+          const parent = el.getBoundingClientRect();
+          return [...el.children].filter(node => !node.hidden).every(node => {
+            const r = node.getBoundingClientRect();
+            return r.left >= parent.left - 1 && r.right <= parent.right + 1 && r.top >= parent.top - 1 && r.bottom <= parent.bottom + 1;
+          });
+        });
+        assert.equal(bounds, true, 'dimension callouts remain inside viewport');
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally { await webgl.close(); }
+});
+
+test('regression: dimension edits change the rendered mesh, not only text labels', async () => {
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1440, height: 1100 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  try {
+    await page.goto(BASE + '/calculator.html');
+    await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+    await page.locator('#modelDimensionsToggle').click();
+    // Hide every DOM overlay so a label-only change cannot make this pass.
+    await page.addStyleTag({ content: '#modelAnnotations,.weight-axis,#header-slot{visibility:hidden!important}' });
+    const canvas = page.locator('#modelViewport canvas');
+    for (const [shape, input, value] of [
+      ['round', '#modelDiameter', '40'], ['round', '#modelLength', '2'],
+      ['sheet', '#modelWidth', '200'], ['sheet', '#modelThickness', '4'],
+      ['tube', '#modelDiameter', '40'], ['tube', '#modelThickness', '4'],
+    ]) {
+      await page.selectOption('#modelShape', shape);
+      const before = await canvas.screenshot();
+      const oldValue = await page.inputValue(input);
+      await page.fill(input, value);
+      assert.ok(!before.equals(await canvas.screenshot()), shape + '/' + input + ' must alter mesh pixels');
+      await page.fill(input, oldValue);
+    }
+    const before = await canvas.screenshot();
+    await page.fill('#modelQuantity', '5');
+    await page.fill('#modelDensity', '7.85');
+    assert.ok(before.equals(await canvas.screenshot()), 'mass-only inputs must not alter mesh');
+    assert.deepEqual(errors, []);
+  } finally { await webgl.close(); }
+});

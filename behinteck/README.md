@@ -41,3 +41,15 @@ See `../docs/engineer-feedback.md` for the implemented feedback, deferred photo 
 ## Typography and estimator review
 
 Public Persian material wording now uses «آلیاژ» and English alloy-family/navigation labels use “Alloys”; existing URLs remain compatible. A bundled OFL-licensed Vazirmatn Bold face supports offline bold Persian text. Grade pages show a four-column technical reference table, not price ranges or price cards. Historical prices are removed from the public runtime datasets. The weight-only estimator is now a fixed, collapsible floating panel on non-document pages, with keyboard/close controls and mobile-safe positioning; its formulas and input validation are unchanged.
+
+## 3D weight calculator
+
+Open `calculator.html` for the locally rendered, bilingual round-bar / sheet / tube workspace. The existing floating calculator and downloads menu link to it. Geometry uses locally vendored MIT-licensed Three.js (see `js/vendor/README.md`); no CDN is needed. Cross-section dimensions are mm, length is m, density is g/cm³, results are kg/m and kg. Theoretical values are not certified weights; very thin preview geometry is exaggerated for visibility.
+
+Pure arithmetic tests: `node --test tests/weight-math.spec.cjs`. Browser and software-WebGL coverage: `node --test tests/catalog-review.spec.cjs` with Playwright installed and the site served on port 8080 (`BASE_URL` / `CHROMIUM_PATH` may override defaults).
+
+### Precision Lab controls
+
+The illustrated form cards and select stay synchronized. The studio includes perspective/end/top camera presets, projected dimension callouts, a wireframe toggle, zoom readout and a PNG snapshot of the current calculation. All rendering and export run locally; the metallic reflection environment and ground shadow are generated procedurally. Snapshot files contain the actual entered dimensions and theoretical-mass disclaimer; schematic geometry is never used for arithmetic.
+
+Preview geometry is isolated in `js/preview-geometry.mjs`: independently responsive schematic dimensions, never used for physical mass. Run `node --test tests/preview-geometry.spec.cjs` for geometry mapping regressions. Browser coverage also compares the actual mesh with labels hidden, preventing a numeric-only update from passing as a visual update.

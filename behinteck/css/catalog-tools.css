@@ -1843,6 +1843,7 @@ html[data-theme="light"] .section.navy .eyebrow {
   margin-block: 12px;
   font-size: 11px;
 }
+.floating-calculator .calculator-open-3d,
 .floating-calculator .calculator-close {
   margin: 0 18px 18px;
   padding: 8px 12px;
@@ -1914,3 +1915,8 @@ html[data-theme="light"] .principles-section .plate {
   --txt-inv-mute: #454f5c;
   color: #173454;
 }
+/* Make the full 3D workspace discoverable, rather than burying its link below
+   the compact legacy estimator's inputs. */
+.calculator-3d-badge { border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-inline-start: 6px; font: 700 10px var(--ff-mono); }
+.floating-calculator .calculator-open-3d { display: flex; justify-content: center; margin: 16px 18px 0; padding: 12px 14px; background: #173454; border-color: #173454; color: #fff; font-weight: 700; }
+.floating-calculator .calculator-open-3d:hover { background: #0f2438; color: #fff; }
