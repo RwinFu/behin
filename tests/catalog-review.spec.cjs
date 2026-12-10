@@ -956,3 +956,103 @@ test("principle cards retain readable contrast inside the navy band in fa/en", a
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('3D weight workspace computes live masses, validates geometry and is linked from existing tools', async () => {
+  const { ctx, page, errors } = await open();
+  for (const lang of ['fa', 'en']) {
+    await language(page, lang);
+    await page.goto(BASE + '/calculator.html');
+    await page.waitForFunction(() => document.querySelector('#modelTotal').textContent !== '—');
+    assert.equal(await page.locator('.floating-calculator').count(), 0);
+    assert.ok((await page.title()).includes('BEHINTECH'));
+    assert.ok(await page.locator('h1').innerText() === (lang === 'fa' ? 'ماشین‌حساب سه‌بعدی وزن' : '3D weight calculator'));
+    assert.equal(await page.locator('#modelWidth').isVisible(), false);
+    assert.equal(await page.locator('#modelThickness').isVisible(), false);
+    const mass = () => page.locator('#modelTotal').innerText();
+    const initial = await mass();
+    await page.fill('#modelQuantity', '2');
+    assert.notEqual(await mass(), initial);
+    await page.selectOption('#modelShape', 'sheet');
+    assert.equal(await page.locator('#modelDiameter').isVisible(), false);
+    assert.equal(await page.locator('#modelWidth').isVisible(), true);
+    assert.equal(await page.locator('#modelThickness').isVisible(), true);
+    await page.selectOption('#modelShape', 'tube');
+    await page.fill('#modelThickness', '10');
+    assert.equal(await mass(), '—');
+    assert.equal(await page.locator('#modelThickness').getAttribute('aria-invalid'), 'true');
+    assert.ok((await page.locator('#modelError').innerText()).length > 10);
+    await page.fill('#modelThickness', '2');
+    assert.notEqual(await mass(), '—');
+    await page.fill('#modelQuantity', '1.5');
+    assert.equal(await mass(), '—');
+    await page.locator('#modelForm button[type=reset]').click();
+    await page.waitForFunction(() => document.querySelector('#modelQuantity').value === '1');
+    await page.waitForFunction(expected => document.querySelector('#modelTotal').textContent === expected, initial);
+    assert.equal(await mass(), initial);
+    await page.selectOption('#modelAlloy', '7.85');
+    assert.equal(await page.inputValue('#modelDensity'), '7.85');
+    assert.notEqual(await mass(), initial);
+    await page.fill('#modelDensity', '8');
+    assert.equal(await page.inputValue('#modelAlloy'), 'custom');
+    for (const width of [320, 390, 760, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, lang + '/' + width);
+    }
+    await page.goto(BASE + '/products.html');
+    await page.locator('#floatingCalculator > summary').click();
+    assert.equal(await page.locator('#floatingCalculator a[href="calculator.html"]').count(), 1);
+    await page.locator('#floatingCalculator a[href="calculator.html"]').click();
+    await page.waitForURL('**/calculator.html');
+    assert.equal(await page.locator('.site-footer a[href="calculator.html"]').count(), 1);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('3D renderer supports real shape geometry, keyboard/pointer orbit, zoom and reset', async () => {
+  // Exercise WebGL explicitly using a software renderer in headless CI.
+  const webgl = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await webgl.newPage({ viewport: { width: 1200, height: 1000 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto(BASE + '/calculator.html');
+  await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'webgl');
+  const view = page.locator('#modelViewport');
+  assert.equal(await view.locator('canvas').count(), 1);
+  const image = async () => view.screenshot();
+  const original = await image();
+  await view.focus(); await page.keyboard.press('ArrowRight');
+  assert.ok(!(await image()).equals(original));
+  await page.locator('#modelResetView').click();
+  const box = await view.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 30); await page.mouse.up();
+  assert.ok(!(await image()).equals(original));
+  await page.locator('#modelZoomIn').click();
+  await page.locator('#modelZoomOut').click();
+  for (const shape of ['tube', 'sheet', 'round']) {
+    await page.selectOption('#modelShape', shape);
+    assert.equal(await view.getAttribute('data-shape'), shape);
+  }
+  await page.setViewportSize({ width: 390, height: 950 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(errors, []); await webgl.close();
+});
+
+test('weight calculation remains usable without WebGL', async () => {
+  const { ctx, page, errors } = await open();
+  await ctx.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return /webgl/i.test(type) ? null : get.call(this, type, ...args);
+    };
+  });
+  await page.goto(BASE + '/calculator.html');
+  await page.waitForFunction(() => document.querySelector('#modelViewport').dataset.rendered === 'fallback');
+  assert.equal(await page.locator('#modelFallback').isVisible(), true);
+  assert.equal(await page.locator('#modelRotate').isDisabled(), true);
+  const original = await page.locator('#modelTotal').innerText();
+  await page.fill('#modelLength', '2');
+  assert.notEqual(await page.locator('#modelTotal').innerText(), original);
+  assert.deepEqual(errors, []); await ctx.close();
+});

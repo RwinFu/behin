@@ -1843,6 +1843,7 @@ html[data-theme="light"] .section.navy .eyebrow {
   margin-block: 12px;
   font-size: 11px;
 }
+.floating-calculator .calculator-open-3d,
 .floating-calculator .calculator-close {
   margin: 0 18px 18px;
   padding: 8px 12px;

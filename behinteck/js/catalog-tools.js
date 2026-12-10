@@ -132,7 +132,7 @@
           span.firstChild.textContent = fa ? i.fa : i.name;
       });
 
-    if (products.length && !["catalog.html", "datasheet.html"].includes(path)) {
+    if (products.length && !["catalog.html", "datasheet.html", "calculator.html"].includes(path)) {
       var tray = document.createElement("aside");
       tray.className = "compare-tray";
       tray.innerHTML =
@@ -434,7 +434,7 @@
         });
     }
     // Explicit optional estimator with millimetre inputs, no pricing claims.
-    if (products.length && !["catalog.html", "datasheet.html"].includes(path)) {
+    if (products.length && !["catalog.html", "datasheet.html", "calculator.html"].includes(path)) {
       var calc = document.createElement("details");
       calc.className = "optional-calculator floating-calculator";
       calc.id = "floatingCalculator";
@@ -490,6 +490,11 @@
         calcSummary.focus();
       }
       closeCalc.addEventListener("click", dismissCalc);
+      var fullCalc = document.createElement("a");
+      fullCalc.href = "calculator.html";
+      fullCalc.className = "btn btn-outline btn-sm calculator-open-3d";
+      fullCalc.textContent = t("calc3dOpen");
+      calc.appendChild(fullCalc);
       calc.appendChild(closeCalc);
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && calc.open) dismissCalc();
