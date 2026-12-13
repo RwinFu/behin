@@ -38,35 +38,25 @@
 </main>
 <div id="footer-slot"></div>
 <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<script defer src="js/public-api.js"></script>
 <script src="js/data.js"></script><script src="js/datasets.js"></script><script defer="" src="js/site.js"></script>
 <script>
-(function () {
-  var ref = null;
-  try {
-    var m = location.search.match(/[?&]ref=([^&]+)/);
-    if (m) ref = decodeURIComponent(m[1]);
-    if (!ref) {
-      var s = sessionStorage.getItem('rfqSubmit');
-      if (s) ref = JSON.parse(s).ref;
-    }
-  } catch (e) {}
-  if (!ref) ref = 'RFQ-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') +
-                  '-' + String(Math.floor(1000 + Math.random() * 9000));
-  var btn = document.getElementById('refCode');
-  btn.textContent = ref;
-  btn.addEventListener('click', function () {
-    var note = document.getElementById('tyCopyNote');
-    try {
-      navigator.clipboard.writeText(ref).then(function () {
-        var t = document.querySelector('html').dataset.lang || 'fa';
-        note.textContent = t === 'en' ? 'Copied!' : 'کپی شد!';
-        setTimeout(function () {
-          note.textContent = t === 'en' ? 'Click the code to copy.' : 'برای کپی روی شماره کلیک کنید.';
-        }, 2000);
-      });
-    } catch (e) {}
-  });
-})();
+document.addEventListener('DOMContentLoaded', function () {
+  var receipt; try { receipt = JSON.parse(sessionStorage.getItem('rfqSubmit') || 'null'); } catch(e) {}
+  var requested = new URLSearchParams(location.search).get('ref');
+  var valid = receipt && receipt.stored === true && /^RFQ-[A-F0-9]{20}$/.test(receipt.ref) && (!requested || receipt.ref === requested);
+  var fa = window.BEHINTECK_I18N.lang() === 'fa', button = document.getElementById('refCode');
+  document.querySelector('h1').removeAttribute('data-i18n');
+  document.querySelector('.lead').removeAttribute('data-i18n');
+  if (!valid) {
+    document.querySelector('h1').textContent = fa ? 'استعلام ثبت‌شده‌ای در این مرورگر پیدا نشد.' : 'No saved submission receipt in this browser.';
+    document.querySelector('.lead').textContent = fa ? 'برای ثبت استعلام، فرم را ارسال کنید.' : 'Submit the request form to receive a reference.';
+    document.querySelector('.ty-ref').hidden = true; return;
+  }
+  document.querySelector('.lead').textContent = fa ? 'درخواست در سرور ذخیره شد؛ شماره پیگیری را نگه دارید. ایمیل خودکار ارسال نمی‌شود.' : 'Your request was stored. Keep this reference. No automatic email is sent.';
+  button.textContent = receipt.ref;
+  button.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(receipt.ref).catch(function(){}); });
+});
 </script>
 <script defer="True" src="js/catalog-tools.js"></script></body>
 </html>

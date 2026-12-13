@@ -1920,3 +1920,13 @@ html[data-theme="light"] .principles-section .plate {
 .calculator-3d-badge { border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-inline-start: 6px; font: 700 10px var(--ff-mono); }
 .floating-calculator .calculator-open-3d { display: flex; justify-content: center; margin: 16px 18px 0; padding: 12px 14px; background: #173454; border-color: #173454; color: #fff; font-weight: 700; }
 .floating-calculator .calculator-open-3d:hover { background: #0f2438; color: #fff; }
+/* Explicit consent and honest asynchronous form feedback. */
+.api-consent { display: flex; align-items: flex-start; gap: 8px; margin-block: 16px; font-size: 12px; font-weight: 500; line-height: 1.9; }
+.api-consent input[type=checkbox] { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 4px; accent-color: #173454; }
+.api-status { margin-top: 14px; font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; }
+.api-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0; overflow: hidden; pointer-events: none; }
+.nl-form { flex-wrap: wrap; }
+.nl-form .api-consent, .nl-form .api-status { flex-basis: 100%; color: #d6e1ef; }
+.nl-form .api-consent input { min-width: 18px; flex: 0 0 18px; }
+.api-status.api-error { color: #9e2525; }
+.nl-form .api-status.api-error { color: #ffd3d3; }

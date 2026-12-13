@@ -51,7 +51,7 @@
     "pending": "در انتظار تأیید",
     "requestNow": "همین‌اکنون درخواست کنید",
     "rfqTitle": "فرم درخواست استعلام قیمت",
-    "rfqNote": "فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.",
+    "rfqNote": "پیوست‌ها فقط با ارسال نهایی به سرور فرستاده می‌شوند؛ حداکثر ۳ فایل، هرکدام ۱۰ مگابایت.",
     "weightCalc": "ماشین‌حساب وزن و ابعاد",
     "selectGrade": "انتخاب آلیاژ و گرید",
     "selectForm": "شکل مقطع",
@@ -66,6 +66,8 @@
     "company": " شرکت",
     "country": "کشور",
     "message": "پیام",
+    "apiConsent": "با ذخیرهٔ اطلاعات برای بررسی این درخواست طبق حریم خصوصی موافقم.",
+    "apiNewsletterConsent": "با ثبت درخواست عضویت و سیاست حریم خصوصی موافقم.",
     "submitRfq": "ارسال درخواست",
     "rfqSent": "درخواست شما با موفقیت ثبت شد. تیم فنی در اسرع وقت با شما تماس می‌گیرد.",
     "noResults": "موردی یافت نشد. لطفاً فیلترها را تغییر دهید.",
@@ -486,7 +488,7 @@
     "smCompanyCol": "شرکت",
     "smLegal": "قانونی",
     "termsHead": "شرایط استفاده",
-    "termsLead": "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+    "termsLead": "اطلاعات ثبت درخواست و حریم خصوصی",
     "termsS1h": "پذیرش شرایط",
     "termsS1p": "با استفاده از وب‌سایت BEHINTECH این شرایط را می‌پذیرید. در صورت موافق نبود، لطفاً از وب‌سایت استفاده نکنید.",
     "termsS2h": "محتوای فنی",
@@ -494,15 +496,15 @@
     "termsS3h": "سفارش‌ها",
     "termsS3p": "استعلام‌ها غیرالزام‌آورند؛ قرارداد پس از تأیید پیش‌فاکتور و شرایط پرداخت منعقد می‌شود.",
     "privacyHead": "حریم خصوصی",
-    "privacyLead": "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+    "privacyLead": "اطلاعات ثبت درخواست و حریم خصوصی",
     "privacyS1h": "داده‌های جمع‌آوری‌شده",
-    "privacyS1p": "فقط اطلاعاتی را که خودتان در فرم استعلام وارد می‌کنید (نام، تماس، جزئیات سفارش) نگه می‌داریم. فایل‌های پیوست آپلود نمی‌شوند.",
+    "privacyS1p": "با ارسال نهایی و رضایت شما، اطلاعات تماس، جزئیات درخواست، پیوست‌های مجاز و زمان رضایت در سرور ذخیره می‌شوند. درخواست عضویت خبرنامه نیز جداگانه ثبت می‌شود. بدون تأیید سرور، ثبت موفق اعلام نمی‌شود.",
     "privacyS2h": "استفاده از داده‌ها",
-    "privacyS2p": "داده‌های شما صرفاً برای پاسخ به استعلام و بهبود خدمات استفاده می‌شود و در اختیار اشخاص ثالث فروخته نمی‌شود.",
+    "privacyS2p": "دسترسی به درخواست‌ها و پیوست‌ها محدود به مدیران مجاز است. کوکی ورود امن برای پنل مدیریت استفاده می‌شود. خبرنامه تا بررسی مدیر در وضعیت انتظار می‌ماند و ایمیل خودکار ارسال نمی‌شود.",
     "privacyS3h": "حقوق شما",
     "privacyS3p": "می‌توانید درخواست دسترسی، اصلاح یا حذف داده‌های خود را از طریق صفحه تماس ثبت کنید.",
     "discHead": "سلب مسئولیت",
-    "discLead": "آخرین به‌روزرسانی: دسامبر ۲۰۲۵",
+    "discLead": "اطلاعات ثبت درخواست و حریم خصوصی",
     "discS1p": "محتوای این وب‌سایت «به‌صورت همانند» ارائه می‌شود؛ BEHINTECH دقت، کامل بودن یا به‌روز بودن آن را تضمین نمی‌کند.",
     "discS2p": "لینک‌های خارجی برای راحتی شماست؛ مسئولیت محتوای سایت‌های ثالث بر عهده صاحبان آن‌هاست.",
     "discS3p": "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید.",
@@ -643,7 +645,7 @@
     "pending": "Pending verification",
     "requestNow": "Request now",
     "rfqTitle": "Request for Quotation",
-    "rfqNote": "Files are checked in your browser only; nothing is uploaded.",
+    "rfqNote": "Attachments are uploaded only on final submission. Maximum 3 files, 10 MB each.",
     "weightCalc": "Weight & dimension calculator",
     "selectGrade": "Select alloy & grade",
     "selectForm": "Cross-section",
@@ -658,6 +660,8 @@
     "company": "Company",
     "country": "Country",
     "message": "Message",
+    "apiConsent": "I consent to storing my details to handle this request under the privacy policy.",
+    "apiNewsletterConsent": "I consent to a subscription request under the privacy policy.",
     "submitRfq": "Submit request",
     "rfqSent": "Your request was submitted. Our technical team will contact you shortly.",
     "noResults": "No results found. Please adjust the filters.",
@@ -1078,7 +1082,7 @@
     "smCompanyCol": "Company",
     "smLegal": "Legal",
     "termsHead": "Terms of Use",
-    "termsLead": "Last updated: December 2025",
+    "termsLead": "Request data and privacy",
     "termsS1h": "Acceptance",
     "termsS1p": "By using the BEHINTECH website you accept these terms. If you do not agree, please refrain from using the site.",
     "termsS2h": "Technical Content",
@@ -1086,15 +1090,15 @@
     "termsS3h": "Orders",
     "termsS3p": "Inquiries are non-binding; a contract is formed after proforma and payment terms are confirmed.",
     "privacyHead": "Privacy Policy",
-    "privacyLead": "Last updated: December 2025",
+    "privacyLead": "Request data and privacy",
     "privacyS1h": "Data We Collect",
-    "privacyS1p": "We only keep what you enter in the inquiry form (name, contact, order details). Attached files are not uploaded.",
+    "privacyS1p": "On final submission with consent, contact details, request details, allowed attachments and consent time are stored on the server. Newsletter requests are recorded separately. Success is acknowledged only after server storage.",
     "privacyS2h": "Use of Data",
-    "privacyS2p": "Your data is used solely to answer your inquiry and improve our services; it is never sold to third parties.",
+    "privacyS2p": "Requests and attachments are accessible only to authorized administrators. The management panel uses a session cookie. Newsletter requests remain pending review; no automatic email is sent.",
     "privacyS3h": "Your Rights",
     "privacyS3p": "You may request access, correction or deletion of your data via the contact page.",
     "discHead": "Disclaimer",
-    "discLead": "Last updated: December 2025",
+    "discLead": "Request data and privacy",
     "discS1p": "This website is provided 'as is'; BEHINTECH does not warrant its accuracy, completeness or freshness.",
     "discS2p": "External links are provided for convenience; the content of third-party sites is the responsibility of their owners.",
     "discS3p": "Use of the technical information on this site is at your own risk; seek specialized engineering advice for critical decisions.",
@@ -1297,7 +1301,7 @@
       '<a href="' + hp("catalog.html") + '">' + t("toolCatalog") + '</a>' +
       '<a href="' + hp("standards.html") + '">' + t("standards") + '</a></div>' +
       '<div class="footer-news"><h5>' + t("ftNewsletter") + '</h5>' +
-      '<form id="nlForm" class="nl-form"><input type="email" required data-i18n-ph="ftEmailPh" placeholder="ایمیل شما"><button type="submit" aria-label="Subscribe">\u2192</button></form></div>' +
+      '<form id="nlForm" class="nl-form" method="post" action="/api/newsletter"><input type="email" required data-i18n-ph="ftEmailPh" placeholder="ایمیل شما"><button type="submit" aria-label="Subscribe">\u2192</button><label class="api-consent"><input type="checkbox" name="consent" required><span data-i18n="apiNewsletterConsent">' + t("apiNewsletterConsent") + '</span></label><input class="api-honeypot" name="website" tabindex="-1" aria-hidden="true" autocomplete="off"></form></div>' +
       '</div>' +
       '<div class="footer-bottom"><span class="fb-links">' +
       '<a href="' + hp("privacy.html") + '">' + t("ftPrivacy") + '</a><i>\u00B7</i>' +
@@ -1348,11 +1352,7 @@
     var nl = document.getElementById("nlForm");
     if (nl) nl.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ok = document.createElement("p");
-      ok.className = "nl-ok";
-      ok.setAttribute("data-i18n", "ftSubscribed");
-      ok.textContent = t("ftSubscribed");
-      nl.parentNode.replaceChild(ok, nl);
+      if (window.BEHINTECH_API) window.BEHINTECH_API.subscribe(nl);
     });
     if (!document.getElementById("mobileRfq")) {
       var mr = document.createElement("a");
@@ -1507,15 +1507,6 @@
     injectLayout();
     applyLang();
     renderDraft();
-    var sendBtn = document.getElementById("rfqSend");
-    if (sendBtn) sendBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      var note = document.getElementById("rfqResult");
-      if (note) note.textContent = t("rfqSent");
-      note && note.classList.add("show");
-      window.BEHINTECK_RFQ.clear();
-      renderDraft();
-    });
     var clearBtn = document.getElementById("rfqClear");
     if (clearBtn) clearBtn.addEventListener("click", function () {
       window.BEHINTECK_RFQ.clear(); renderDraft();

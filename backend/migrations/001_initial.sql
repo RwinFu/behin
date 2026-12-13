@@ -1,0 +1,11 @@
+CREATE TABLE admins (id uuid PRIMARY KEY, email text NOT NULL UNIQUE, password_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE sessions (token_hash text PRIMARY KEY, admin_id uuid NOT NULL REFERENCES admins(id) ON DELETE CASCADE, expires_at timestamptz NOT NULL);
+CREATE INDEX sessions_expiry ON sessions(expires_at);
+CREATE TABLE cms (id integer PRIMARY KEY CHECK(id=1), revision integer NOT NULL DEFAULT 1, published_revision integer NOT NULL DEFAULT 1, draft_catalog jsonb NOT NULL, published_catalog jsonb NOT NULL, draft_content jsonb NOT NULL, published_content jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE catalog_versions (revision integer PRIMARY KEY, catalog jsonb NOT NULL, content jsonb NOT NULL, actor uuid REFERENCES admins(id) ON DELETE SET NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE submissions (id uuid PRIMARY KEY, reference text NOT NULL UNIQUE, kind text NOT NULL CHECK(kind IN ('rfq','contact')), status text NOT NULL DEFAULT 'new' CHECK(status IN ('new','in_progress','closed','spam')), payload jsonb NOT NULL, notes text NOT NULL DEFAULT '', idempotency_key uuid NOT NULL UNIQUE, request_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX submissions_created ON submissions(created_at DESC);
+CREATE TABLE attachments (id uuid PRIMARY KEY, submission_id uuid NOT NULL REFERENCES submissions(id) ON DELETE CASCADE, name text NOT NULL, mime text NOT NULL CHECK(mime IN ('application/pdf','image/jpeg','image/png')), bytes bytea NOT NULL CHECK(octet_length(bytes)<=10485760));
+CREATE INDEX attachments_submission ON attachments(submission_id);
+CREATE TABLE newsletter (id uuid PRIMARY KEY, email text NOT NULL UNIQUE, status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','unsubscribed')), consent_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE audit_log (id bigserial PRIMARY KEY, actor uuid REFERENCES admins(id) ON DELETE SET NULL, action text NOT NULL, target text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());

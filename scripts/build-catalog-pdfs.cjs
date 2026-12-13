@@ -1,20 +1,11 @@
 /* Run with the static site served locally. See docs/engineer-feedback.md. */
 const fs = require("node:fs");
 const path = require("node:path");
-const vm = require("node:vm");
 const { chromium } = require("@playwright/test");
 (async () => {
-  const sandbox = { window: {} };
-  for (const file of ["data", "datasets"])
-    vm.runInNewContext(
-      fs.readFileSync(
-        path.join(__dirname, "../behinteck/js", file + ".js"),
-        "utf8",
-      ),
-      sandbox,
-    );
-  const products = sandbox.window.BEHINTECK.products;
-  const output = path.join(__dirname, "../behinteck/downloads");
+  const output =
+    process.env.PDF_OUTPUT_DIR ||
+    path.join(__dirname, "../behinteck/downloads");
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
     headless: true,
@@ -24,11 +15,19 @@ const { chromium } = require("@playwright/test");
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   const page = await browser.newPage();
-  await page.route(/https:\/\//, (route) => route.abort());
   const base = process.env.BASE_URL || "http://127.0.0.1:8080";
+  await page.route(/https?:\/\//, (route) =>
+    new URL(route.request().url()).origin === new URL(base).origin
+      ? route.continue()
+      : route.abort(),
+  );
   for (const lang of ["fa", "en"]) {
     await page.goto(base + "/catalog.html");
     await page.evaluate((lang) => localStorage.setItem("bh-lang", lang), lang);
+    const products = await page.evaluate(() =>
+      window.BEHINTECK.products.map((p) => ({ id: p.id })),
+    );
+    if (!products.length) throw new Error("The served catalog has no products");
     for (const p of [...products, null]) {
       const url = p
         ? "/datasheet.html?id=" + encodeURIComponent(p.id)
