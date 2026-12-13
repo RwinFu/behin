@@ -1,0 +1,71 @@
+name: Backend and PostgreSQL tests
+on:
+  pull_request:
+    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', '.github/workflows/backend.yml']
+  push:
+    branches: [main]
+    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', '.github/workflows/backend.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test-only-password
+          POSTGRES_DB: behin_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U test -d behin_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run build
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql://test:test-only-password@localhost:5432/behin_test
+      - run: npx playwright install --with-deps chromium
+        working-directory: backend
+      - name: Browser integration against PostgreSQL
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://test:test-only-password@localhost:5432/behin_test
+          SESSION_SECRET: ci-only-session-secret-0123456789abcdef
+          PUBLIC_ORIGINS: http://127.0.0.1:3000
+          NODE_ENV: development
+          BACKEND_ADMIN_EMAIL: browser@example.test
+        run: |
+          umask 077
+          openssl rand -base64 24 > "$RUNNER_TEMP/browser-admin-password"
+          node dist/cli.js admin-create browser@example.test < "$RUNNER_TEMP/browser-admin-password"
+          node dist/server.js > "$RUNNER_TEMP/backend.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          node --input-type=module -e 'let ok=false; for(let i=0;i<30;i++){try{if((await fetch("http://127.0.0.1:3000/api/health")).ok){ok=true;break;}}catch{} await new Promise(r=>setTimeout(r,1000));} if(!ok)process.exit(1);'
+          NODE_PATH="$PWD/node_modules" BACKEND_ADMIN_PASSWORD_FILE="$RUNNER_TEMP/browser-admin-password" node --test ../tests/backend-forms.spec.cjs
+      - run: docker build -t behintech:test .
+
+      - name: Compose deployment smoke test with least-privilege runtime role
+        run: |
+          node scripts/setup-env.cjs --local
+          trap 'docker compose down' EXIT
+          docker compose up --build -d
+          node --input-type=module -e 'let ok=false; for(let i=0;i<60;i++){try{if((await fetch("http://127.0.0.1:3000/api/health")).ok){ok=true;break;}}catch{} await new Promise(r=>setTimeout(r,1000));} if(!ok)process.exit(1);'
+          umask 077
+          openssl rand -base64 24 > "$RUNNER_TEMP/compose-admin-password"
+          docker compose run --rm -T migrate node backend/dist/cli.js admin-create smoke@example.test < "$RUNNER_TEMP/compose-admin-password"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$(docker compose ps -q api)")" = true
+          test "$(docker compose exec -T api id -u)" != 0
+          NODE_PATH="$PWD/backend/node_modules" BACKEND_ADMIN_EMAIL=smoke@example.test BACKEND_ADMIN_PASSWORD_FILE="$RUNNER_TEMP/compose-admin-password" node --test tests/backend-forms.spec.cjs

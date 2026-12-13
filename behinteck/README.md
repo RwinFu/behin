@@ -1,6 +1,6 @@
-# BEHINTECH — public static site
+# BEHINTECH — public website
 
-Bilingual Persian/English catalog for titanium and specialty alloys. Built with HTML, CSS and vanilla JavaScript. Run locally with:
+Bilingual Persian/English catalog for titanium and specialty alloys. Built with HTML, CSS and vanilla JavaScript. The static fallback can be viewed with:
 
 ```sh
 python3 -m http.server 8080 --bind 0.0.0.0 --directory behinteck
@@ -53,3 +53,10 @@ Pure arithmetic tests: `node --test tests/weight-math.spec.cjs`. Browser and sof
 The illustrated form cards and select stay synchronized. The studio includes perspective/end/top camera presets, projected dimension callouts, a wireframe toggle, zoom readout and a PNG snapshot of the current calculation. All rendering and export run locally; the metallic reflection environment and ground shadow are generated procedurally. Snapshot files contain the actual entered dimensions and theoretical-mass disclaimer; schematic geometry is never used for arithmetic.
 
 Preview geometry is isolated in `js/preview-geometry.mjs`: independently responsive schematic dimensions, never used for physical mass. Run `node --test tests/preview-geometry.spec.cjs` for geometry mapping regressions. Browser coverage also compares the actual mesh with labels hidden, preventing a numeric-only update from passing as a visual update.
+
+
+## Database-backed operation
+
+The optional Node.js/TypeScript service serves the same site, published catalog/content and relative `/api/*` routes. It adds a PostgreSQL database and a same-origin `/admin/` CMS. See [the deployment and transfer runbook](../docs/backend-deployment.md) before provisioning hosting. GitHub Pages remains static-only; successful form submission requires the API, not just a Pages deployment.
+
+RFQ/contact forms now require contact details and consent, acknowledge only persisted responses, preserve inputs on failure, and store allowed RFQ attachments privately. Newsletter requests are pending review; no automatic email is sent. The administrator can edit draft records/text, publish, restore prior content to draft, upload public product images, manage requests/notes/private files and erase records. Static PDFs need an explicitly reviewed regeneration when technical content changes.

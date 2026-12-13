@@ -35,8 +35,12 @@
 <!-- ============ STEP 1: SPECIFICATIONS ============ -->
 <div class="card p-5" data-aos="fade-up" id="step1">
 <h2 class="h3 mt-0" data-i18n="rfqStep1">مشخصات</h2>
-<form id="rfqForm" novalidate="">
+<form id="rfqForm" method="post" action="/api/rfqs" novalidate="">
 <div class="form-grid mt-4">
+<label class="field"><span data-i18n="name">نام کامل</span><input id="rfqName" required maxlength="120" autocomplete="name"></label>
+<label class="field"><span data-i18n="company">شرکت</span><input id="rfqCompany" maxlength="160" autocomplete="organization"></label>
+<label class="field"><span data-i18n="email">ایمیل</span><input id="rfqEmail" type="email" required maxlength="254" autocomplete="email"></label>
+<label class="field"><span data-i18n="phone">تلفن</span><input id="rfqPhone" required maxlength="60" autocomplete="tel"></label>
 <label class="field">
 <span data-i18n="rfqCatLabel">دسته محصول</span>
 <select id="rfqCategory" required="">
@@ -57,7 +61,7 @@
 <label class="field">
 <span data-i18n="rfqQtyLabel">تعداد / مقدار</span>
 <span class="qty-row">
-<input id="rfqQty" inputmode="decimal" min="0" placeholder="100" required="" step="any" type="number"/>
+<input id="rfqQty" inputmode="decimal" min="0.001" placeholder="100" required="" step="any" type="number"/>
 <select id="rfqUnit">
 <option selected="" value="kg">kg</option>
 <option value="m">m</option>
@@ -69,7 +73,7 @@
 </label>
 <label class="field" style="grid-column:1/-1;">
 <span data-i18n="rfqDetailsLabel">جزئیات</span>
-<textarea data-i18n-ph="rfqDetailsPh" id="rfqDetails" placeholder="شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…" rows="5"></textarea>
+<textarea data-i18n-ph="rfqDetailsPh" id="rfqDetails" maxlength="12000" placeholder="شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…" rows="5"></textarea>
 </label>
 </div>
 <div class="field mt-3">
@@ -80,10 +84,10 @@
 <p class="dz-hint" data-i18n="rfqDropHint">PDF، JPG، PNG — حداکثر ۱۰ مگابایت هر فایل</p>
 <input accept=".pdf,.jpg,.jpeg,.png" hidden="" id="rfqFiles" multiple="" type="file"/>
 </div>
-<div class="file-list" id="rfqFileList"></div>
-<p class="caption mt-2" data-i18n="rfqNote">فایل‌ها فقط در مرورگر شما بررسی می‌شوند و چیزی آپلود نمی‌شود.</p>
+<div class="file-list" id="rfqFileList"></div><p id="rfqUploadStatus" role="status"></p>
+<p class="caption mt-2" data-i18n="rfqNote">فایل‌ها فقط با ارسال نهایی به سرور فرستاده می‌شوند.</p>
 </div>
-<div class="form-actions">
+<label class="api-consent"><input type="checkbox" name="consent" required> <span data-i18n="apiConsent">با ذخیرهٔ اطلاعات برای بررسی این درخواست طبق حریم خصوصی موافقم.</span> <a href="privacy.html" data-i18n="ftPrivacy">حریم خصوصی</a></label><label class="api-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><div class="form-actions">
 <button class="btn btn-primary" id="btnContinue" type="button"><span data-i18n="rfqContinue">ادامه: بازبینی</span> <span class="arrow">→</span></button>
 </div>
 </form>
@@ -108,6 +112,7 @@
 </main>
 <div id="footer-slot"></div>
 <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<script defer src="js/public-api.js"></script>
 <script defer="" src="js/data.js"></script>
 <script defer="" src="js/datasets.js"></script>
 <script defer="" src="js/site.js"></script>
@@ -151,8 +156,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   function addFiles(list) {
+    $('rfqUploadStatus').textContent = '';
     for (var i = 0; i < list.length; i++) {
-      if (list[i].size <= 10 * 1024 * 1024) files.push(list[i]);
+      if (files.length < 3 && list[i].size <= 10 * 1024 * 1024 && /\.(pdf|png|jpe?g)$/i.test(list[i].name)) files.push(list[i]);
+      else $('rfqUploadStatus').textContent = window.BEHINTECK_I18N.lang() === 'fa' ? 'حداکثر ۳ فایل PDF، PNG یا JPG و هر فایل ۱۰ مگابایت.' : 'Maximum 3 PDF, PNG or JPG files, 10 MB each.';
     }
     renderFiles();
   }
@@ -185,9 +192,11 @@ document.addEventListener('DOMContentLoaded', function () {
     $('errCat').hidden = !!cat.value;
     $('errQty').hidden = qty.value !== '';
     if (!cat.value) ok = false;
-    if (qty.value === '') ok = false;
+    if (!Number.isFinite(Number(qty.value)) || Number(qty.value) <= 0) { ok = false; $('errQty').hidden = false; }
+    if (!$('rfqForm').reportValidity()) ok = false;
     return ok;
   }
+  $('rfqForm').addEventListener('submit', function(event) { event.preventDefault(); $('btnContinue').click(); });
   $('btnContinue').addEventListener('click', function () {
     if (!validate()) return;
     $('revCat').textContent = cat.options[cat.selectedIndex].textContent;
@@ -200,24 +209,23 @@ document.addEventListener('DOMContentLoaded', function () {
     setStep(2);
   });
   $('btnBack').addEventListener('click', function () { setStep(1); });
-  $('btnSubmit').addEventListener('click', function () {
-    var ref = 'RFQ-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') +
-              '-' + String(Math.floor(1000 + Math.random() * 9000));
+  $('btnSubmit').addEventListener('click', async function () {
+    if (!validate()) { setStep(1); return; }
+    var button = $('btnSubmit'); button.disabled = true;
     try {
-      sessionStorage.setItem('rfqSubmit', JSON.stringify({
-        ref: ref,
-        cat: cat.value,
-        grade: grade.value,
-        qty: qty.value + ' ' + unit.value,
-        details: details.value,
-        files: files.map(function (f) { return f.name; }),
-        ts: Date.now()
-      }));
-      sessionStorage.removeItem('quoteDraft');
-      sessionStorage.removeItem('rfqDraft');
-    } catch (e) {}
-    try { if (window.BEHINTECK_RFQ) window.BEHINTECK_RFQ.clear(); } catch (e) {}
-    location.href = 'thank-you.html?ref=' + encodeURIComponent(ref);
+      var result = await window.BEHINTECH_API.send('rfqs', {
+        name: $('rfqName').value, company: $('rfqCompany').value,
+        email: $('rfqEmail').value, phone: $('rfqPhone').value,
+        category: cat.value, grade: grade.value, quantity: Number(qty.value), unit: unit.value,
+        details: details.value, language: window.BEHINTECK_I18N.lang(),
+        consent: $('rfqForm').elements.namedItem('consent').checked,
+        website: $('rfqForm').elements.namedItem('website').value
+      }, files, $('rfqForm'));
+      sessionStorage.setItem('rfqSubmit', JSON.stringify({ref: result.reference, stored: true, ts: Date.now()}));
+      if (window.BEHINTECK_RFQ) window.BEHINTECK_RFQ.clear();
+      location.href = 'thank-you.html?ref=' + encodeURIComponent(result.reference);
+    } catch(error) { window.BEHINTECH_API.status(step2, error.message, true); }
+    finally { button.disabled = false; }
   });
 
   loadDraft();

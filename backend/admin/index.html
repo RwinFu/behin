@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>BEHINTECH | مدیریت</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/admin/admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">BEHINTECH <small>ADMIN</small></a>
+      <div>
+        <button id="lang" type="button">EN / فارسی</button
+        ><button id="logout" type="button" hidden>خروج / Sign out</button>
+      </div>
+    </header>
+    <main>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="login">
+        <h1 data-fa="ورود مدیر" data-en="Administrator sign in">ورود مدیر</h1>
+        <p
+          data-fa="حساب مدیر فقط از طریق ابزار راه‌اندازی سرور ساخته می‌شود."
+          data-en="Admin accounts are provisioned using the server CLI."
+        ></p>
+        <form id="loginForm">
+          <label
+            >Email<input
+              id="email"
+              type="email"
+              autocomplete="username"
+              required /></label
+          ><label data-fa="رمز عبور" data-en="Password"></label
+          ><input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            aria-label="Password"
+            required
+          /><button type="submit" data-fa="ورود امن" data-en="Sign in">
+            ورود امن
+          </button>
+        </form>
+      </section>
+      <section id="workspace" hidden>
+        <div class="workspace-heading">
+          <h1 data-fa="میزکار مدیریت" data-en="Management workspace">
+            میزکار مدیریت
+          </h1>
+          <span id="identity"></span>
+        </div>
+        <nav aria-label="Admin sections">
+          <button
+            data-tab="submissions"
+            data-fa="درخواست‌ها"
+            data-en="Requests"
+          >
+            درخواست‌ها</button
+          ><button data-tab="catalog" data-fa="کاتالوگ" data-en="Catalog">
+            کاتالوگ</button
+          ><button
+            data-tab="content"
+            data-fa="محتوای دوزبانه"
+            data-en="Bilingual content"
+          >
+            محتوای دوزبانه</button
+          ><button data-tab="newsletter" data-fa="خبرنامه" data-en="Newsletter">
+            خبرنامه</button
+          ><button
+            data-tab="audit"
+            data-fa="تاریخچه فعالیت"
+            data-en="Audit log"
+          >
+            تاریخچه فعالیت
+          </button>
+        </nav>
+        <div id="cmsActions" hidden>
+          <span id="revision"></span
+          ><button id="saveDraft" data-fa="ذخیره پیش‌نویس" data-en="Save draft">
+            ذخیره پیش‌نویس</button
+          ><button
+            id="publish"
+            data-fa="انتشار روی سایت"
+            data-en="Publish to site"
+          >
+            انتشار روی سایت</button
+          ><button id="export" data-fa="خروجی JSON" data-en="Export JSON">
+            خروجی JSON</button
+          ><label
+            for="mediaFile"
+            data-fa="تصویر عمومی محصول (PNG/JPG، حداکثر ۵ مگابایت)"
+            data-en="Public product image (PNG/JPG, max 5 MB)"
+          ></label
+          ><input
+            id="mediaFile"
+            type="file"
+            accept="image/png,image/jpeg"
+          /><button
+            id="uploadMedia"
+            data-fa="بارگذاری تصویر عمومی"
+            data-en="Upload public image"
+          >
+            بارگذاری تصویر عمومی</button
+          ><button
+            id="history"
+            data-fa="نسخه‌های منتشرشده"
+            data-en="Published versions"
+          >
+            نسخه‌های منتشرشده
+          </button>
+          <p
+            class="hint"
+            data-fa="پیش‌نویس تا زمان انتشار عمومی نیست. PDFهای ثابت باید پس از تغییر مشخصات مجدداً تولید و بررسی شوند؛ تصاویر بارگذاری‌شده عمومی هستند؛ فایل مشتری را اینجا قرار ندهید."
+            data-en="Drafts are private until published. Static PDFs must be rebuilt/reviewed after specification edits. Uploaded images are public; never upload customer documents here."
+          ></p>
+        </div>
+        <div class="columns">
+          <aside id="sidebar"></aside>
+          <section id="detail" class="panel"></section>
+        </div>
+        <div id="paging">
+          <button id="previous" data-fa="قبلی" data-en="Previous">قبلی</button
+          ><span id="pageNumber"></span
+          ><button id="next" data-fa="بعدی" data-en="Next">بعدی</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      BEHINTECH · Private operations workspace ·
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>

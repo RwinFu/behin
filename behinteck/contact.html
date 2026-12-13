@@ -32,14 +32,14 @@
 <div class="plate" data-aos="fade-up">
 <div class="plate-head"><span class="ph-title" data-i18n="ctFormTitle">فرم تماس</span><span class="ph-tag">REV 2026</span></div>
 <div class="plate-body" style="padding:26px;">
-<form id="contactForm">
+<form id="contactForm" method="post" action="/api/contact">
 <div class="form-grid">
-<div class="field"><label data-i18n="name">نام کامل</label><input required="" type="text"/></div>
-<div class="field"><label data-i18n="company"> شرکت</label><input type="text"/></div>
-<div class="field"><label data-i18n="email">ایمیل</label><input required="" type="email"/></div>
-<div class="field"><label data-i18n="phone">تلفن / واتساپ</label><input required="" type="text"/></div>
+<div class="field"><label for="contact-name" data-i18n="name">نام کامل</label><input required="" type="text" maxlength="120" name="name" id="contact-name"/></div>
+<div class="field"><label for="contact-company" data-i18n="company"> شرکت</label><input type="text" maxlength="160" name="company" id="contact-company"/></div>
+<div class="field"><label for="contact-email" data-i18n="email">ایمیل</label><input required="" type="email" maxlength="254" name="email" id="contact-email"/></div>
+<div class="field"><label for="contact-phone" data-i18n="phone">تلفن / واتساپ</label><input required="" type="text" maxlength="60" name="phone" id="contact-phone"/></div>
 <div class="field full"><label data-i18n="ctSubject">موضوع</label>
-<select class="select">
+<select class="select" name="subject">
 <option data-i18n="ctOpt1">استعلام قیمت و خرید</option>
 <option data-i18n="ctOpt2">راهنمای فنی / انتخاب گرید</option>
 <option data-i18n="ctOpt3">همکاری در زنجیره تأمین</option>
@@ -47,10 +47,10 @@
 <option data-i18n="ctOpt5">سایر</option>
 </select>
 </div>
-<div class="field full"><label data-i18n="message">پیام</label><textarea data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
+<div class="field full"><label data-i18n="message">پیام</label><textarea name="message" required maxlength="12000" data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
 </div>
-<button class="btn btn-gold btn-block mt-3" data-i18n="submitRfq" type="button">ارسال درخواست</button>
-<p data-i18n="ctSent" id="ctResult" style="display:none;color:#1E7A46;font-weight:600;margin-top:14px;font-family:var(--ff-mono);font-size:.9rem;">پیام شما با موفقیت ثبت شد. در اسرع وقت با شما تماس برقرار می‌شود.</p>
+<label class="api-consent"><input type="checkbox" name="consent" required> <span data-i18n="apiConsent">با ذخیرهٔ اطلاعات برای بررسی این درخواست طبق حریم خصوصی موافقم.</span> <a href="privacy.html" data-i18n="ftPrivacy">حریم خصوصی</a></label><label class="api-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-gold btn-block mt-3" data-i18n="submitRfq" type="submit">ارسال درخواست</button>
+
 </form>
 </div>
 </div>
@@ -86,18 +86,11 @@
 </section>
 <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
 <div id="footer-slot"></div>
+<script defer src="js/public-api.js"></script>
 <script src="js/data.js"></script>
 <script src="js/datasets.js"></script>
 <script src="js/site.js"></script>
 <script src="js/motion.js"></script>
-<script>
-document.getElementById("contactForm").addEventListener("click", function(e){
-  if (e.target.matches('button[type="button"]')) {
-    var r = document.getElementById("ctResult");
-    r.style.display = "block";
-    e.target.textContent = t("ctSentShort");
-  }
-});
-</script>
+
 <script defer="True" src="js/catalog-tools.js"></script></body>
 </html>

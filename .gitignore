@@ -1,0 +1,13 @@
+node_modules/
+backend/dist/
+.env
+.env.*
+!.env.example
+secrets/
+backups/
+*.dump
+*.sql.gz
+playwright-report/
+test-results/
+
+dropbox/BEHINTECK_Website_Presentation.pdf
