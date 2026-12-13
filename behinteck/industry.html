@@ -2,6 +2,7 @@
 
 <html data-theme="light" dir="rtl" lang="fa">
 <head>
+<script src="js/seo-navigation.js"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n-title="industryTitle">صنعت | BEHINTECH — Industry</title>
@@ -30,7 +31,7 @@
 <script>
 (function(){
   var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
-  var id = new URLSearchParams(location.search).get("id") || "IND-006";
+  var id = new URLSearchParams(location.search).get("id") || document.documentElement.dataset.seoRecord || "IND-006";
   var i = H.find("industries", id);
   var app = document.getElementById("app");
 

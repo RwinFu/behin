@@ -11,3 +11,5 @@ playwright-report/
 test-results/
 
 dropbox/BEHINTECK_Website_Presentation.pdf
+
+/build/

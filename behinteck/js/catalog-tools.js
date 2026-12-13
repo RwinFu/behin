@@ -97,7 +97,7 @@
       var tray = document.querySelector(".compare-tray");
       if (tray) tray.hidden = selected.length === 0;
     }
-    var path = location.pathname.split("/").pop() || "index.html";
+    var path = document.documentElement.dataset.seoPage || location.pathname.split("/").pop() || "index.html";
     document
       .querySelectorAll('#industriesHome a[href*="industry.html?id="]')
       .forEach(function (a) {
@@ -186,9 +186,10 @@
       function addButtons() {
         grid.querySelectorAll("article").forEach(function (card) {
           if (card.querySelector("[data-compare]")) return;
-          var link = card.querySelector('a[href*="product.html?id="]');
+          var link = card.querySelector('a[href*="product.html?id="], a[href*="/product/"]');
           if (!link) return;
-          var p = byId(new URL(link.href).searchParams.get("id"));
+          var target = new URL(link.href);
+          var p = byId(target.searchParams.get("id") || decodeURIComponent(target.pathname.split("/").filter(Boolean).pop()));
           if (p) card.querySelector(".card-body").appendChild(button(p));
         });
         refresh();
@@ -198,7 +199,7 @@
     }
     var active =
       path === "product.html"
-        ? byId(new URLSearchParams(location.search).get("id") || "PRD-001")
+        ? byId(new URLSearchParams(location.search).get("id") || document.documentElement.dataset.seoRecord || "PRD-001")
         : null;
     if (active) {
       var actions = document.createElement("div");
@@ -388,7 +389,7 @@
     }
     var docApp = document.getElementById("documentApp");
     if (docApp) {
-      var id = new URLSearchParams(location.search).get("id"),
+      var id = new URLSearchParams(location.search).get("id") || document.documentElement.dataset.seoRecord,
         single = path === "datasheet.html",
         p = byId(id);
       if (single && !p) {

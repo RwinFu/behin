@@ -636,3 +636,85 @@ test(
     }
   },
 );
+
+test("published HTML is crawlable in both languages and metadata ignores untrusted request hosts", async () => {
+  const catalog = (await app.inject("/api/catalog")).json().catalog;
+  const product = catalog.products[0];
+  for (const lang of ["fa", "en"]) {
+    const result = await app.inject({
+      url: `/${lang}/product/${product.id}/`,
+      headers: { host: "untrusted.example" },
+    });
+    assert.equal(result.statusCode, 200);
+    assert.ok(result.body.includes(lang === "fa" ? product.fa : product.name));
+    assert.ok(result.body.includes(product.std));
+    assert.ok(
+      result.body.includes(`href="${origin}/${lang}/product/${product.id}/"`),
+    );
+    assert.ok(!result.body.includes("untrusted.example"));
+    assert.equal(result.headers["content-language"], lang);
+  }
+  const missing = await app.inject("/en/product/UNKNOWN/");
+  assert.equal(missing.statusCode, 404);
+  assert.ok(missing.body.includes("noindex,follow"));
+  const receipt = await app.inject("/thank-you.html?ref=PRIVATE-REFERENCE");
+  assert.ok(receipt.body.includes("noindex,follow"));
+  assert.ok(!receipt.body.includes("PRIVATE-REFERENCE"));
+  assert.equal(
+    (await app.inject("/api/health")).headers["x-robots-tag"],
+    "noindex, nofollow",
+  );
+  assert.equal(
+    (await app.inject("/admin/")).headers["x-robots-tag"],
+    "noindex, nofollow",
+  );
+  const xml = await app.inject("/sitemap.xml");
+  assert.equal(xml.statusCode, 200);
+  assert.ok(xml.body.includes(`/${"en"}/product/${product.id}/`));
+  assert.ok(
+    !(await app.inject("/robots.txt")).body.includes("Disallow: /thank-you"),
+  );
+});
+
+test("SEO uses published CMS data immediately and never leaks a draft record name", async () => {
+  const state = (
+    await db.query("SELECT draft_catalog,published_catalog FROM cms WHERE id=1")
+  ).rows[0];
+  const draft = structuredClone(state.draft_catalog),
+    published = structuredClone(state.published_catalog);
+  const id = published.products[0].id;
+  draft.products[0].name = "SEO-DRAFT-NOT-PUBLIC";
+  try {
+    await db.query("UPDATE cms SET draft_catalog=$1 WHERE id=1", [
+      JSON.stringify(draft),
+    ]);
+    assert.ok(
+      !(await app.inject(`/en/product/${id}/`)).body.includes(
+        "SEO-DRAFT-NOT-PUBLIC",
+      ),
+    );
+    published.products[0].name = "SEO-PUBLISHED-LIVE";
+    await db.query("UPDATE cms SET published_catalog=$1 WHERE id=1", [
+      JSON.stringify(published),
+    ]);
+    const html = await app.inject(`/en/product/${id}/`);
+    assert.ok(html.body.includes("SEO-PUBLISHED-LIVE"));
+    assert.ok(!html.body.includes("SEO-DRAFT-NOT-PUBLIC"));
+    published.products = published.products.filter((p: any) => p.id !== id);
+    await db.query("UPDATE cms SET published_catalog=$1 WHERE id=1", [
+      JSON.stringify(published),
+    ]);
+    assert.equal((await app.inject(`/en/product/${id}/`)).statusCode, 404);
+    assert.ok(
+      !(await app.inject("/sitemap.xml")).body.includes(`/product/${id}/`),
+    );
+  } finally {
+    await db.query(
+      "UPDATE cms SET draft_catalog=$1,published_catalog=$2 WHERE id=1",
+      [
+        JSON.stringify(state.draft_catalog),
+        JSON.stringify(state.published_catalog),
+      ],
+    );
+  }
+});

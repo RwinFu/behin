@@ -24,10 +24,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run build
+        working-directory: backend
+      - name: Build bilingual crawlable HTML and metadata
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://rwinfu.github.io/behin/' }}
+        run: node scripts/build-seo.mjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: behinteck
+          path: build/seo-site
 
       - name: Deploy to GitHub Pages
         id: deployment

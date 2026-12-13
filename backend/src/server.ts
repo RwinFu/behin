@@ -18,6 +18,7 @@ const app = await buildApp(db, {
   production: process.env.NODE_ENV === "production",
   trustProxy: hops,
   logger: true,
+  siteUrl: process.env.SITE_URL,
 });
 const shutdown = async () => {
   await app.close();
