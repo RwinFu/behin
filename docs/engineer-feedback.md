@@ -172,3 +172,26 @@ Owner selected full catalog/content management plus real forms, with hosting to 
 - Built **88 PDFs into `/tmp` from the CMS-served catalog**, not into Git: 84 one-page sheets plus four 42-page catalog files (including compatibility aliases), with BEHINTECH text on every page. Admin desktop/mobile screenshots reviewed; no admin horizontal overflow at 390px.
 - TypeScript build, JS/shell syntax, YAML parsing and diff checks pass. `npm audit --omit=dev --audit-level=high` reports zero vulnerabilities at review time; vulnerable initial static/image dependency versions were upgraded before delivery.
 - Docker is unavailable in this sandbox, so no local Docker/Compose build or production TLS/backup restore was claimed. CI is configured to check the container build; the runbook requires actual staging deployment, TLS, backup/restore and operational review before going live. Temporary QA credentials/databases/screenshots remain outside Git.
+
+## Public-site bug and color audit
+
+Owner requested a functional and color review without changing the established light/navy direction.
+
+### Confirmed fixes
+
+- Scoped the light-header brand rules to the header, so the footer no longer renders nearly black BEHINTECH lettering on navy. Footer secondary/legal text now uses readable inverse colors.
+- Fixed overly broad eyebrow rules that made small headings silver on white/off-white, and a light-theme override that made specification badges dark gray on navy. Preserved inverse labels on actual dark bands.
+- Darkened low-contrast technical metadata, table sublabels, catalog product notes and related-grade text on light surfaces. Navy CTA sections now have a distinct white primary action instead of a navy-on-navy button.
+- Consolidated mobile-menu state into the layout code (removed duplicate keyboard/ARIA handling from selection tools). Escape dismisses the downloads submenu before the whole menu; outside clicks and desktop resizing reset the menu state. Floating calculator/comparison/RFQ shortcuts no longer cover the open menu or creator modal.
+- Hide the empty comparison shortcut until a product is selected, and hide it again on clear. Existing selection persistence, four-product limit and comparison page remain intact.
+- Added keyboard focus containment/return and short-viewport scrolling for the existing RwinFu profile dialog; profile details and contact links are unchanged.
+- Repaired the global `about.html#capabilities` links by giving the existing role/capabilities section the missing anchor and fixed-header offset. Removed fake `href="#"` company social links rather than inventing account URLs.
+- Associated missing contact/filter labels with their controls and made the horizontally scrolling grade table keyboard-focusable.
+- Fixed a CMS compatibility crash: deleted representative products are filtered out before the catalog list is ordered/rendered. Confirmed with an intercepted published dataset excluding PRD-001.
+- Fixed related-product cards on grade, industry and standard pages to use the selected language for both names and descriptions rather than always mixing English names with Persian descriptions.
+
+### Verification
+
+Added `tests/site-quality.spec.cjs` and the axe Playwright development dependency, plus a CI step for the static GitHub Pages-compatible site. The 11 tests cover all 28 public pages in both languages at 390px and 1440px (112 page/language/viewport combinations), image decode, document overflow, runtime exceptions and automated WCAG A/AA-tagged checks, plus interaction regressions for the fixes above. All 11 pass locally; no automated contrast/label violations were found in these tested states. This is scoped automated coverage and visual review, not a claim of exhaustive accessibility conformance.
+
+A separate rendered-link crawl found no missing local files/anchors or placeholder links after the fixes. The existing 31 website/calculator/geometry/math regressions also pass. TypeScript build and local backend tests pass (19 pass, one real-PostgreSQL-role check intentionally skipped in the local PGlite run); CI retains the real PostgreSQL and full Compose/browser verification. Production dependency audit reports zero vulnerabilities at review time. No database migrations, technical catalog values, images, calculator formulas, production configuration or hosting changes are included in this audit.

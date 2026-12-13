@@ -27,6 +27,7 @@
         return p.id === id;
       });
     })
+    .filter(Boolean)
     .concat(
       D.products
         .filter(function (p) {

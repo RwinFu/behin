@@ -94,32 +94,10 @@
       });
       var count = document.getElementById("compareCount");
       if (count) count.textContent = selected.length;
+      var tray = document.querySelector(".compare-tray");
+      if (tray) tray.hidden = selected.length === 0;
     }
     var path = location.pathname.split("/").pop() || "index.html";
-    var menu = document.getElementById("menuBtn"),
-      nav = document.querySelector(".main-nav");
-    if (menu && nav) {
-      nav.id = "mainNavigation";
-      menu.setAttribute("aria-controls", nav.id);
-      menu.setAttribute("aria-label", fa ? "فهرست ناوبری" : "Navigation menu");
-      menu.setAttribute("aria-expanded", "false");
-      menu.addEventListener("click", function () {
-        menu.setAttribute(
-          "aria-expanded",
-          String(document.body.classList.contains("menu-open")),
-        );
-      });
-      document.addEventListener("keydown", function (e) {
-        if (
-          e.key === "Escape" &&
-          document.body.classList.contains("menu-open")
-        ) {
-          document.body.classList.remove("menu-open");
-          menu.setAttribute("aria-expanded", "false");
-          menu.focus();
-        }
-      });
-    }
     document
       .querySelectorAll('#industriesHome a[href*="industry.html?id="]')
       .forEach(function (a) {

@@ -970,14 +970,14 @@ html[data-theme="light"] .range-card:hover {
 .range-card .range-subtitle {
   font-size: 11px;
   font-weight: 700;
-  color: #6b7785;
+  color: #526277;
   margin: 4px 0 12px;
   line-height: 1.7;
 }
 .range-subtitle span {
   font: 10px var(--ff-mono);
   white-space: nowrap;
-  color: #8793a2;
+  color: #526277;
 }
 .range-specs {
   padding: 8px 12px;
@@ -1005,7 +1005,7 @@ html[data-theme="light"] .range-card:hover {
   border: 0;
 }
 .range-specs dt {
-  color: #6b7785;
+  color: #526277;
   font-weight: 500;
   flex-shrink: 0;
 }
@@ -1040,7 +1040,7 @@ html[data-theme="light"] .range-card:hover {
   margin: 0 0 10px;
 }
 .range-note {
-  color: #7a8796;
+  color: #526277;
   font-size: 10px;
   line-height: 1.8;
   margin-top: auto;
@@ -1278,7 +1278,7 @@ html[data-theme="light"] .range-card:hover {
 }
 .section-heading p {
   font-size: 12px;
-  color: #6d7b8b;
+  color: #526277;
   line-height: 1.8;
   margin-top: 5px;
   max-width: 850px;
@@ -1325,7 +1325,7 @@ html[data-theme="light"] .range-card:hover {
   border-bottom: 0;
 }
 .section-specs dt {
-  color: #69798a;
+  color: #526277;
   font-weight: 500;
 }
 .section-specs dd {
@@ -1367,7 +1367,7 @@ html[data-theme="light"] .range-card:hover {
 .section-disclaimer {
   font-size: 12px;
   line-height: 1.9;
-  color: #6a798b;
+  color: #526277;
   margin: 14px 0;
 }
 
@@ -1407,7 +1407,7 @@ html[data-theme="light"] .range-card:hover {
 }
 .selected-grade-title h3 span {
   font-size: 14px;
-  color: #738298;
+  color: #526277;
   font-weight: 500;
 }
 .selected-grade-title > a {
@@ -1463,7 +1463,7 @@ html[data-theme="light"] .range-card:hover {
   color: #173454;
 }
 .related-grade-links a span {
-  color: #6d8099;
+  color: #526277;
 }
 .detail-form-grid {
   display: grid;
@@ -1558,11 +1558,11 @@ html[data-theme="light"] .range-card:hover {
 .section-table small {
   display: block;
   font: 10px var(--ff-mono);
-  color: #8190a1;
+  color: #526277;
   margin-top: 3px;
 }
 .standard-reference-table td p {
-  color: #718196;
+  color: #526277;
   margin-top: 5px;
 }
 .download-panel {
@@ -1585,7 +1585,7 @@ html[data-theme="light"] .range-card:hover {
   font-size: 12px;
   line-height: 1.8;
   max-width: 440px;
-  color: #61738a;
+  color: #526277;
 }
 .download-panel-actions {
   display: flex;
@@ -1930,3 +1930,24 @@ html[data-theme="light"] .principles-section .plate {
 .nl-form .api-consent input { min-width: 18px; flex: 0 0 18px; }
 .api-status.api-error { color: #9e2525; }
 .nl-form .api-status.api-error { color: #ffd3d3; }
+
+/* Keyboard users need the same location cues as pointer users. */
+.ttable-scroll:focus-visible { outline: 3px solid #315f92; outline-offset: 3px; }
+#capabilities { scroll-margin-top: calc(var(--header-h) + 20px); }
+.cm-card { max-height: calc(100dvh - 40px); overflow-y: auto; }
+
+/* Floating shortcuts must not sit on top of navigation or a modal dialog. */
+body:is(.menu-open, .modal-open) :is(.floating-calculator, .compare-tray, .mobile-rfq, .back-to-top) {
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-theme="light"] .section.navy .btn-gold {
+  background: #fff;
+  border-color: #fff;
+  color: #173454;
+}
+html[data-theme="light"] .section.navy .btn-gold:hover {
+  background: #e8eef5;
+  border-color: #e8eef5;
+  color: #173454;
+}
