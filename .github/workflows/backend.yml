@@ -1,10 +1,10 @@
 name: Backend and PostgreSQL tests
 on:
   pull_request:
-    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', 'tests/site-quality.spec.cjs', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', 'tests/site-quality.spec.cjs', 'tests/seo.spec.cjs', '.github/workflows/backend.yml']
   push:
     branches: [main]
-    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', 'tests/site-quality.spec.cjs', '.github/workflows/backend.yml']
+    paths: ['backend/**', 'behinteck/**', 'Dockerfile', 'compose.yaml', 'scripts/**', 'tests/backend-forms.spec.cjs', 'tests/site-quality.spec.cjs', 'tests/seo.spec.cjs', '.github/workflows/backend.yml']
 permissions:
   contents: read
 jobs:
@@ -62,6 +62,14 @@ jobs:
           trap 'kill "$pid"' EXIT
           node --input-type=module -e 'for(let i=0;i<30;i++){try{if((await fetch("http://127.0.0.1:8080/")).ok)process.exit(0);}catch{} await new Promise(r=>setTimeout(r,1000));} process.exit(1);'
           NODE_PATH="$PWD/backend/node_modules" node --test tests/site-quality.spec.cjs
+      - name: Build and verify crawlable bilingual SEO output
+        run: |
+          SITE_URL=http://127.0.0.1:8082/behin/ SEO_OUTPUT_DIR=build/seo-test/behin node scripts/build-seo.mjs
+          python3 -m http.server 8082 --bind 127.0.0.1 --directory build/seo-test > "$RUNNER_TEMP/seo-site.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          node --input-type=module -e 'for(let i=0;i<30;i++){try{if((await fetch("http://127.0.0.1:8082/behin/sitemap.xml")).ok)process.exit(0);}catch{} await new Promise(r=>setTimeout(r,1000));} process.exit(1);'
+          NODE_PATH="$PWD/backend/node_modules" SEO_BASE_URL=http://127.0.0.1:8082/behin node --test tests/seo.spec.cjs
       - run: docker build -t behintech:test .
 
       - name: Compose deployment smoke test with least-privilege runtime role

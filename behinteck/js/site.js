@@ -5,7 +5,10 @@
   "use strict";
 
   var D = window.BEHINTECK;
-  var lang = localStorage.getItem("bh-lang") || "fa";
+  var savedLanguage = "fa";
+  try { savedLanguage = localStorage.getItem("bh-lang") || "fa"; } catch (_) {}
+  var explicitLanguage = document.documentElement.dataset.seoLang || new URLSearchParams(location.search).get("lang");
+  var lang = /^(fa|en)$/.test(explicitLanguage || "") ? explicitLanguage : savedLanguage === "en" ? "en" : "fa";
 
   /* ---------- i18n dictionaries ---------- */
   var T = {
@@ -1234,12 +1237,12 @@
   function hp(u) { return SUBDIR ? "../" + u : u; }
 
   function headerHTML() {
-    var path = location.pathname.split("/").pop() || "index.html";
+    var path = document.documentElement.dataset.seoPage || location.pathname.split("/").pop() || "index.html";
     var links = navItems.map(function (n) {
       var active = path === n.href || (n.match && n.match.indexOf(path) >= 0);
       if (n.key === "toolDownloads") {
         var suffix = lang === "en" ? "-en" : "";
-        var currentId = new URLSearchParams(location.search).get("id") || (path === "product.html" ? "PRD-001" : "");
+        var currentId = new URLSearchParams(location.search).get("id") || document.documentElement.dataset.seoRecord || (path === "product.html" ? "PRD-001" : "");
         var current = (path === "product.html" || path === "datasheet.html") &&
           window.BEHINTECK && window.BEHINTECK.products.find(function (p) { return p.id === currentId; });
         var downloads = '<a href="' + hp("catalog.html") + '">' + t("toolCatalog") + '</a>' +
@@ -1266,7 +1269,7 @@
       '<nav class="main-nav" id="mainNav">' + links + "</nav>" +
       '<div class="header-tools">' +
       '<a class="hdr-search" href="' + hp("grades-standards.html") + '" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>' +
-      '<button class="lang-toggle" id="langToggle" type="button"><span class="lt-arrow">\u21C4</span>' + next + "</button>" +
+      '<a class="lang-toggle" id="langToggle" href="' + (window.BEHINTECH_SEO ? window.BEHINTECH_SEO.languageUrl(lang === "fa" ? "en" : "fa") : '?lang=' + (lang === "fa" ? "en" : "fa")) + '"><span class="lt-arrow">\u21C4</span>' + next + "</a>" +
       '<a class="btn btn-gold btn-sm btn-rfq" href="' + hp("rfq.html") + '">' + t("getQuote") + ' <span class="arrow">\u2192</span></a>' +
       '<button class="menu-btn" id="menuBtn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menu"><span></span></button>' +
       "</div></div></header>";
@@ -1316,10 +1319,7 @@
 
     var toggle = document.getElementById("langToggle");
     if (toggle) toggle.addEventListener("click", function () {
-      lang = lang === "fa" ? "en" : "fa";
-      localStorage.setItem("bh-lang", lang);
-      applyLang();
-      location.reload();
+      try { localStorage.setItem("bh-lang", lang === "fa" ? "en" : "fa"); } catch (_) {}
     });
     var menuBtn = document.getElementById("menuBtn");
     if (menuBtn) menuBtn.setAttribute("aria-label", lang === "fa" ? "فهرست ناوبری" : "Navigation menu");

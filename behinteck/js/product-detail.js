@@ -8,7 +8,7 @@
     l = S.label;
   var fa = I.lang() === "fa",
     app = document.getElementById("app");
-  var id = new URLSearchParams(location.search).get("id") || "PRD-001";
+  var id = new URLSearchParams(location.search).get("id") || document.documentElement.dataset.seoRecord || "PRD-001";
   var p = D.products.find(function (p) {
     return p.id === id;
   });

@@ -1,3 +1,11 @@
+import {
+  pages as seoPages,
+  renderSeo,
+  sitemap,
+  robots,
+  siteBase,
+  type Language,
+} from "./seo.js";
 import Fastify, { type FastifyRequest } from "fastify";
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
@@ -33,6 +41,7 @@ export interface Config {
   production: boolean;
   trustProxy?: number;
   logger?: boolean;
+  siteUrl?: string;
 }
 export async function buildApp(db: Database, config: Config) {
   if (config.secret.length < 32 || /replace|changeme/i.test(config.secret))
@@ -68,6 +77,11 @@ export async function buildApp(db: Database, config: Config) {
     trustProxy: config.trustProxy
       ? (_address: string, hop: number) => hop < config.trustProxy!
       : false,
+  });
+  app.addHook("onSend", async (req, reply, payload) => {
+    if (/^\/(?:admin|api)(?:\/|$)/.test(req.url.split("?")[0]))
+      reply.header("X-Robots-Tag", "noindex, nofollow");
+    return payload;
   });
   await app.register(cookie);
   await app.register(cors, {
@@ -137,12 +151,10 @@ export async function buildApp(db: Database, config: Config) {
   });
   app.setErrorHandler((err, req, reply) => {
     if (err instanceof z.ZodError)
-      return reply
-        .code(400)
-        .send({
-          error: "Invalid input",
-          fields: err.issues.map((i) => i.path.join(".")),
-        });
+      return reply.code(400).send({
+        error: "Invalid input",
+        fields: err.issues.map((i) => i.path.join(".")),
+      });
     const error = err as any;
     const status =
       error.statusCode >= 400 && error.statusCode < 500
@@ -358,11 +370,9 @@ export async function buildApp(db: Database, config: Config) {
         )
       ).rows[0];
       if (!updated)
-        return reply
-          .code(409)
-          .send({
-            error: "Draft changed in another session. Reload before saving.",
-          });
+        return reply.code(409).send({
+          error: "Draft changed in another session. Reload before saving.",
+        });
       await audit(
         c,
         (req as any).admin.id,
@@ -598,11 +608,9 @@ export async function buildApp(db: Database, config: Config) {
                 (/\.jpe?g$/i.test(name) && mime === "image/jpeg")
               )
             )
-              return reply
-                .code(400)
-                .send({
-                  error: "Only matching PDF, PNG and JPEG files are allowed",
-                });
+              return reply.code(400).send({
+                error: "Only matching PDF, PNG and JPEG files are allowed",
+              });
             files.push({ id: randomUUID(), name, mime, bytes });
           }
         }
@@ -680,6 +688,76 @@ export async function buildApp(db: Database, config: Config) {
       .type("text/html")
       .send(await readFile(root + "backend/admin/index.html", "utf8")),
   );
+  // Trusted configuration, never the request Host header, owns canonical URLs.
+  const publicSite = siteBase(config.siteUrl || config.origins[0]);
+  if (new URL(publicSite).pathname !== "/")
+    throw new Error(
+      "Backend SITE_URL must use the site root; use a root-domain deployment",
+    );
+  const seoTemplates = Object.fromEntries(
+    await Promise.all(
+      seoPages.map(async (page) => [
+        page,
+        await readFile(root + "behinteck/" + page + ".html", "utf8"),
+      ]),
+    ),
+  );
+  const publicHtml =
+    (page: string, fixedLanguage?: Language, id?: string) =>
+    async (req: FastifyRequest, reply: any) => {
+      const query = req.query as Record<string, string>;
+      const lang: Language =
+        fixedLanguage || (query.lang === "en" ? "en" : "fa");
+      const c = await cms();
+      const result = renderSeo(seoTemplates[page], {
+        page,
+        lang,
+        id: id || query.id,
+        localized: !!fixedLanguage,
+        catalog: publicSafe(c.published_catalog),
+        content: publicSafe(c.published_content),
+        siteUrl: publicSite,
+      });
+      return reply
+        .code(result.missing ? 404 : 200)
+        .type("text/html")
+        .header("Cache-Control", "no-cache")
+        .header("Content-Language", lang)
+        .send(result.html);
+    };
+  app.get("/robots.txt", async (_, reply) =>
+    reply.type("text/plain").send(robots(publicSite)),
+  );
+  app.get("/sitemap.xml", async (_, reply) =>
+    reply
+      .type("application/xml")
+      .header("Cache-Control", "no-cache")
+      .send(sitemap(publicSafe((await cms()).published_catalog), publicSite)),
+  );
+  app.get("/", publicHtml("index"));
+  for (const page of seoPages) app.get("/" + page + ".html", publicHtml(page));
+  for (const language of ["fa", "en"] as Language[]) {
+    app.get("/" + language + "/", publicHtml("index", language));
+    app.get("/" + language + "/:file", async (req, reply) => {
+      const file = (req.params as any).file;
+      const page = file.replace(/\.html$/, "");
+      if (!file.endsWith(".html") || !seoPages.includes(page))
+        return reply
+          .code(404)
+          .header("X-Robots-Tag", "noindex")
+          .send({ error: "Not found" });
+      return publicHtml(page, language)(req, reply);
+    });
+    app.get("/" + language + "/:kind/:id/", async (req, reply) => {
+      const { kind, id } = req.params as any;
+      if (!["product", "grade", "standard", "industry"].includes(kind))
+        return reply
+          .code(404)
+          .header("X-Robots-Tag", "noindex")
+          .send({ error: "Not found" });
+      return publicHtml(kind, language, id)(req, reply);
+    });
+  }
   await app.register(staticFiles, {
     root: root + "behinteck",
     prefix: "/",

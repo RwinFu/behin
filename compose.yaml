@@ -38,6 +38,7 @@ services:
       DATABASE_URL: postgresql://behin_app:${APP_DB_PASSWORD:?}@db:5432/behin
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
       PUBLIC_ORIGINS: ${PUBLIC_ORIGINS:?Set PUBLIC_ORIGINS in .env}
+      SITE_URL: ${SITE_URL:-}
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
       PORT: 3000
     ports:
