@@ -23,7 +23,7 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -56,3 +56,16 @@ jobs:
           node --input-type=module -e 'let ok=false; for(let i=0;i<30;i++){try{if((await fetch("http://127.0.0.1:3000/api/health")).ok){ok=true;break;}}catch{} await new Promise(r=>setTimeout(r,1000));} if(!ok)process.exit(1);'
           NODE_PATH="$PWD/node_modules" BACKEND_ADMIN_PASSWORD_FILE="$RUNNER_TEMP/browser-admin-password" node --test ../tests/backend-forms.spec.cjs
       - run: docker build -t behintech:test .
+
+      - name: Compose deployment smoke test with least-privilege runtime role
+        run: |
+          node scripts/setup-env.cjs --local
+          trap 'docker compose down' EXIT
+          docker compose up --build -d
+          node --input-type=module -e 'let ok=false; for(let i=0;i<60;i++){try{if((await fetch("http://127.0.0.1:3000/api/health")).ok){ok=true;break;}}catch{} await new Promise(r=>setTimeout(r,1000));} if(!ok)process.exit(1);'
+          umask 077
+          openssl rand -base64 24 > "$RUNNER_TEMP/compose-admin-password"
+          docker compose run --rm -T migrate node backend/dist/cli.js admin-create smoke@example.test < "$RUNNER_TEMP/compose-admin-password"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$(docker compose ps -q api)")" = true
+          test "$(docker compose exec -T api id -u)" != 0
+          NODE_PATH="$PWD/backend/node_modules" BACKEND_ADMIN_EMAIL=smoke@example.test BACKEND_ADMIN_PASSWORD_FILE="$RUNNER_TEMP/compose-admin-password" node --test tests/backend-forms.spec.cjs
