@@ -256,16 +256,24 @@ export function renderSeo(template: string, input: SeoInput) {
     const value = dictionary[$(el).attr("data-i18n-ph")!];
     if (typeof value === "string") $(el).attr("placeholder", value);
   });
+  const titleKey = $("title").attr("data-i18n-title");
+  const descriptionKey = $('meta[name="description"]').attr(
+    "data-i18n-content",
+  );
   function metadata(language: Language) {
     const f = language === "fa",
       r = record;
     let title =
+      (titleKey && content[language]?.[titleKey]) ||
       copy[page]?.[f ? 0 : 1] ||
       text(
         content[language]?.[$("title").attr("data-i18n-title") || ""] ||
           $("title").text(),
       ).replace(/\s*[|—].*$/, "");
     let description =
+      (descriptionKey &&
+        !/Title$/.test(descriptionKey) &&
+        content[language]?.[descriptionKey]) ||
       copy[page]?.[f ? 2 : 3] ||
       (f
         ? "اطلاعات مرجع، ابزارها و مسیرهای بررسی سفارش در BEHINTECH."
