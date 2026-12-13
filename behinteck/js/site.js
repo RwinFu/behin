@@ -1263,12 +1263,12 @@
     return '<header class="site-header"><div class="wrap header-inner">' +
       '<a class="brand" href="' + hp("index.html") + '"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECH</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
-      '<nav class="main-nav">' + links + "</nav>" +
+      '<nav class="main-nav" id="mainNav">' + links + "</nav>" +
       '<div class="header-tools">' +
       '<a class="hdr-search" href="' + hp("grades-standards.html") + '" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>' +
       '<button class="lang-toggle" id="langToggle" type="button"><span class="lt-arrow">\u21C4</span>' + next + "</button>" +
       '<a class="btn btn-gold btn-sm btn-rfq" href="' + hp("rfq.html") + '">' + t("getQuote") + ' <span class="arrow">\u2192</span></a>' +
-      '<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><span></span></button>' +
+      '<button class="menu-btn" id="menuBtn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menu"><span></span></button>' +
       "</div></div></header>";
   }
 
@@ -1279,11 +1279,7 @@
       '<div class="footer-brand"><a class="brand" href="' + hp("index.html") + '"><span class="brand-mark"><span>B</span></span>' +
       '<span class="brand-text"><span class="brand-name">BEHINTECH</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
       '<p>' + t("aboutShort") + '</p>' +
-      '<div class="footer-social">' +
-      '<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5A2.49 2.49 0 1 1 0 3.5a2.49 2.49 0 0 1 4.98 0zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.06c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg></a>' +
-      '<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>' +
-      '<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>' +
-      '</div></div>' +
+      '</div>' +
       '<div class="footer-col"><h5>' + t("ftCompany") + '</h5>' +
       '<a href="' + hp("about.html") + '">' + t("about") + '</a>' +
       '<a href="' + hp("about.html#capabilities") + '">' + t("navCapabilities") + '</a>' +
@@ -1326,8 +1322,30 @@
       location.reload();
     });
     var menuBtn = document.getElementById("menuBtn");
+    if (menuBtn) menuBtn.setAttribute("aria-label", lang === "fa" ? "فهرست ناوبری" : "Navigation menu");
+    function closeMenu(restoreFocus) {
+      document.body.classList.remove("menu-open");
+      if (menuBtn) {
+        menuBtn.setAttribute("aria-expanded", "false");
+        if (restoreFocus) menuBtn.focus();
+      }
+    }
     if (menuBtn) menuBtn.addEventListener("click", function () {
-      document.body.classList.toggle("menu-open");
+      var open = document.body.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".site-header")) closeMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) {
+        // Close an expanded downloads submenu first, then the whole mobile menu.
+        if (downloadsMenu && downloadsMenu.open) return;
+        closeMenu(true);
+      }
+    });
+    window.matchMedia("(min-width: 1181px)").addEventListener("change", function (e) {
+      if (e.matches) closeMenu(false);
     });
     var downloadsMenu = document.querySelector(".downloads-nav");
     if (downloadsMenu) {
@@ -1398,16 +1416,28 @@
       var x = m.querySelector(".cm-close");
       if (x) x.focus();
     });
+    function closeCreator() {
+      var m = document.getElementById("creatorModal");
+      if (!m || m.hidden) return;
+      m.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (creatorBtn) creatorBtn.focus({ preventScroll: true });
+    }
     document.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("[data-cm-close]")) {
-        var m = document.getElementById("creatorModal");
-        if (m) { m.hidden = true; document.body.classList.remove("modal-open"); }
-      }
+      if (e.target.closest("[data-cm-close]")) closeCreator();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        var m = document.getElementById("creatorModal");
-        if (m && !m.hidden) { m.hidden = true; document.body.classList.remove("modal-open"); }
+      var m = document.getElementById("creatorModal");
+      if (!m || m.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeCreator(); }
+      if (e.key === "Tab") {
+        var stops = m.querySelectorAll("button, a[href]");
+        var first = stops[0], last = stops[stops.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !m.contains(document.activeElement))) {
+          e.preventDefault(); first.focus();
+        }
       }
     });
   }

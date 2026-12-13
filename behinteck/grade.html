@@ -53,7 +53,7 @@
   var relatedInd = D.industries.filter(function(i){ return i.grades.indexOf(g.id) >= 0; });
 
   var productLinks = relatedProducts.map(function(p){
-    return '<a class="card" href="product.html?id=' + p.id + '" style="text-decoration:none;"><div class="card-body" style="padding:18px;gap:8px;"><span class="card-index">' + p.id + "</span><h3 class=\"card-title\" style=\"font-size:1rem;\">" + p.name + "</h3><p class=\"card-desc\" style=\"font-size:.85rem;\">" + p.desc_fa + "</p></div></a>";
+    return '<a class="card" href="product.html?id=' + p.id + '" style="text-decoration:none;"><div class="card-body" style="padding:18px;gap:8px;"><span class="card-index">' + p.id + "</span><h3 class=\"card-title\" style=\"font-size:1rem;\">" + (window.BEHINTECK_I18N.lang() === "fa" ? p.fa : p.name) + "</h3><p class=\"card-desc\" style=\"font-size:.85rem;\">" + (window.BEHINTECK_I18N.lang() === "fa" ? p.desc_fa : p.desc_en) + "</p></div></a>";
   }).join("");
 
   app.innerHTML =

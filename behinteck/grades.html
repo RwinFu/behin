@@ -40,7 +40,7 @@
 </div>
 <div class="filter-divider"></div>
 <div class="filter-group">
-<label>Type</label>
+<label for="fType">Type</label>
 <select class="select" id="fType">
 <option data-i18n="all" value="all">همه</option>
 <option value="C.P.">Commercially Pure (C.P.)</option>
@@ -62,7 +62,7 @@
 <h2 class="mt-2" data-i18n="gradeReferenceTitle">جدول مرجع گریدهای تیتانیوم</h2>
 <p class="lead" data-i18n="gradeReferenceLead" style="color:var(--txt-inv-mute);">نام فنی، کاربردهای مرجع و استانداردهای مرتبط؛ انتخاب نهایی طبق الزامات سفارش.</p>
 </div>
-<div class="ttable-scroll" data-aos="fade-up">
+<div class="ttable-scroll" tabindex="0" role="region" aria-label="جدول گریدها / Grade table" data-aos="fade-up">
 <table class="ttable" id="gradeReferenceTable">
 <thead><tr>
 <th data-i18n="thGrade">گرید / آلیاژ</th><th data-i18n="thTechName">نام فنی</th><th data-i18n="thMainApp">کاربرد اصلی</th>

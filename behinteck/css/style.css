@@ -1348,8 +1348,8 @@ html[data-theme="light"] #engineering { background: var(--graphite); }
 
 /* header */
 html[data-theme="light"] .site-header { background: rgba(255, 255, 255, .94); }
-html[data-theme="light"] .brand-name { color: #12171F; }
-html[data-theme="light"] .brand-sub { color: var(--steel); }
+html[data-theme="light"] .site-header .brand-name { color: #12171F; }
+html[data-theme="light"] .site-header .brand-sub { color: var(--steel); }
 html[data-theme="light"] .main-nav a:hover { color: #12171F; background: rgba(22, 40, 63, .06); }
 html[data-theme="light"] .main-nav a.active { color: #12171F; }
 html[data-theme="light"] .lang-toggle,
@@ -1401,8 +1401,13 @@ html[data-theme="light"] .trust-bar {
 html[data-theme="light"] .trust-item .ti-icon { border-color: var(--line); background: rgba(22, 40, 63, .04); }
 html[data-theme="light"] .trust-item h4 { color: #10151C; }
 
-/* eyebrows read red on light surfaces (mockup) */
-html[data-theme="light"] .eyebrow { color: var(--accent-text); }
+/* Navy labels on light surfaces; inverse labels only on dark bands. */
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .section:not(.white) .eyebrow { color: var(--accent-text); }
+html[data-theme="light"] .section.dark .eyebrow { color: #d6e1ef; }
+html[data-theme="light"] .site-footer .brand-name { color: #fff; }
+html[data-theme="light"] .site-footer .brand-sub,
+html[data-theme="light"] .site-footer .footer-bottom { color: #c3cfdd; }
 
 /* buttons on light surfaces */
 html[data-theme="light"] .btn-outline { border-color: rgba(22, 40, 63, .5); color: #173454; background: transparent; }
@@ -1435,7 +1440,7 @@ html[data-theme="light"] .chip { background: rgba(22, 40, 63, .06); color: var(-
 
 /* data plates */
 html[data-theme="light"] .plate { background: #FFFFFF; border-color: var(--line); color: var(--txt); }
-html[data-theme="light"] .plate-head .ph-tag { color: var(--steel); border-color: var(--line); }
+html[data-theme="light"] .plate-head .ph-tag { color: #d6e3f3; border-color: rgba(214, 227, 243, .4); }
 
 /* tables */
 html[data-theme="light"] .ttable { background: #FFFFFF; border-color: var(--line); }

@@ -38,8 +38,8 @@
 <div class="field"><label for="contact-company" data-i18n="company"> شرکت</label><input type="text" maxlength="160" name="company" id="contact-company"/></div>
 <div class="field"><label for="contact-email" data-i18n="email">ایمیل</label><input required="" type="email" maxlength="254" name="email" id="contact-email"/></div>
 <div class="field"><label for="contact-phone" data-i18n="phone">تلفن / واتساپ</label><input required="" type="text" maxlength="60" name="phone" id="contact-phone"/></div>
-<div class="field full"><label data-i18n="ctSubject">موضوع</label>
-<select class="select" name="subject">
+<div class="field full"><label for="contact-subject" data-i18n="ctSubject">موضوع</label>
+<select class="select" id="contact-subject" name="subject">
 <option data-i18n="ctOpt1">استعلام قیمت و خرید</option>
 <option data-i18n="ctOpt2">راهنمای فنی / انتخاب گرید</option>
 <option data-i18n="ctOpt3">همکاری در زنجیره تأمین</option>
@@ -47,7 +47,7 @@
 <option data-i18n="ctOpt5">سایر</option>
 </select>
 </div>
-<div class="field full"><label data-i18n="message">پیام</label><textarea name="message" required maxlength="12000" data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
+<div class="field full"><label for="contact-message" data-i18n="message">پیام</label><textarea id="contact-message" name="message" required maxlength="12000" data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
 </div>
 <label class="api-consent"><input type="checkbox" name="consent" required> <span data-i18n="apiConsent">با ذخیرهٔ اطلاعات برای بررسی این درخواست طبق حریم خصوصی موافقم.</span> <a href="privacy.html" data-i18n="ftPrivacy">حریم خصوصی</a></label><label class="api-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-gold btn-block mt-3" data-i18n="submitRfq" type="submit">ارسال درخواست</button>
 
