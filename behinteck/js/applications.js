@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const items = [
     {
       photo: 'hero-turbine', product: 'TI-FORG-002', focus: '78%',
-      industry: t('هوافضا','Aerospace'),
+      industry: t('کمپرسور','Compressors'),
       title: t('دیسک کمپرسور','Compressor disc'),
       text: t('دیسک کمپرسور هنگام چرخش، نیروی پره‌ها را تحمل می‌کند. در مراحل خنک‌تر موتور، استحکام بالا و وزن کم آلیاژهای تیتانیوم به کاهش بار گریز از مرکز کمک می‌کند.',
         'The disc carries the load of the spinning blades. In cooler engine stages, high-strength titanium alloys keep the disc light and reduce centrifugal loads.'),

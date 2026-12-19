@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var retries = new WeakMap();
+  var demo = location.hostname.endsWith(".github.io");
   function fa() {
     return document.documentElement.lang === "fa";
   }
@@ -24,6 +25,11 @@
     node.classList.toggle("api-error", !!error);
   }
   async function send(path, payload, files, form) {
+    if (demo)
+      throw new Error(label(
+        "ثبت آنلاین در نسخهٔ نمایشی فعال نیست. اطلاعات واردشده در فرم باقی مانده است.",
+        "Online submission is unavailable on this demo. Your entries remain in the form.",
+      ));
     var fingerprint =
       JSON.stringify(payload) +
       (files || [])
@@ -63,7 +69,7 @@
       var result = await response.json().catch(function () {
         return {};
       });
-      if ([404, 502, 503, 504].includes(response.status))
+      if ([404, 405, 502, 503, 504].includes(response.status))
         throw new Error(
           label(
             "سرور ثبت درخواست در دسترس نیست. اطلاعات پاک نشده‌اند؛ بعداً تلاش کنید.",
@@ -82,8 +88,11 @@
                 "Not saved. Check the fields, consent and attachment limits, then try again.",
               ),
         );
-      if (path !== "newsletter" && (!result.stored || !result.reference))
-        throw new Error("Invalid API acknowledgement");
+      const confirmed = result && (path === "newsletter"
+        ? result.ok === true && result.status === "request_recorded"
+        : result.stored === true && result.reference);
+      if (!confirmed)
+        throw new Error(label("ثبت درخواست تأیید نشد. اطلاعات فرم حفظ شده است.", "Submission was not confirmed. Your entries are preserved."));
       return result;
     } catch (error) {
       if (error instanceof TypeError || error.name === "AbortError")
@@ -129,6 +138,17 @@
   }
   window.BEHINTECH_API = { send: send, subscribe: subscribe, status: status };
   document.addEventListener("DOMContentLoaded", function () {
+    if (demo) setTimeout(function () {
+      document.querySelectorAll("#contactForm, #rfqForm, #nlForm").forEach(function (form) {
+        const notice = document.createElement("p");
+        notice.className = "api-status";
+        notice.textContent = label(
+          "این نسخه برای نمایش است. ارسال آنلاین فرم فعال نیست.",
+          "Demo site. Online submission is unavailable.",
+        );
+        form.prepend(notice);
+      });
+    });
     var form = document.getElementById("contactForm");
     if (!form) return;
     form.addEventListener("submit", async function (event) {

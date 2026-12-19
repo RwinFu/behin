@@ -327,26 +327,26 @@ test("exclusive homepage hero loads with separate, padded text on mobile and bot
     for (const width of [320, 390, 760, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(BASE + "/index.html");
-      const photo = page.locator(".hero-studio .hero-media img");
+      const photo = page.locator(".ti-object img");
       assert.equal(
         await photo.getAttribute("src"),
-        "images/hero-titanium-studio.jpg",
+        "images/ti-render.png",
       );
       await photo.evaluate((im) => im.decode());
-      const box = await page.locator(".hero-copy").boundingBox();
+      const box = await page.locator(".ti-copy").boundingBox();
       assert.ok(
         box.x >= 17 && box.x + box.width <= width - 17,
         `${lang} ${width}: text margins`,
       );
-      if (width <= 900) {
-        const image = await photo.boundingBox();
+      if (width <= 850) {
+        const image = await page.locator(".ti-view").boundingBox();
         assert.ok(
-          image.y + image.height <= box.y + 1,
-          `${lang} ${width}: photo above text`,
+          box.y + box.height <= image.y + 1,
+          `${lang} ${width}: model below text`,
         );
       }
       assert.equal(await page.locator(".hero-media.parallax").count(), 0);
-      assert.equal(await photo.evaluate((im) => im.naturalWidth), 1584);
+      assert.equal(await photo.evaluate((im) => im.naturalWidth), 639);
     }
   }
   assert.deepEqual(errors, []);
@@ -375,8 +375,8 @@ test("daylight application images and CTA photos load without retired imagery or
       1,
     );
     assert.equal(
-      await page.locator(".hero-media img").getAttribute("src"),
-      "images/hero-titanium-studio.jpg",
+      await page.locator(".ti-object img").getAttribute("src"),
+      "images/ti-render.png",
     );
     for (const file of [
       "index.html",
@@ -426,9 +426,9 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
       );
       assert.equal(
         await page
-          .locator(".hero h1 em")
+          .locator(".ti-copy h1 em")
           .evaluate((el) => getComputedStyle(el).color),
-        navy,
+        "rgb(20, 91, 206)",
       );
       assert.equal(
         await page
@@ -443,8 +443,8 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
         "rgb(241, 244, 248)",
       );
       assert.equal(
-        await page.locator(".hero-media img").getAttribute("src"),
-        "images/hero-titanium-studio.jpg",
+        await page.locator(".ti-object img").getAttribute("src"),
+        "images/ti-render.png",
       );
       assert.equal(
         await page

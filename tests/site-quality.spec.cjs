@@ -310,3 +310,50 @@ test("navy bands keep inverse branding and a distinct light primary action", asy
     await context.close();
   }
 });
+
+test("newsletter needs a receipt and keeps the address on incomplete responses", async () => {
+  const { context, page } = await open("en");
+  try {
+    let confirmed = false;
+    await page.route("**/api/newsletter", route => route.fulfill({
+      json: confirmed ? { ok: true, status: "request_recorded" } : {},
+    }));
+    await page.goto(BASE + "/index.html");
+    const form = page.locator("#nlForm");
+    const email = form.locator("input[type=email]");
+    await email.fill("demo@example.test");
+    await form.locator("[name=consent]").check();
+    await form.evaluate(el => el.requestSubmit());
+    await form.locator(".api-error").waitFor();
+    assert.equal(await email.inputValue(), "demo@example.test");
+    confirmed = true;
+    await form.evaluate(el => el.requestSubmit());
+    await form.locator(".api-status:not(.api-error)").waitFor();
+  } finally { await context.close(); }
+});
+
+test("industry viewer preserves the industry links and resets zoom on mobile", async () => {
+  const { context, page, errors } = await open("fa");
+  try {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        return type.startsWith("webgl") ? null : original.call(this, type, ...args);
+      };
+    });
+    await page.goto(BASE + "/index.html");
+    const dialog = page.locator("#industry-player");
+    for (const card of await page.locator("#industriesHome .fam-card").all()) {
+      await card.click();
+      await dialog.locator("img").evaluate(el => el.decode());
+      assert.equal(await dialog.locator("a").evaluate(el => el.href), await card.evaluate(el => el.href));
+      const zoom = dialog.locator(".ip-zoom button");
+      assert.equal(await zoom.nth(1).innerText(), "1×");
+      await zoom.last().click();
+      assert.equal(await zoom.nth(1).innerText(), "1.25×");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+    }
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

@@ -221,8 +221,14 @@ document.addEventListener('DOMContentLoaded', function () {
         consent: $('rfqForm').elements.namedItem('consent').checked,
         website: $('rfqForm').elements.namedItem('website').value
       }, files, $('rfqForm'));
-      sessionStorage.setItem('rfqSubmit', JSON.stringify({ref: result.reference, stored: true, ts: Date.now()}));
-      if (window.BEHINTECK_RFQ) window.BEHINTECK_RFQ.clear();
+      try { window.BEHINTECK_RFQ?.clear(); } catch {}
+      try {
+        sessionStorage.setItem('rfqSubmit', JSON.stringify({ref: result.reference, stored: true, ts: Date.now()}));
+      } catch {
+        button.hidden = $('btnBack').hidden = true;
+        window.BEHINTECH_API.status(step2, (window.BEHINTECK_I18N.lang() === 'fa' ? 'ثبت شد. شماره پیگیری را نگه دارید ' : 'Saved. Keep this reference ') + result.reference, false);
+        return;
+      }
       location.href = 'thank-you.html?ref=' + encodeURIComponent(result.reference);
     } catch(error) { window.BEHINTECH_API.status(step2, error.message, true); }
     finally { button.disabled = false; }

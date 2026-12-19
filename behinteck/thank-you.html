@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n-title="tyTitle">استعلام دریافت شد | BEHINTECH</title>
+<title>وضعیت استعلام | BEHINTECH</title>
 <meta content="noindex" name="robots"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -18,13 +18,13 @@
 <main>
 <section class="page-head" style="text-align:center;">
 <div class="wrap" style="max-width:640px;">
-<span class="eyebrow">Request Submitted</span>
-<div aria-hidden="true" class="ty-icon">
+<span class="eyebrow">RFQ</span>
+<div aria-hidden="true" class="ty-icon" hidden>
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
 </div>
-<h1 class="mt-3" data-i18n="tyHead">استعلام شما دریافت شد!</h1>
-<p class="lead mt-2" data-i18n="tyLead">از ارسال استعلام شما متشکریم. کارشناسان ما ظرف ۲۴ ساعت کاری با شما تماس خواهند گرفت.</p>
-<div class="ty-ref card p-4 mt-4" data-aos="fade-up">
+<h1 class="mt-3">وضعیت استعلام</h1>
+<p class="lead mt-2"></p>
+<div hidden class="ty-ref card p-4 mt-4" data-aos="fade-up">
 <span class="caption" data-i18n="tyRef">شماره پیگیری</span>
 <button class="ref-code" id="refCode" title="copy" type="button">RFQ-…</button>
 <p class="caption mt-2" data-i18n="tyCopy" id="tyCopyNote">برای کپی روی شماره کلیک کنید.</p>
@@ -46,12 +46,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var requested = new URLSearchParams(location.search).get('ref');
   var valid = receipt && receipt.stored === true && /^RFQ-[A-F0-9]{20}$/.test(receipt.ref) && (!requested || receipt.ref === requested);
   var fa = window.BEHINTECK_I18N.lang() === 'fa', button = document.getElementById('refCode');
-  document.querySelector('h1').removeAttribute('data-i18n');
-  document.querySelector('.lead').removeAttribute('data-i18n');
+  document.title = valid ? window.BEHINTECK_I18N.t('tyTitle') : (fa ? 'وضعیت استعلام' : 'Request status') + ' | BEHINTECH';
+  document.querySelector('.ty-icon').hidden = !valid;
+  document.querySelector('.ty-ref').hidden = !valid;
+  document.querySelector('h1').textContent = window.BEHINTECK_I18N.t('tyHead');
   if (!valid) {
     document.querySelector('h1').textContent = fa ? 'استعلام ثبت‌شده‌ای در این مرورگر پیدا نشد.' : 'No saved submission receipt in this browser.';
     document.querySelector('.lead').textContent = fa ? 'برای ثبت استعلام، فرم را ارسال کنید.' : 'Submit the request form to receive a reference.';
-    document.querySelector('.ty-ref').hidden = true; return;
+    return;
   }
   document.querySelector('.lead').textContent = fa ? 'درخواست در سرور ذخیره شد؛ شماره پیگیری را نگه دارید. ایمیل خودکار ارسال نمی‌شود.' : 'Your request was stored. Keep this reference. No automatic email is sent.';
   button.textContent = receipt.ref;

@@ -5,7 +5,8 @@
   "use strict";
 
   var D = window.BEHINTECK;
-  var lang = localStorage.getItem("bh-lang") || "fa";
+  var lang = "fa";
+  try { if (localStorage.getItem("bh-lang") === "en") lang = "en"; } catch {}
 
   /* ---------- i18n dictionaries ---------- */
   var T = {
@@ -1321,7 +1322,8 @@
     var toggle = document.getElementById("langToggle");
     if (toggle) toggle.addEventListener("click", function () {
       lang = lang === "fa" ? "en" : "fa";
-      localStorage.setItem("bh-lang", lang);
+      try { localStorage.setItem("bh-lang", lang); }
+      catch { applyLang(); return; }
       applyLang();
       location.reload();
     });
@@ -1487,7 +1489,7 @@
 
   /* ---------- RFQ draft (localStorage) ---------- */
   var DRAFT_KEY = "bh-rfq-draft";
-  function getDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY)) || []; } catch (e) { return []; } }
+  function getDraft() { try { var items = JSON.parse(localStorage.getItem(DRAFT_KEY)); return Array.isArray(items) ? items.filter(it => it && typeof it === "object") : []; } catch (e) { return []; } }
   function setDraft(items) { localStorage.setItem(DRAFT_KEY, JSON.stringify(items)); }
   window.BEHINTECK_RFQ = {
     add: function (item) {

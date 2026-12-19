@@ -162,7 +162,7 @@
         "</a>"
       );
     }
-    var home = document.querySelector("body > .hero");
+    var home = document.querySelector("body > .ti-stage, body > .hero");
     if (home) {
       var forms = document.createElement("section");
       forms.className = "section white supply-feature";
@@ -174,7 +174,7 @@
         "</p>" +
         formLinks() +
         "</div>";
-      home.after(forms);
+      (document.getElementById("applications") || home).after(forms);
     }
     document
       .querySelectorAll(".supply-feature .supply-links:not(.family-links)")
