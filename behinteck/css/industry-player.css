@@ -40,3 +40,18 @@ html:has(#industry-player[open]){overflow:hidden}
  .ip-copy{gap:10px;font-size:15px}
  #industry-player p{min-height:0}
 }
+.ip-zoom{
+  position:absolute;top:12px;right:12px;display:flex;align-items:center;
+  border:1px solid #ffffff42;border-radius:30px;background:#071527cf;
+  overflow:hidden;backdrop-filter:blur(8px)
+}
+#industry-player .ip-zoom button{
+  background:transparent;border:none;font:500 19px/36px Arial,sans-serif;
+  min-width:36px;padding:0 6px;outline-offset:-3px
+}
+#industry-player .ip-zoom button:nth-child(2){font:13px/36px monospace;min-width:50px}
+#industry-player .ip-zoom button:disabled{opacity:.42;cursor:default}
+#industry-player .ip-zoom button:enabled:hover{background:#ffffff2b}
+.ip-scene img{cursor:default}
+#industry-player[data-industry="0"] .ip-scene{background:radial-gradient(ellipse at 55% 32%,#5f4550,#171428 80%)}
+#industry-player[data-industry="1"] .ip-scene{background:radial-gradient(ellipse at 46% 37%,#3f6981,#061827 76%)}

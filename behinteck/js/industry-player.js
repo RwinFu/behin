@@ -32,7 +32,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="ip-top"><h2 id="ip-name"></h2><button aria-label="${t('بستن','Close')}">✕</button></div>
     <div class="ip-layout">
       <div>
-        <div class="ip-scene"><canvas></canvas><span></span></div>
+        <div class="ip-scene"><canvas></canvas><span></span>
+          <div class="ip-zoom" dir="ltr">
+            <button type="button" aria-label="${t('کوچک‌نمایی','Zoom out')}">−</button>
+            <button type="button" aria-label="${t('بازنشانی زاویه و اندازه','Reset view')}">1×</button>
+            <button type="button" aria-label="${t('بزرگ‌نمایی','Zoom in')}">+</button>
+          </div></div>
         <div class="ip-controls"><button></button>
           <input type="range" min="0" max="1000" value="0" aria-label="${t('زمان نمایش','Timeline')}"/>
           <output></output>
@@ -47,9 +52,27 @@ document.addEventListener('DOMContentLoaded',()=>{
   const still=document.createElement('img');
   let draw,loading,scene,p=0,yaw=0,tilt=0,drag,frame,last,playing=false,step=-1;
   const duration=12000;
+  let zoom=1;
+  const [out,reset,into]=dialog.querySelectorAll('.ip-zoom button');
+  function changeZoom(value){
+    zoom=Math.max(1,Math.min(2,value));
+    out.disabled=zoom===1;
+    into.disabled=zoom===2;
+    reset.textContent=zoom+'×';
+    still.style.transform='scale('+zoom+')';
+    paint();
+  }
+  out.onclick=()=>changeZoom(zoom-.25);
+  into.onclick=()=>changeZoom(zoom+.25);
+  reset.onclick=()=>{yaw=tilt=0;changeZoom(1)};
+  canvas.addEventListener('wheel',e=>{
+    if(!e.deltaY||e.ctrlKey) return;
+    e.preventDefault();
+    changeZoom(zoom-.25*Math.sign(e.deltaY));
+  },{passive:false});
   function paint(){
     if(!dialog.open || !draw) return;
-    draw(scene[0],p,yaw,tilt);
+    draw(scene[0],p,yaw,tilt,zoom);
     const current=p>=scene[2][2][0]?2:p>=scene[2][1][0]?1:0;
     if(step!==current){
       step=current;
@@ -83,7 +106,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     get('.ip-scene span').textContent=t('نمای مرحله‌ای','Step view');
     draw=(id,progress)=>{
       const n=Math.round(progress*12);
-      const path='images/assembly/'+id+'-'+n+'.webp';
+      const path='images/assembly/'+id+'-'+n+'.webp?v=2';
       if(still.getAttribute('src')!==path) still.src=path;
       still.alt=scene[1];
     };
@@ -92,7 +115,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
     if(!context) return fallback();
     try{
-      const {createViewer}=await import('./assemblies.js');
+      get('.ip-scene span').textContent=t('در حال آماده‌سازی مدل…','Preparing model…');
+      const {createViewer}=await import('./assemblies.js?v=2');
       draw=createViewer(canvas,context);
       get('.ip-scene span').textContent=t('برای چرخاندن مدل بکشید','Drag to rotate');
     }catch{fallback()}
@@ -105,7 +129,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   canvas.onlostpointercapture=()=>drag=null;
   canvas.onpointermove=e=>{
     if(!drag) return;
-    const limit=scene[0]===0 ? .52 : 1.55;
+    const limit=[.52,1.55,.76,.62][scene[0]];
     yaw=Math.max(-limit,Math.min(limit,drag[2]+(drag[0]-e.clientX)*.009));
     tilt=Math.max(-.34,Math.min(.34,drag[3]+(e.clientY-drag[1])*.006));
     paint();
@@ -145,6 +169,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         return btn;
       }));
       get('p').textContent=item[2][0][2];
+      changeZoom(1);
+      dialog.dataset.industry=String(item[0]);
       dialog.showModal();
       loading??=init();
       await loading;

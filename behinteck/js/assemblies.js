@@ -8,6 +8,7 @@ function ease(p,a,b){
 function mesh(parent,geometry,material,x=0,y=0,z=0){
   const m=new T.Mesh(geometry,material);
   m.position.set(x,y,z);
+  m.castShadow=m.receiveShadow=!material.isMeshBasicMaterial;
   parent.add(m);
   return m;
 }
@@ -46,44 +47,73 @@ function thread(parent,mat,base,pitch,turns,radius,height){
   mesh(parent,geo,mat);
 }
 
-function boneMaterial(){
+// Layered spatial noise for trabecular bone, enamel and brushed titanium.
+function grain(kind){
   const c=document.createElement('canvas');
-  c.width=1024;c.height=512;
-  const ctx=c.getContext('2d');
-  ctx.fillStyle='#ffdeae';ctx.fillRect(0,0,1024,512);
-  let seed=365;
+  c.width=768;c.height=384;
+  const ctx=c.getContext('2d'), pixels=ctx.createImageData(c.width,c.height);
+  let seed=4067;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
-  for(let i=0;i<6200;i++){
-    const x=rand()*1024,y=rand()*512,r=rand()*7+1;
-    const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
-    gradient.addColorStop(0,'#975339');
-    gradient.addColorStop(.64,'#c38b63');
-    gradient.addColorStop(1,'#ffedcb');
-    ctx.fillStyle=gradient;
-    ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  const field=Float32Array.from({length:65536},rand);
+  function noise(x,y){
+    const u=Math.floor(x),v=Math.floor(y);
+    const fx=ease(x-u,0,1),fy=ease(y-v,0,1);
+    const at=(i,j)=>field[((u+i)&255)+256*((v+j)&255)];
+    return (at(0,0)*(1-fx)+at(1,0)*fx)*(1-fy)+(at(0,1)*(1-fx)+at(1,1)*fx)*fy;
   }
+  for(let y=0;y<c.height;y++){
+    const line=rand();
+    for(let x=0;x<c.width;x++){
+      const n=rand()-.5;
+      let rgb;
+      if(kind==='bone'){
+        const u=x/9+noise(x/14,y/16),v=y/12+noise(y/12,x/13);
+        const f=.5*noise(u,v)+.3*noise(u*2,v*2)+.2*noise(u*4,v*4)+n*.06;
+        const t=ease(f,.23,.62), grain=n*18;
+        rgb=[156+t*95+grain,94+t*130+grain,64+t*124+grain];
+      }else if(kind==='gum'){
+        const m=noise(x/24,y/39)*32+n*12;
+        rgb=[191+m,76+m,91+m];
+      }else{
+        const v=210+line*28+n*24;
+        rgb=[v,v,v];
+      }
+      const offset=(y*c.width+x)*4;
+      pixels.data[offset]=rgb[0];
+      pixels.data[offset+1]=rgb[1];
+      pixels.data[offset+2]=rgb[2];
+      pixels.data[offset+3]=255;
+    }
+  }
+  ctx.putImageData(pixels,0,0);
   const map=new T.CanvasTexture(c);
   map.colorSpace=T.SRGBColorSpace;
   map.wrapS=map.wrapT=T.RepeatWrapping;
-  map.repeat.set(.11,.22);
-  return new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.075,roughness:.85});
+  return map;
 }
 
 function dental(root,ti,dark){
-  const enamel=surface(0xfff6df,.23), gum=surface(0xdd7280,.43), bone=boneMaterial();
-  // Rounded premolar contours with cusps and a recessed occlusal groove.
-  function tooth(parent){
-    const m=turned(parent,enamel,[[0,.46],[.42,.46],[.52,.52],[.55,.65],[.66,.86],[.74,1.21],[.75,1.44],[.71,1.59],[.62,1.7],[.49,1.75],[.37,1.74],[.25,1.69],[.12,1.62],[0,1.6]]);
-    const pos=m.geometry.attributes.position;
+  const pores=grain('bone'), tissue=grain('gum');
+  pores.repeat.set(.176,.43);
+  const bone=new T.MeshStandardMaterial({map:pores,bumpMap:pores,bumpScale:.042,roughness:.88});
+  const gum=new T.MeshPhysicalMaterial({map:tissue,bumpMap:tissue,bumpScale:.012,roughness:.42,clearcoat:.17,clearcoatRoughness:.35});
+  const enamel=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.31,clearcoat:.38,clearcoatRoughness:.22});
+  function tooth(parent,variation=0){
+    const profile=new T.SplineCurve([[0,.39],[.37,.41],[.51,.56],[.58,.78],[.72,1.18],[.743,1.44],[.64,1.67],[.49,1.73],[.27,1.67],[0,1.55]].map(a=>new T.Vector2(...a)));
+    const geo=new T.LatheGeometry(profile.getPoints(48),72);
+    const pos=geo.attributes.position,colors=[];
     for(let i=0;i<pos.count;i++){
       const x=pos.getX(i),z=pos.getZ(i),y=pos.getY(i);
       const a=Math.atan2(z,x);
-      const f=1-.065*Math.cos(4*a)*ease(y,.5,1.4);
-      const cusp=.105*Math.cos(4*a+.6)*ease(y,1.4,1.7)*ease(Math.hypot(x,z),0,.41);
-      pos.setXYZ(i,x*f,y+cusp,z*f*.95);
+      const f=1+(.026*Math.sin(3*a+variation)-.078*Math.cos(4*a))*ease(y,.5,1.4);
+      const cusp=.093*Math.cos(4*a+.6+variation*.3)*ease(y,1.3,1.7)*ease(Math.hypot(x,z),0,.41);
+      pos.setXYZ(i,x*f+.04*Math.sin(y*3+variation),y+cusp,z*f*.97);
+      const color=new T.Color(0xc69e77).lerp(new T.Color(0xfff9ed),ease(y,.32,1.47));
+      colors.push(color.r,color.g,color.b);
     }
-    m.geometry.computeVertexNormals();
-    return m;
+    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    geo.computeVertexNormals();
+    return mesh(parent,geo,enamel);
   }
   // Sectioned jaw with a prepared central socket.
   const shape=new T.Shape();
@@ -96,19 +126,37 @@ function dental(root,ti,dark){
   for(const sign of [-1,1]){
     const side=group(root);
     side.scale.x=sign;
-    const tissue=new T.Shape();
-    tissue.moveTo(.45,.04);tissue.lineTo(5,.04);tissue.lineTo(5,.62);
-    for(let i=3;i>0;i--){
-      const center=i*1.59;
-      tissue.quadraticCurveTo(center,.33,center-.79,.68);
+    // Sculpt a continuous scalloped gingival margin around the neck of each tooth.
+    const soft=new T.PlaneGeometry(1,1,160,52);
+    const pos=soft.attributes.position;
+    for(let j=0;j<pos.count;j++){
+      const v=pos.getY(j)+.5;
+      const x=.385+4.62*(pos.getX(j)+.5);
+      const arch=Math.cos(x*tau/1.59);
+      const lip=.85-.115*arch+.035*Math.sin(x*5);
+      const z=.44+.19*arch+.09*Math.sin(v*pi)-.012*x*x;
+      pos.setXYZ(j,x,-.095+lip*v+.055*Math.sin(x*6),z-.18*ease(v,.77,1)-.32*(1-ease(x,.385,.74)));
     }
-    tissue.quadraticCurveTo(.38,.57,.45,.04);
-    mesh(side,new T.ExtrudeGeometry(tissue,{depth:1.62,bevelSize:.08,bevelThickness:.12,bevelSegments:6}),gum,0,0,-1.55);
+    soft.computeVertexNormals();
+    gum.side=T.DoubleSide;
+    mesh(side,soft,gum);
+    const bed=mesh(side,new T.BoxGeometry(4.62,.55,1.38),gum,2.71,.19,-.84);
+    bed.rotation.y=.035;
     for(let i=1;i<=3;i++){
-      const neighbor=group(side,1.59*i,0,-.06*i*i);
-      neighbor.rotation.z=-.035*i;
-      tooth(neighbor);
-      turned(neighbor,surface(0xf5dfb9,.54),[[0,-2.4],[.15,-2.3],[.29,-1.5],[.42,-.45],[.49,.51],[0,.51]]);
+      const neighbor=group(side,1.59*i,0,-.055*i*i);
+      neighbor.rotation.z=-.048*i;
+      const crown=tooth(neighbor,i*sign);
+      crown.scale.y=1+.034*Math.sin(i*sign*2);
+      crown.rotation.y=.09*i*sign;
+      const profile=new T.SplineCurve([[0,-2.36],[.12,-2.29],[.29,-1.47],[.42,-.45],[.5,.51],[0,.51]].map(a=>new T.Vector2(...a)));
+      const rootGeo=new T.LatheGeometry(profile.getPoints(32),48);
+      const rp=rootGeo.attributes.position;
+      for(let j=0;j<rp.count;j++){
+        const d=Math.max(0,-rp.getY(j));
+        rp.setX(j,rp.getX(j)+.049*d*d);
+      }
+      rootGeo.computeVertexNormals();
+      mesh(neighbor,rootGeo,surface(0xe9cc9e,.56));
     }
   }
   const screw=group(root);
@@ -127,13 +175,14 @@ function dental(root,ti,dark){
     crown.position.y=3.5*(1-cap);
     post.visible=p>.48;crown.visible=p>.7;
     const close=ease(p,.03,.35), rise=ease(p,.43,.65), end=ease(p,.82,1);
-    return [6.9-2.65*close+.8*rise+.55*end,1.06-2.08*close+1.79*rise-.99*end,.16-.13*close+.12*rise,-.22+.33*seat-.22*end];
+    return [6.65-2.16*close+.95*rise-.39*end,1.06-2.08*close+1.79*rise-.99*end,.16-.13*close+.12*rise,-.29+.47*seat-.39*end];
   };
 }
 
 function exchanger(root,ti,dark){
   const tubes=group(root), flow=group(root);
-  const cyan=new T.MeshBasicMaterial({color:0x52eaff});
+  const cyan=new T.MeshBasicMaterial({color:0x8beafa,transparent:true,opacity:.63,depthWrite:false});
+  const water=new T.MeshPhysicalMaterial({color:0x0998bf,roughness:.16,metalness:.2,transparent:true,opacity:.38,depthWrite:false});
   const pipe=new T.LatheGeometry([[.284,-2.45],[.33,-2.45],[.33,2.45],[.284,2.45],[.284,-2.45]].map(a=>new T.Vector2(...a)),48);
   const centers=[];
   for(let row=-2;row<=2;row++){
@@ -157,18 +206,38 @@ function exchanger(root,ti,dark){
     mesh(root,sheet,dark,0,0,z);
     mesh(root,new T.TorusGeometry(2.16,.038,12,96),ti,0,0,z+.18);
   }
-  const bead=new T.SphereGeometry(.041,8,6);
+  // Raised flange lips, retaining bolts and a cutaway shell.
+  for(const z of [-2.32,2.15]){
+    const flange=turned(root,ti,[[2.2,-.12],[2.5,-.12],[2.54,-.08],[2.54,.18],[2.5,.22],[2.2,.22],[2.2,-.12]]);
+    flange.rotation.x=pi/2;
+    flange.position.z=z;
+    for(let i=0;i<20;i++){
+      const a=i*tau/20;
+      const bolt=mesh(root,new T.CylinderGeometry(.098,.098,.43,6),dark,2.37*Math.cos(a),2.37*Math.sin(a),z+.06);
+      bolt.rotation.x=pi/2;
+    }
+  }
+  const casing=mesh(root,new T.CylinderGeometry(2.22,2.22,4.35,80,1,true,pi*.55,pi*1.1),ti);
+  casing.rotation.x=pi/2;
+  for(const z of [-1.6,1.6]){
+    mesh(root,new T.TorusGeometry(2.225,.044,10,80,pi*1.1),dark,0,0,z).rotation.z=pi*.95;
+  }
+  const fluid=group(root);
+  for(const [x,y] of centers){
+    mesh(fluid,new T.CylinderGeometry(.28,.28,4.89,32),water,x,y).rotation.x=pi/2;
+  }
+  const bead=new T.SphereGeometry(.018,8,6);
   for(const [x,y] of centers){
     for(let i=0;i<10;i++){
       const particle=mesh(flow,bead,cyan,x+.16*Math.cos(i*4),y+.16*Math.sin(i*4));
-      particle.scale.z=3;
+      particle.scale.z=6+i%4;
     }
   }
   return p=>{
     tubes.position.z=3.55*(1-ease(p,0,.42));
-    flow.visible=p>.42;
-    flow.children.forEach((b,i)=>b.position.z=3.6-((i%10)*.72+(p-.42)*28)%7.2);
-    return [8.9-3.1*ease(p,0,.5)-2*ease(p,.64,1),0,.19-.12*p,1.05-.85*ease(p,.2,.79)+.23*ease(p,.8,1)];
+    fluid.visible=flow.visible=p>.42;
+    flow.children.forEach((b,i)=>b.position.z=2.62-((i%10)*.53+i*.036+(p-.42)*(16+i%5))%5.24);
+    return [9.1-2.67*ease(p,0,.5)-3.36*ease(p,.64,1),0,.19-.12*p,1.05-.85*ease(p,.2,.79)+.23*ease(p,.8,1)];
   };
 }
 
@@ -182,12 +251,46 @@ function lathe(root,ti,dark){
     jaw.rotation.y=i*tau/3;
     mesh(jaw,new T.BoxGeometry(.52,.65,.59),dark,0,-1.89,1.16);
   }
+  const recess=surface(0x121921,.67,.24);
+  for(const radius of [1.01,1.12,1.23,1.34,1.45]){
+    mesh(chuck,new T.TorusGeometry(radius,.012,8,80),recess,0,-2.16).rotation.x=pi/2;
+  }
+  for(let i=0;i<6;i++){
+    const a=pi/6+i*pi/3;
+    const mount=group(chuck,1.31*Math.sin(a),-2.14,1.31*Math.cos(a));
+    cylinder(mount,recess,.119,.047,0);
+    cylinder(mount,ti,.092,.05,.024,6);
+    cylinder(mount,recess,.053,.012,.05,6);
+  }
+  for(let i=0;i<3;i++){
+    const guide=group(chuck);
+    guide.rotation.y=i*tau/3;
+    for(let j=0;j<6;j++){
+      mesh(guide,new T.BoxGeometry(.535,.052,.11),ti,0,-2.095+j*.092,1.436);
+    }
+    const fastener=cylinder(guide,recess,.112,.035,-1.55,6);
+    fastener.position.z=1.19;
+  }
+  // Stationary machine ways and ribbed rear enclosure.
+  mesh(root,new T.BoxGeometry(15,9,.24),dark,0,0,-3.6);
+  for(let i=-16;i<=16;i++) mesh(root,new T.BoxGeometry(.29,8,.16),dark,i*.38,0,-3.47);
+  for(const z of [-1.35,1.52]){
+    mesh(root,new T.BoxGeometry(13,.55,.88),dark,0,-2.2,z);
+    mesh(root,new T.BoxGeometry(13,.08,.72),ti,0,-1.91,z);
+  }
   const blank=cylinder(chuck,ti,.865,1,0);
   const shaft=cylinder(chuck,ti,.51,1,0);
   const tool=group(root);
   mesh(tool,new T.BoxGeometry(.48,.48,1.6),dark,.12,0,.95);
   mesh(tool,new T.CylinderGeometry(.31,.31,.095,3),surface(0xffbf55,.24,.52),0,.24,.06).rotation.y=pi;
-  const chip=mesh(tool,new T.TorusKnotGeometry(.12,.023,72,8,2,3),ti,0,.43,-.1);
+  mesh(tool,new T.BoxGeometry(.95,.92,1.15),dark,.1,-.12,1.88);
+  mesh(tool,new T.BoxGeometry(1.2,1.18,1.38),ti,.1,-.83,1.94);
+  for(const z of [.48,.93,1.62,2.14]){
+    mesh(tool,new T.CylinderGeometry(.102,.102,.1,6),ti,.1,z>1.3 ? .39 : .28,z);
+  }
+  mesh(tool,new T.CylinderGeometry(.069,.069,.032,6),recess,0,.29,.06);
+  const coil=Array.from({length:64},(_,i)=>new T.Vector3(.088*Math.sin(i*.39),i*.008,.09*Math.cos(i*.39)+i*i*.00007));
+  const chip=mesh(tool,new T.TubeGeometry(new T.CatmullRomCurve3(coil),80,.018,6,false),ti,0,.26,-.12);
   return p=>{
     const cut=ease(p,.23,.79), release=ease(p,.8,.99);
     const x=2.38-cut*2.88;
@@ -198,14 +301,33 @@ function lathe(root,ti,dark){
     chuck.rotation.y=44*ease(p,.02,.94);
     tool.position.set(x,0,1.63-.85*ease(p,0,.23)+1.5*release);
     chip.visible=cut>0 && cut<1;
-    chip.rotation.x=p*85;
+    chip.rotation.y=.24*Math.sin(p*120);
+    chip.scale.y=.74+.25*Math.sin(p*71);
     return [5.4-1.6*ease(p,0,.4)+.95*release,0,.55,-.56-.21*cut+.35*release];
   };
 }
 
 function facade(root,ti,dark){
-  const panels=[], glass=surface(0x235679,.19,.3);
-  const gold=ti.clone();gold.color.setHex(0xc5ac85);
+  const panels=[], glass=surface(0x5781a4,.095,.64);
+  glass.envMap=ti.envMap;
+  const trim=surface(0x172334,.44,.54);
+  mesh(root,new T.BoxGeometry(40,.12,38),surface(0xa6a7a5,.84),0,-2.73,0);
+  mesh(root,new T.BoxGeometry(6.89,.12,2.32),ti,0,2.66,-.91);
+  for(let i=-2;i<=2;i++){
+    mesh(root,new T.BoxGeometry(.05,5.25,.04),trim,i*1.28-.62,0,-.013);
+  }
+  for(const sign of [-1,1]){
+    for(let j=-2;j<=2;j++){
+      for(let k=0;k<2;k++){
+        mesh(root,new T.BoxGeometry(.09,.97,1.01),j===-1?glass:ti,sign*3.35,j*1.02,-.5-k*1.05);
+      }
+    }
+  }
+  for(let i=-5;i<=5;i++){
+    const h=4+2*Math.cos(i*13.9);
+    mesh(root,new T.BoxGeometry(3.12,h,4),surface(0xaab9c5,.72),i*3.55,h/2-2.72,-12);
+  }
+  const gold=ti.clone();gold.color.setHex(0xc8b79c);
   mesh(root,new T.BoxGeometry(6.7,5.25,1.8),dark,0,0,-1.19);
   for(let i=-2;i<=2;i++){
     const x=i*1.28;
@@ -214,6 +336,9 @@ function facade(root,ti,dark){
       const y=j*1.02;
       if(j===-1 || (j===1 && i<0)){
         mesh(root,new T.BoxGeometry(1.22,.96,.08),glass,x,y,-.09);
+        mesh(root,new T.BoxGeometry(.035,.98,.11),trim,x,y,-.02);
+        mesh(root,new T.BoxGeometry(1.26,.04,.2),ti,x,y-.48,.012);
+        mesh(root,new T.BoxGeometry(1.26,.04,.1),trim,x,y+.24,.01);
         continue;
       }
       const panel=group(root,x,y);
@@ -232,6 +357,7 @@ function facade(root,ti,dark){
       const t=ease(p,start,start+.35);
       panel.position.z=.11+2.42*(1-t);
       panel.rotation.y=(1-t)*.38;
+      panel.rotation.x=.014*Math.sin(i*17);
     });
     return [8.4-3.4*ease(p,.06,.47)+2.6*ease(p,.71,1),0,-.18,.88-.63*ease(p,.2,1)];
   };
@@ -240,42 +366,70 @@ function facade(root,ti,dark){
 export function createViewer(canvas,context){
   const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.1,80);
-  scene.add(new T.HemisphereLight(0xfffaff,0x8294ba,1.58));
-  for(const [x,y,z,power,color] of [[4,7,5,2.1,0xfff3e5],[-5,2,3,1.1,0xc3e6ff],[-1,4,-4,3,0xa9dfff]]){
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  scene.add(new T.HemisphereLight(0xfffaff,0x948677,.98));
+  for(const [x,y,z,power,color] of [[4,7,5,2.15,0xfff3e5],[-5,2,3,.54,0xc3e6ff],[-1,4,-4,1.7,0xa9dfff]]){
     const light=new T.DirectionalLight(color,power);
     light.position.set(x,y,z);
+    if(x===4){
+      light.castShadow=true;
+      light.shadow.mapSize.set(1024,1024);
+      Object.assign(light.shadow.camera,{left:-5,right:5,bottom:-5,top:5,near:.3,far:23});
+      light.shadow.normalBias=.012;
+      light.shadow.bias=-.00015;
+    }
     scene.add(light);
   }
   // Long softboxes give the machined surfaces moving highlights.
   const studio=document.createElement('canvas');
   studio.width=512;studio.height=256;
   const ctx=studio.getContext('2d');
-  ctx.fillStyle='#19273c';ctx.fillRect(0,0,512,256);
+  const sky=ctx.createLinearGradient(0,0,0,256);
+  for(const [p,color] of [[0,'#506883'],[.32,'#c7daef'],[.48,'#ffffff'],[.51,'#19212b'],[.63,'#070e1c'],[1,'#84909e']]) sky.addColorStop(p,color);
+  ctx.fillStyle=sky;ctx.fillRect(0,0,512,256);
   for(const x of [18,116,194,336,451]){
-    ctx.fillStyle='#f1f8ff';ctx.fillRect(x,26,34,168);
+    ctx.fillStyle='#0f1721';ctx.fillRect(x-14,84,22,82);
+    ctx.fillStyle='#ffffff';ctx.fillRect(x,42,18,126);
     ctx.fillStyle='#8cabc9';ctx.fillRect(x+38,18,8,186);
   }
   const env=new T.CanvasTexture(studio);
   env.mapping=T.EquirectangularReflectionMapping;
-  const ti=surface(0xd3dfed,.235,.83), dark=surface(0x405372,.36,.64);
+  const ti=surface(0xe0e0df,.26,.88), dark=surface(0x405372,.36,.64);
   ti.envMap=dark.envMap=env;
+  const brush=grain('metal');
+  brush.repeat.set(2,2);
+  ti.map=brush;ti.bumpMap=brush;ti.bumpScale=.003;
+  const skyCanvas=document.createElement('canvas');
+  skyCanvas.width=4;skyCanvas.height=256;
+  const skyCtx=skyCanvas.getContext('2d');
+  const daylight=skyCtx.createLinearGradient(0,0,0,256);
+  daylight.addColorStop(0,'#548fc8');daylight.addColorStop(.8,'#e5f1fb');
+  skyCtx.fillStyle=daylight;skyCtx.fillRect(0,0,4,256);
+  const backdrop=new T.CanvasTexture(skyCanvas);
+  backdrop.colorSpace=T.SRGBColorSpace;
   const models=[];
-  return (index,p,angle,tilt)=>{
+  return (index,p,angle,tilt,zoom=1)=>{
     if(!models[index]){
       const root=group(scene);
       models[index]={root,pose:[dental,exchanger,lathe,facade][index](root,ti,dark)};
     }
+    scene.background=index===3?backdrop:null;
     models.forEach(({root},i)=>root.visible=i===index);
     const [height,y,pitch,yaw]=models[index].pose(p);
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h) return;
     const ratio=Math.min(devicePixelRatio,1.6,1280/w);
     if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)) renderer.setSize(w*ratio,h*ratio,false);
+    camera.zoom=zoom;
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
     const r=height*Math.max(1,1.32/camera.aspect)/(2*Math.tan(camera.fov*pi/360));
     camera.position.setFromSphericalCoords(r,pi/2-pitch-tilt,yaw+angle);
     camera.position.y+=y;
+    // Keep the architectural camera above the pavement and outside the lathe housing.
+    if(index===3) camera.position.y=Math.max(-2.28,camera.position.y);
+    if(index===2) camera.position.z=Math.max(2.6,camera.position.z);
     camera.lookAt(0,y,0);
     renderer.render(scene,camera);
   };
