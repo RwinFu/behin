@@ -101,13 +101,16 @@ document.addEventListener('DOMContentLoaded',()=>{
       frame=requestAnimationFrame(tick);
     }
   }
+  function frameURL(id,n){
+    return 'images/assembly/'+id+'-'+n+'.webp?v='+(id===2?'lathe5':'2');
+  }
   function fallback(){
     useFrames=true;
     canvas.replaceWith(still);
     get('.ip-scene span').textContent=t('نمای مرحله‌ای','Step view');
     draw=(id,progress)=>{
       const n=Math.round(progress*12);
-      const path='images/assembly/'+id+'-'+n+'.webp?v=2';
+      const path=frameURL(id,n);
       if(still.getAttribute('src')!==path) still.src=path;
       still.alt=scene[1];
     };
@@ -117,7 +120,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!context) return fallback();
     try{
       get('.ip-scene span').textContent=t('در حال آماده‌سازی مدل…','Preparing model…');
-      const {createViewer}=await import('./assemblies.js?v=inline4');
+      const {createViewer}=await import('./assemblies.js?v=lathe5');
       draw=createViewer(canvas,context);
       get('.ip-scene span').textContent=t('برای چرخاندن مدل بکشید','Drag to rotate');
     }catch{fallback()}
@@ -171,7 +174,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(useFrames){
         const n=Math.round(progress*12);
         const img=entry.frames[n]??=new Image();
-        if(!img.src) img.src='images/assembly/'+id+'-'+n+'.webp?v=2';
+        if(!img.src) img.src=frameURL(id,n);
         if(!img.complete || !img.naturalWidth) continue;
         ctx.clearRect(0,0,400,300);
         ctx.drawImage(img,-55,0,510,300);

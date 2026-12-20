@@ -241,9 +241,13 @@ function exchanger(root,ti,dark){
   };
 }
 
-function lathe(root,ti,dark){
-  const chuck=group(root);
-  chuck.rotation.z=-pi/2;
+export function lathe(root,ti,dark){
+  // Align the spindle once. Only the child spins about its own longitudinal axis.
+  const spindle=group(root);
+  spindle.rotation.z=-pi/2;
+  const chuck=group(spindle);
+  chuck.name='chuck';
+  cylinder(spindle,dark,1.26,2,-4.23);
   cylinder(chuck,dark,1.63,.93,-2.76);
   cylinder(chuck,ti,1.51,.13,-2.23);
   for(let i=0;i<3;i++){
@@ -278,32 +282,58 @@ function lathe(root,ti,dark){
     mesh(root,new T.BoxGeometry(13,.55,.88),dark,0,-2.2,z);
     mesh(root,new T.BoxGeometry(13,.08,.72),ti,0,-1.91,z);
   }
-  const blank=cylinder(chuck,ti,.865,1,0);
-  const shaft=cylinder(chuck,ti,.51,1,0);
+  const stockStart=-2.17, end=2.38, shoulder=-.5, radius=.51;
+  const blank=cylinder(chuck,ti,.865,1,0,96);
+  const shaft=cylinder(chuck,ti,radius,1,0,96);
+  blank.name='stock';
+  shaft.name='turned';
+  const carriage=group(root);
+  mesh(carriage,new T.BoxGeometry(1.33,.36,5.25),dark,.22,-1.69,.75);
+  mesh(carriage,new T.BoxGeometry(1.08,.12,3.8),ti,.22,-1.45,1.48);
   const tool=group(root);
-  mesh(tool,new T.BoxGeometry(.48,.48,1.6),dark,.12,0,.95);
-  mesh(tool,new T.CylinderGeometry(.31,.31,.095,3),surface(0xffbf55,.24,.52),0,.24,.06).rotation.y=pi;
-  mesh(tool,new T.BoxGeometry(.95,.92,1.15),dark,.1,-.12,1.88);
-  mesh(tool,new T.BoxGeometry(1.2,1.18,1.38),ti,.1,-.83,1.94);
-  for(const z of [.48,.93,1.62,2.14]){
-    mesh(tool,new T.CylinderGeometry(.102,.102,.1,6),ti,.1,z>1.3 ? .39 : .28,z);
+  tool.name='tool';
+  // The left edge runs from the finished radius to the outside of the stock.
+  // Keep the entire holder behind that edge, with the cutting face at Y=0.
+  const outline=new T.Shape();
+  outline.moveTo(0,0);
+  outline.lineTo(.43,.34);
+  outline.lineTo(0,.46);
+  outline.closePath();
+  const insert=mesh(tool,new T.ExtrudeGeometry(outline,{depth:.085,bevelEnabled:false}),
+    surface(0xffbf55,.24,.52));
+  insert.rotation.x=pi/2;
+  mesh(tool,new T.BoxGeometry(.44,.42,1.67),dark,.235,-.295,1.01);
+  mesh(tool,new T.BoxGeometry(.92,.76,1.05),dark,.23,-.33,1.74);
+  mesh(tool,new T.BoxGeometry(1.12,.7,1.28),ti,.23,-1.04,1.76);
+  for(const z of [.65,1.04,1.52,1.96]){
+    mesh(tool,new T.CylinderGeometry(.09,.09,.1,6),ti,.23,z>1.3 ? .09 : -.044,z);
   }
-  mesh(tool,new T.CylinderGeometry(.069,.069,.032,6),recess,0,.29,.06);
-  const coil=Array.from({length:64},(_,i)=>new T.Vector3(.088*Math.sin(i*.39),i*.008,.09*Math.cos(i*.39)+i*i*.00007));
-  const chip=mesh(tool,new T.TubeGeometry(new T.CatmullRomCurve3(coil),80,.018,6,false),ti,0,.26,-.12);
+  mesh(tool,new T.CylinderGeometry(.055,.055,.018,6),recess,.14,.006,.27);
+  const coil=Array.from({length:64},(_,i)=>new T.Vector3(
+    .092*(1-Math.cos(i*.36)),i*.009,.09*Math.sin(i*.36)+i*i*.000085));
+  const chip=mesh(tool,new T.TubeGeometry(new T.CatmullRomCurve3(coil),80,.019,6,false),ti,.016,0,.175);
+  chip.name='chip';
   return p=>{
-    const cut=ease(p,.23,.79), release=ease(p,.8,.99);
-    const x=2.38-cut*2.88;
-    blank.scale.y=x+2.17;
-    blank.position.y=(x-2.17)/2;
-    shaft.scale.y=Math.max(.001,2.38-x);
-    shaft.position.y=(2.38+x)/2;
-    chuck.rotation.y=44*ease(p,.02,.94);
-    tool.position.set(x,0,1.63-.85*ease(p,0,.23)+1.5*release);
+    const cut=T.MathUtils.clamp((p-.23)/.56,0,1);
+    const x=T.MathUtils.lerp(end,shoulder,cut);
+    blank.scale.y=x-stockStart;
+    blank.position.y=(x+stockStart)/2;
+    shaft.visible=cut>0;
+    shaft.scale.y=shaft.visible ? end-x : 1;
+    shaft.position.y=(end+x)/2;
+    // Integrate a linear speed ramp, constant cutting speed and coast-down.
+    const ramp=.14, brake=Math.max(0,p-.86);
+    const travel=p<ramp ? p*p/(2*ramp) : p-ramp/2-brake*brake/(2*ramp);
+    chuck.rotation.y=tau*1.85*travel;
+    // Approach beyond the free end. Retract radially before returning along X.
+    const retract=ease(p,.79,.87);
+    const toolX=x+.33*(1-ease(p,.14,.23))+2.15*ease(p,.87,.995);
+    carriage.position.x=toolX;
+    tool.position.set(toolX,0,radius+.73*(1-ease(p,0,.14))+.73*retract);
     chip.visible=cut>0 && cut<1;
-    chip.rotation.y=.24*Math.sin(p*120);
-    chip.scale.y=.74+.25*Math.sin(p*71);
-    return [5.4-1.6*ease(p,0,.4)+.95*release,0,.55,-.56-.21*cut+.35*release];
+    chip.scale.y=(.84+.16*Math.sin(p*71))*ease(cut,0,.04)*(1-ease(cut,.96,1));
+    const close=ease(p,.05,.33)-ease(p,.78,.99);
+    return [5.65-1.68*close,0,.52+.16*close,.44-.2*close,close*(x-.35)];
   };
 }
 
@@ -416,7 +446,7 @@ export function createViewer(canvas,context){
     }
     scene.background=index===3?backdrop:null;
     models.forEach(({root},i)=>root.visible=i===index);
-    const [height,y,pitch,yaw]=models[index].pose(p);
+    const [height,y,pitch,yaw,targetX=0]=models[index].pose(p);
     const w=preview?400:canvas.clientWidth,h=preview?300:canvas.clientHeight;
     if(!w||!h) return;
     const ratio=preview?1:Math.min(devicePixelRatio,1.6,1280/w);
@@ -428,10 +458,11 @@ export function createViewer(canvas,context){
     const r=height*Math.max(1,1.32/camera.aspect)/(2*Math.tan(camera.fov*pi/360));
     camera.position.setFromSphericalCoords(r,pi/2-pitch-tilt,yaw+angle);
     camera.position.y+=y;
+    camera.position.x+=targetX;
     // Keep the architectural camera above the pavement and outside the lathe housing.
     if(index===3) camera.position.y=Math.max(-2.28,camera.position.y);
     if(index===2) camera.position.z=Math.max(2.6,camera.position.z);
-    camera.lookAt(0,y,0);
+    camera.lookAt(targetX,y,0);
     renderer.render(scene,camera);
   };
 }
