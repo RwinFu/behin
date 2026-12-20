@@ -138,7 +138,7 @@
               esc(f.image) +
               '" alt="" loading="lazy" decoding="async"><span>' +
               esc(fa ? f.fa : f.name) +
-              '<span aria-hidden="true">↗</span></span></a>'
+              '<span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></span></span></a>'
             );
           })
           .join("") +
@@ -165,6 +165,7 @@
     var home = document.querySelector("body > .ti-stage, body > .hero");
     if (home) {
       var forms = document.createElement("section");
+      forms.id = "supply-forms";
       forms.className = "section white supply-feature";
       forms.innerHTML =
         '<div class="wrap"><span class="eyebrow">SUPPLY FORMS</span><h2>' +
@@ -181,6 +182,35 @@
       .forEach(function (links) {
         links.outerHTML = formLinks();
       });
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const cards = document.querySelectorAll(".supply-feature .family-links a");
+    if (cards.length && "IntersectionObserver" in window) {
+      const visibility = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle("cards-visible", entry.isIntersecting));
+      }, { rootMargin: "-12% 0px -14%" });
+      document.querySelectorAll(".supply-feature .family-links").forEach(list => visibility.observe(list));
+      const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("arrived");
+          reveal.unobserve(entry.target);
+        }
+      }, { threshold: .12 });
+      cards.forEach((card, index) => {
+        card.style.setProperty("--order", index % 4);
+        card.dataset.number = String(index + 1).padStart(2, "0");
+        reveal.observe(card);
+        card.addEventListener("pointermove", e => {
+          if (motion.matches || e.pointerType !== "mouse") return;
+          const box = card.getBoundingClientRect();
+          const x = (e.clientX - box.left) / box.width;
+          const y = (e.clientY - box.top) / box.height;
+          card.style.setProperty("--pitch", (0.5 - y) * 11 + "deg");
+          card.style.setProperty("--yaw", (x - 0.5) * 13 + "deg");
+          card.style.setProperty("--glint", x * 100 + "%");
+        });
+      });
+    }
     var grid = document.getElementById("productGrid");
     if (grid) {
       function addButtons() {
