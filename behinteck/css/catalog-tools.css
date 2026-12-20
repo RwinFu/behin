@@ -1122,6 +1122,67 @@ body:has(.family-links.cards-visible) :is(.floating-calculator:not([open]),.back
   visibility: hidden;
 }
 .supply-feature .family-links a { scroll-margin-block: 100px 120px; }
+.supply-feature { overflow: clip; }
+.supply-feature .family-links.orbit {
+  display: grid;
+  grid-template-columns: 100%;
+  place-items: center;
+  isolation: isolate;
+  margin: 34px 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.supply-feature .family-links.orbit a {
+  grid-area: 1 / 1;
+  width: clamp(265px,33%,420px);
+  --shift: 171%;
+  --depth: .56;
+  --angle: 42deg;
+  transform: translateX(calc(var(--side)*var(--shift))) perspective(950px)
+    rotateY(calc(var(--side)*var(--angle)*-1)) scale(var(--depth));
+  opacity: 0;
+  z-index: 0;
+  transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .5s, box-shadow .4s;
+}
+.supply-feature .family-links.orbit a[data-slot="2"] {
+  --shift: 119%; --depth: .69; --angle: 36deg;
+  opacity: 1; z-index: 1;
+}
+.supply-feature .family-links.orbit a[data-slot="1"] {
+  --shift: 76%; --depth: .85; --angle: 29deg;
+  opacity: 1; z-index: 2;
+}
+.supply-feature .family-links.orbit a[data-slot="0"] {
+  --shift: 0%; --depth: 1; --angle: 0deg;
+  opacity: 1; z-index: 3;
+  box-shadow: 0 25px 42px -15px #102e5b70;
+}
+.supply-feature .family-links.orbit a[data-slot="0"] > span {
+  background: #123457;
+  color: white;
+  font-size: clamp(16px,1.4vw,21px);
+}
+.supply-feature .family-links.orbit a img { aspect-ratio: 4/3; }
+.supply-feature .family-links.orbit a[inert] { animation: none; }
+.supply-controls { display:flex; align-items:center; justify-content:center; gap:10px; }
+.supply-controls button {
+  background:white; border:1px solid #becfe2; color:#123457;
+  border-radius:30px; min-width:44px; height:44px; cursor:pointer;
+  font:700 19px Arial;
+}
+.supply-controls button:last-child { padding:0 16px; font:700 14px TiFa,Arial,sans-serif; }
+.supply-controls button:is(:hover,:focus-visible) { background:#123457; color:white; }
+.supply-controls output { font:600 14px monospace; color:#123457; }
+@media(max-width:850px) {
+  .supply-feature .family-links.orbit a { width:min(73%,365px); }
+  .supply-feature .family-links.orbit a[data-slot="2"] { opacity:0; pointer-events:none; }
+  .supply-controls { gap:5px; }
+  .supply-controls button { min-width:38px; height:40px; }
+  .supply-controls button:last-child { padding:0 9px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .supply-feature .family-links.orbit a { transition:none; }
+}
 .supply-feature .family-links a {
   position: relative;
   border: 1px solid #fff;

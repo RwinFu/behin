@@ -211,6 +211,96 @@
         });
       });
     }
+    document.querySelectorAll(".supply-feature .family-links").forEach(list => {
+      const links = Array.from(list.children);
+      if (links.length < 6) return;
+      const controls = document.createElement("div");
+      controls.className = "supply-controls";
+      list.after(controls);
+      const dir = fa ? -1 : 1;
+      let current = 0, gridMode = false, auto = !motion.matches;
+      let visible = false, timer, start, dragged = false;
+      function button(label, content, action) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.textContent = content;
+        el.setAttribute("aria-label", label);
+        el.onclick = action;
+        controls.append(el);
+        return el;
+      }
+      const prev = button(fa ? "قبلی" : "Previous", fa ? "→" : "←", () => move(-1));
+      const count = document.createElement("output");
+      count.dir = "ltr";
+      controls.append(count);
+      const next = button(fa ? "بعدی" : "Next", fa ? "←" : "→", () => move(1));
+      const play = button("", "", () => { auto = !auto; render(); });
+      const mode = button("", "", () => { gridMode = !gridMode; render(); });
+      function schedule() {
+        clearTimeout(timer);
+        if (auto && visible && !document.hidden && !gridMode && !start)
+          timer = setTimeout(() => { current = (current + 1) % links.length; render(); }, 3500);
+      }
+      function move(delta) {
+        auto = false;
+        current = (current + delta + links.length) % links.length;
+        render();
+      }
+      function render() {
+        list.classList.toggle("orbit", !gridMode);
+        links.forEach((a,i) => {
+          let offset = (i-current+links.length) % links.length;
+          if (offset > links.length/2) offset -= links.length;
+          a.dataset.slot = String(Math.abs(offset));
+          a.style.setProperty("--side", Math.sign(offset)*dir);
+          a.inert = !gridMode && Math.abs(offset)>2;
+          a.tabIndex = gridMode || !offset ? 0 : -1;
+        });
+        count.textContent = String(current+1).padStart(2,"0")+" / "+String(links.length).padStart(2,"0");
+        count.setAttribute("aria-live",auto ? "off" : "polite");
+        play.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="' +
+          (auto ? "M3 2h3v12H3zM10 2h3v12h-3z" : "M3 1l11 7-11 7z") + '"/></svg>';
+        play.setAttribute("aria-label",auto ? (fa?"مکث":"Pause") : (fa?"پخش":"Play"));
+        mode.textContent = gridMode ? (fa?"نمای چرخشی":"Carousel") : (fa?"نمایش همه":"View all");
+        mode.setAttribute("aria-label",mode.textContent);
+        for (const el of [prev,next,count,play]) el.hidden=gridMode;
+        schedule();
+      }
+      list.addEventListener("focusin",()=>{ if(auto) { auto=false; render(); } });
+      list.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") clearTimeout(timer); });
+      list.addEventListener("pointerleave",schedule);
+      list.addEventListener("keydown",e=>{
+        if(gridMode || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+        e.preventDefault();
+        move(e.key==="ArrowRight"?dir:-dir);
+        links[current].focus({preventScroll:true});
+      });
+      list.addEventListener("dragstart",e=>{ if(!gridMode) e.preventDefault(); });
+      list.addEventListener("pointerdown",e=>{
+        dragged=false;
+        if(gridMode || !e.isPrimary || e.button!==0) return;
+        start=e.clientX;
+        e.target.closest("a")?.setPointerCapture(e.pointerId);
+        clearTimeout(timer);
+      });
+      list.addEventListener("pointerup",e=>{
+        if(start==null) return;
+        const dx=e.clientX-start;
+        start=null;
+        dragged=Math.abs(dx)>32;
+        if(dragged) move(-Math.sign(dx)*dir);
+        else schedule();
+      });
+      list.addEventListener("pointercancel",()=>{start=null;schedule()});
+      list.addEventListener("click",e=>{if(dragged && e.detail){e.preventDefault();dragged=false;}},true);
+      document.addEventListener("visibilitychange",schedule);
+      motion.addEventListener("change",()=>{auto=false;render()});
+      render();
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        schedule();
+      },{threshold:.35}).observe(list);
+    });
     var grid = document.getElementById("productGrid");
     if (grid) {
       function addButtons() {
