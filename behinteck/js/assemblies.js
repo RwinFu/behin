@@ -409,7 +409,7 @@ export function createViewer(canvas,context){
   const backdrop=new T.CanvasTexture(skyCanvas);
   backdrop.colorSpace=T.SRGBColorSpace;
   const models=[];
-  return (index,p,angle,tilt,zoom=1)=>{
+  return (index,p,angle,tilt,zoom=1,preview=false)=>{
     if(!models[index]){
       const root=group(scene);
       models[index]={root,pose:[dental,exchanger,lathe,facade][index](root,ti,dark)};
@@ -417,9 +417,10 @@ export function createViewer(canvas,context){
     scene.background=index===3?backdrop:null;
     models.forEach(({root},i)=>root.visible=i===index);
     const [height,y,pitch,yaw]=models[index].pose(p);
-    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const w=preview?400:canvas.clientWidth,h=preview?300:canvas.clientHeight;
     if(!w||!h) return;
-    const ratio=Math.min(devicePixelRatio,1.6,1280/w);
+    const ratio=preview?1:Math.min(devicePixelRatio,1.6,1280/w);
+    renderer.shadowMap.enabled=!preview;
     if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)) renderer.setSize(w*ratio,h*ratio,false);
     camera.zoom=zoom;
     camera.aspect=w/h;

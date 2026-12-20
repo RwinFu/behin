@@ -102,6 +102,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   }
   function fallback(){
+    useFrames=true;
     canvas.replaceWith(still);
     get('.ip-scene span').textContent=t('نمای مرحله‌ای','Step view');
     draw=(id,progress)=>{
@@ -116,7 +117,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!context) return fallback();
     try{
       get('.ip-scene span').textContent=t('در حال آماده‌سازی مدل…','Preparing model…');
-      const {createViewer}=await import('./assemblies.js?v=2');
+      const {createViewer}=await import('./assemblies.js?v=inline4');
       draw=createViewer(canvas,context);
       get('.ip-scene span').textContent=t('برای چرخاندن مدل بکشید','Drag to rotate');
     }catch{fallback()}
@@ -138,15 +139,82 @@ document.addEventListener('DOMContentLoaded',()=>{
   slider.oninput=()=>{p=+slider.value/1000;setPlay(false);paint()};
   get('.ip-top button').onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog) dialog.close()};
-  dialog.onclose=()=>{setPlay(false);drag=null};
+  dialog.onclose=()=>{setPlay(false);drag=null;syncPreviews()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden) setPlay(false)});
   new ResizeObserver(paint).observe(get('.ip-scene'));
+  // Share the viewer with the cards, drawing at most one small preview per frame.
+  const previews=[];
+  let useFrames=false, paused=reduced.matches, raf=0, cursor=0, slowFrames=0;
+  const toggle=document.createElement('button');
+  toggle.className='ip-toggle';
+  toggle.type='button';
+  document.querySelector('#industriesHome .fam-grid').after(toggle);
+  function syncPreviews(){
+    cancelAnimationFrame(raf);
+    toggle.textContent=paused?t('پخش پیش‌نمایش‌ها','Play previews'):t('مکث پیش‌نمایش‌ها','Pause previews');
+    previews.forEach(entry=>entry.last=0);
+    if(paused || document.hidden || dialog.open || !previews.some(entry=>entry.visible)) return;
+    loading??=init();
+    raf=requestAnimationFrame(advance);
+  }
+  function advance(now){
+    if(paused || document.hidden || dialog.open) return;
+    raf=requestAnimationFrame(advance);
+    if(!draw) return;
+    for(let i=0;i<previews.length;i++){
+      const entry=previews[cursor++ % previews.length];
+      if(!entry.visible || now-entry.last<45) continue;
+      if(entry.last) entry.time=(entry.time+Math.min(now-entry.last,350))%10500;
+      entry.last=now;
+      const progress=Math.min(1,entry.time/9200);
+      const {id,ctx,holder}=entry;
+      if(useFrames){
+        const n=Math.round(progress*12);
+        const img=entry.frames[n]??=new Image();
+        if(!img.src) img.src='images/assembly/'+id+'-'+n+'.webp?v=2';
+        if(!img.complete || !img.naturalWidth) continue;
+        ctx.clearRect(0,0,400,300);
+        ctx.drawImage(img,-55,0,510,300);
+      }else{
+        const before=performance.now();
+        draw(id,progress,0,0,1,true);
+        ctx.clearRect(0,0,400,300);
+        ctx.drawImage(canvas,0,0,400,300);
+        // Keep scrolling responsive on software renderers. The dialog stays interactive.
+        if(performance.now()-before>110 && ++slowFrames>=2) useFrames=true;
+      }
+      holder.classList.add('ready');
+      holder.style.setProperty('--elapsed',progress);
+      break;
+    }
+  }
+  toggle.onclick=()=>{paused=!paused;syncPreviews()};
+  reduced.addEventListener('change',()=>{paused=reduced.matches;syncPreviews()});
+  document.addEventListener('visibilitychange',syncPreviews);
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const preview=previews.find(v=>v.holder===entry.target);
+      preview.visible=entry.intersectionRatio>=.3;
+    }
+    syncPreviews();
+  },{threshold:[0,.3]});
   for(const card of document.querySelectorAll('#industriesHome .fam-card')){
     const item=scenes[new URL(card.href).searchParams.get('id')];
     if(!item) continue;
     const badge=document.createElement('span');
     badge.className='scene-badge';
-    badge.textContent=t('▶ نمایش سه‌بعدی','▶ 3D demo');
+    badge.textContent=t('نمای بزرگ ↗','Expand ↗');
+    const photo=card.querySelector('img');
+    const holder=document.createElement('span');
+    holder.className='ip-thumb';
+    const thumb=document.createElement('canvas');
+    thumb.width=400;
+    thumb.height=300;
+    thumb.setAttribute('aria-hidden','true');
+    photo.before(holder);
+    holder.append(photo,thumb);
+    previews.push({holder,id:item[0],ctx:thumb.getContext('2d'),frames:[],time:0,last:0,visible:false});
+    observer.observe(holder);
     card.append(badge);
     card.setAttribute('aria-haspopup','dialog');
     card.addEventListener('click',async e=>{
@@ -172,6 +240,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       changeZoom(1);
       dialog.dataset.industry=String(item[0]);
       dialog.showModal();
+      syncPreviews();
       loading??=init();
       await loading;
       if(!dialog.open || scene!==item) return;
