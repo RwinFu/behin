@@ -1,140 +1,167 @@
-import * as T from './vendor/three.module.js';
+const stage = document.querySelector('.ti-stage');
+const pin = stage.querySelector('.ti-pin');
+const host = stage.querySelector('.ti-object');
+const poster = host.querySelector('img');
+const caption = stage.querySelector('.ti-caption');
+const nav = stage.querySelector('.ti-nav');
+const steps = stage.querySelector('.ti-steps');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const products = [
+  ['شمش','Ingot','M2 9l5-4 13 2 2 8-5 4-15-3z M2 9l14 3 4-5 M16 12l1 7',
+    [['INGOT-001','شمش تیتانیوم','Titanium ingot']]],
+  ['میلگرد','Bars','M4 13l10-9c4-3 9 2 6 6L10 20 M4 13a4.6 4.6 0 1 0 6 7 4.6 4.6 0 1 0-6-7',
+    [['BAR-001','میلگرد صیقلی','Polished bars']]],
+  ['ورق','Sheet','M2 8l12-5 8 4-12 6z M2 12l8 5 12-6 M2 16l8 5 12-6',
+    [['SHEET-001','ورق','Sheet'],['PLATE-001','پلیت','Plate']]],
+  ['لوله','Tube','M4 13l10-9c4-3 9 2 6 6L10 20 M4 13a4.6 4.6 0 1 0 6 7 4.6 4.6 0 1 0-6-7 M5 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+    [['PIPE-001','لوله','Pipe'],['TUBE-001','تیوب','Tube']]],
+  ['سیم','Wire','M5 6a7 2.5 0 1 0 14 0 7 2.5 0 1 0-14 0 M7 8v9 M17 8v9 M7 11q5 2 10 0 M7 14q5 2 10 0 M5 18q7 5 14 0',
+    [['WIRE-001','سیم تیتانیومی','Titanium wire']]],
+  ['فورج','Forged','M2 10a10 5 0 1 0 20 0 10 5 0 1 0-20 0 M2 10v5a10 5 0 0 0 20 0v-5 M7 10a5 2 0 1 0 10 0 5 2 0 1 0-10 0',
+    [['FORG-001','رینگ','Ring'],['FORG-002','دیسک فورج','Forged disc']]]
+];
+const last = products.length - 1;
+const clamp = (x, max) => Math.min(max, Math.max(0,x));
+let draw, selected = -1, progress = 0, target = 0, visible = true;
+let frame = 0, start = 0, distance = 0, yaw = 0, pitch = 0, light = 0;
+let drag = null, turn = 0, settleTimer, previousFrame, introEnd = 0;
 
-const host = document.querySelector('.ti-object');
-const toggle = document.querySelector('.ti-view button');
-const canvas = document.createElement('canvas');
-const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
-if (context) setup();
-
-function setup() {
-  const renderer = new T.WebGLRenderer({canvas, context, alpha:true, antialias:true});
-  const scene = new T.Scene();
-  const camera = new T.OrthographicCamera(-3,3,3,-3,.1,30);
-  camera.position.z = 10;
-  const stack = new T.Group();
-  scene.add(stack);
-
-  // Studio strips reflected in the turned faces and the cylindrical walls.
-  const metal = new T.ShaderMaterial({
-    vertexShader:`
-      varying vec3 n, p;
-      void main(){
-        n = normalMatrix * normal;
-        p = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
-      }`,
-    fragmentShader:`
-      uniform mat3 normalMatrix;
-      varying vec3 n, p;
-      void main(){
-        vec3 N = normalize(n);
-        float face = abs(dot(N,normalize(normalMatrix[2])));
-        float a = atan(p.y,p.x);
-        vec3 r = reflect(vec3(0.,0.,-1.),N);
-        float u = atan(r.x,r.z)+r.y*.65;
-        float wall = .46+.26*cos(3.*u)+.17*sin(6.*u)+.14*cos(11.*u);
-        float angle = a + atan(normalMatrix[0].y,normalMatrix[0].x);
-        float disk = .64+.23*sin(2.*angle+.7)+.09*cos(6.*angle)+.045*sin(10.*angle);
-        float brush = mix(p.z,length(p.xy),step(.8,face));
-        float grain = fract(sin(floor(brush*430.)*.124)*4375.);
-        float v = mix(wall,disk,smoothstep(.88,.999,face))+.09*(grain-.5);
-        v += .24*pow(1.-abs(N.z),4.);
-        v *= .76+.24*smoothstep(.98,1.58,length(p.xy));
-        gl_FragColor = vec4(vec3(.94,.99,1.06)*v+vec3(.01,.02,.05),1.);
-      }`
-  });
-  const tau = Math.PI*2;
-  function ring(radius,bore,depth,holes,offset) {
-    const shape = new T.Shape();
-    shape.absarc(0,0,radius,0,tau,false);
-    function cut(x,y,r) {
-      const path = new T.Path();
-      if (x === 0 && y === 0) {
-        path.absarc(x,y,r,0,tau,true);
-      } else {
-        // Small bolt holes need fewer segments than the central bore.
-        path.moveTo(x+r,y);
-        for(let i=1;i<24;i++){
-          const a=-tau*i/24;
-          path.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));
-        }
-        path.closePath();
-      }
-      shape.holes.push(path);
-    }
-    cut(0,0,bore);
-    for(let i=0;i<holes;i++){
-      const a = i*tau/holes;
-      cut(1.63*Math.cos(a),1.63*Math.sin(a),.128);
-    }
-    const geometry = new T.ExtrudeGeometry(shape,{
-      depth,curveSegments:holes?64:100,bevelSegments:3,bevelThickness:.026,bevelSize:.026
-    });
-    geometry.translate(0,0,-depth/2);
-    const mesh = new T.Mesh(geometry,metal);
-    mesh.userData.offset = offset;
-    stack.add(mesh);
+function show(index){
+  if(index === selected) return;
+  selected = index;
+  const lang = document.documentElement.lang === 'fa' ? 1 : 2;
+  const names = products[index][3];
+  poster.alt = names.map(item=>item[lang]).join(' / ');
+  if(!draw) poster.src = index ? 'images/ti-form-'+index+'.webp' : 'images/ti-render.png?v=journey1';
+  caption.replaceChildren();
+  const counter = document.createElement('span');
+  counter.dir = 'ltr';
+  counter.textContent = '0'+(index+1)+' / 06';
+  caption.append(counter);
+  for(const item of names){
+    const link = document.createElement('a');
+    link.href = 'product.html?id=TI-'+item[0];
+    link.textContent = item[lang];
+    caption.append(link);
   }
-  ring(2,.97,.45,10,-.53);
-  ring(1.45,.97,.34,0,-.07);
-  ring(1.89,.97,.2,10,.27);
-  ring(1.32,.97,.33,0,.61);
+  Array.from(steps.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+}
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false, frame=0, turn=0, drag=null, x=0,y=0, spread=0;
-  let rx=reduced.matches ? .61 : .3, ry=reduced.matches ? -.64 : -1.15, rz=0;
-  function draw(){
-    frame=0;
-    const ease = reduced.matches ? 1 : .095;
-    const open = toggle.getAttribute('aria-pressed')==='true';
-    const target = open ? 1 : 0;
-    const delta = [x*.48-.64-ry,y*.4+.61-rx,turn-rz,target-spread];
-    ry+=delta[0]*ease;
-    rx+=delta[1]*ease;
-    rz+=delta[2]*ease;
-    spread+=delta[3]*ease;
-    stack.rotation.set(rx,ry,rz);
-    stack.children.forEach(part=>{
-      part.position.z=part.userData.offset*(1+spread*1.35);
-    });
-    renderer.render(scene,camera);
-    host.querySelector('img').hidden=true;
-    toggle.hidden=false;
-    if(!reduced.matches && delta.some(d=>Math.abs(d)>.001)) request();
+function update(time){
+  frame=0;
+  if(!visible) return;
+  const diff=target-progress;
+  const dt=previousFrame ? Math.min(time-previousFrame,80) : 16;
+  previousFrame=time;
+  progress=Math.abs(diff)<.002 || reduced.matches ? target : progress+diff*(1-Math.exp(-dt/92));
+  show(Math.round(progress));
+  const intro=reduced.matches ? 0 : clamp((introEnd-time)/1150,1)**2;
+  if(draw){
+    draw(progress,turn+yaw+.32*intro,pitch+.09*intro,light-.55*intro);
+    poster.hidden=true;
   }
-  function request(){
-    if(visible && !frame) frame=requestAnimationFrame(draw);
-  }
-  new ResizeObserver(()=>{
-    const size=Math.min(1440,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
-    renderer.setSize(size,size,false);
-    renderer.setViewport(0,0,size,size);
+  if(progress!==target || intro) request();
+  else previousFrame=0;
+}
+function request(){
+  if(!frame && visible) frame=requestAnimationFrame(update);
+}
+function scroll(){
+  if(!distance || !visible) return;
+  const next=clamp((scrollY-start)/distance*last,last);
+  if(next===target) return;
+  target=next;
+  // Finish the reveal without taking control of the visitor's scroll position.
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{
+    target=Math.round(target);
     request();
-  }).observe(host);
+  },160);
+  request();
+}
+function measure(){
+  if(reduced.matches){
+    clearTimeout(settleTimer);
+    target=Math.round(target);
+  }
+  nav.querySelector('.ti-foot span').hidden=reduced.matches;
+  const top=Math.min(stage.offsetTop,innerHeight-pin.offsetHeight);
+  pin.style.setProperty('--pin',top+'px');
+  start=stage.getBoundingClientRect().top+scrollY-top;
+  distance=reduced.matches ? 0 : stage.clientHeight-pin.offsetHeight;
+  scroll();
+  request();
+}
+function choose(i){
+  if(!distance){
+    target=i;
+    request();
+    return;
+  }
+  const y=start+distance*i/last;
+  if(window.BEHINTECK_LENIS) window.BEHINTECK_LENIS.scrollTo(y,{duration:.72});
+  else window.scrollTo({top:y,behavior:'smooth'});
+}
+
+function init(){
+  const fa=document.documentElement.lang==='fa';
+  for(const [i,product] of products.entries()){
+    const button=document.createElement('button');
+    button.type='button';
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="'+product[2]+'"/></svg>';
+    button.append(product[fa?0:1]);
+    button.onclick=()=>choose(i);
+    steps.append(button);
+  }
+  nav.hidden=false;
+  stage.classList.add('is-ready');
+  show(0);
+  measure();
+  const size=new ResizeObserver(measure);
+  size.observe(pin);
+  size.observe(stage);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    request();
-  }).observe(host);
-  canvas.addEventListener('pointerdown',e=>{
-    drag=e.clientX;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('lostpointercapture',()=>drag=null);
-  canvas.addEventListener('pointermove',e=>{
-    if(drag!==null){
-      turn+=(e.clientX-drag)*.014;
-      drag=e.clientX;
-    }
-    if(!reduced.matches){
-      x=e.offsetX/canvas.clientWidth-.5;
-      y=e.offsetY/canvas.clientHeight-.5;
-    }
-    request();
-  });
-  canvas.addEventListener('pointerleave',()=>{x=y=0;request()});
-  toggle.addEventListener('click',()=>{
-    toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'));
-    request();
-  });
-  host.append(canvas);
+    stage.classList.toggle('in-frame',visible);
+    if(visible){scroll();request();}
+  }).observe(pin);
+  addEventListener('scroll',scroll,{passive:true});
+  addEventListener('resize',measure);
+  reduced.addEventListener('change',measure);
+  loadModel().catch(()=>{draw=null;poster.hidden=false;});
 }
+
+async function loadModel(){
+  const canvas=document.createElement('canvas');
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
+  if(!context) return;
+  const {studio}=await import('./titanium-studio.js?v=journey1');
+  draw=studio(canvas,context);
+  canvas.setAttribute('aria-hidden','true');
+  canvas.addEventListener('webglcontextlost',()=>{
+    draw=null;
+    canvas.remove();
+    poster.hidden=false;
+    selected=-1;
+    show(Math.round(progress));
+  });
+  canvas.onpointerdown=e=>{
+    drag=[e.clientX,turn];
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onlostpointercapture=()=>{drag=null};
+  canvas.onpointermove=e=>{
+    if(drag) turn=drag[1]+(e.clientX-drag[0])*.009;
+    if(!reduced.matches && e.pointerType==='mouse'){
+      light=(e.offsetX/canvas.clientWidth-.5)*.8;
+      yaw=light*.34;
+      pitch=(e.offsetY/canvas.clientHeight-.5)*.34;
+    }
+    request();
+  };
+  canvas.onpointerleave=()=>{yaw=pitch=light=0;request()};
+  host.append(canvas);
+  if(!reduced.matches && visible && !progress) introEnd=performance.now()+1150;
+  request();
+}
+document.addEventListener('DOMContentLoaded',init,{once:true});

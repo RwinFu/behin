@@ -17,8 +17,7 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
 <link href="css/catalog-tools.css?v=orbit3" rel="stylesheet"/>
-<link rel="stylesheet" href="css/titanium.css"/>
-<script type="module" src="js/titanium.js"></script>
+<link rel="stylesheet" href="css/titanium.css?v=journey1"/>
 <link rel="stylesheet" href="css/applications.css"/>
 <link rel="stylesheet" href="css/industry-player.css?v=inline4"/>
 </head>
@@ -26,7 +25,8 @@
 <div class="scroll-progress"></div>
 <div id="header-slot"></div>
 <!-- ============ HERO ============ -->
-<section class="ti-stage">
+<section class="ti-stage" id="titanium">
+<div class="ti-pin">
 <div class="wrap ti-layout">
 <div class="ti-copy">
 <div class="ti-label" dir="ltr">BEHINTECH &nbsp; / &nbsp; MATERIALS</div>
@@ -39,10 +39,15 @@
 </div>
 <div class="ti-view">
 <div class="ti-object">
-<img src="images/ti-render.png" alt="حلقه‌های تیتانیومی / Titanium rings" fetchpriority="high"/>
+<img src="images/ti-render.png?v=journey1" alt="شمش تیتانیوم / Titanium ingot" fetchpriority="high"/>
 </div>
 <div class="ti-symbol" dir="ltr"><small>22</small>Ti<small>47.867</small></div>
-<button type="button" hidden aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-i18n="tiParts">نمای تفکیکی</span></button>
+<div class="ti-caption"><span dir="ltr">01 / 06</span><a href="product.html?id=TI-INGOT-001">شمش تیتانیوم</a></div>
+</div>
+</div>
+<div class="ti-nav wrap" hidden>
+<div class="ti-steps"></div>
+<div class="ti-foot"><span data-i18n="tiScroll">برای دیدن محصولات اسکرول کنید</span><a href="#applications" data-i18n="tiSkip">رفتن به کاربردها ↓</a></div>
 </div>
 </div>
 </section>
@@ -147,7 +152,8 @@
 <div id="footer-slot"></div>
 <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
 <script defer src="js/public-api.js"></script>
-<script src="js/data.js"></script><script src="js/datasets.js"></script><script defer="" src="js/site.js"></script>
+<script src="js/data.js"></script><script src="js/datasets.js"></script><script defer="" src="js/site.js?v=journey1"></script>
+<script type="module" src="js/titanium.js?v=journey1"></script>
 <script defer="" src="js/motion.js"></script>
 <script defer src="js/applications.js"></script>
 <script defer src="js/industry-player.js?v=lathe5"></script>

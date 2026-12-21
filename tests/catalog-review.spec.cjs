@@ -330,7 +330,7 @@ test("exclusive homepage hero loads with separate, padded text on mobile and bot
       const photo = page.locator(".ti-object img");
       assert.equal(
         await photo.getAttribute("src"),
-        "images/ti-render.png",
+        "images/ti-render.png?v=journey1",
       );
       await photo.evaluate((im) => im.decode());
       const box = await page.locator(".ti-copy").boundingBox();
@@ -346,9 +346,62 @@ test("exclusive homepage hero loads with separate, padded text on mobile and bot
         );
       }
       assert.equal(await page.locator(".hero-media.parallax").count(), 0);
-      assert.equal(await photo.evaluate((im) => im.naturalWidth), 639);
+      assert.equal(await photo.evaluate((im) => im.naturalWidth), 960);
     }
   }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("titanium journey follows scroll in both directions and keeps every product accessible without WebGL", async () => {
+  const { ctx, page, errors } = await open({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "no-preference",
+  });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, options) {
+      return type === "webgl2" ? null : original.call(this, type, options);
+    };
+  });
+  await page.goto(BASE + "/index.html");
+  const controls = page.locator(".ti-steps button");
+  assert.equal(await controls.count(), 6);
+  const ids = [
+    ["INGOT-001"], ["BAR-001"], ["SHEET-001", "PLATE-001"],
+    ["PIPE-001", "TUBE-001"], ["WIRE-001"], ["FORG-001", "FORG-002"],
+  ];
+  for (const i of [0, 1, 2, 3, 4, 5, 2, 0]) {
+    await page.locator(".ti-pin").evaluate((pin, index) => {
+      const stage = pin.parentElement;
+      const start = stage.offsetTop - parseFloat(getComputedStyle(pin).top);
+      const travel = stage.clientHeight - pin.offsetHeight;
+      scrollTo({ top: start + travel * index / 5, behavior: "instant" });
+    }, i);
+    await page.waitForFunction(
+      (index) => document.querySelectorAll(".ti-steps button")[index].ariaPressed === "true",
+      i,
+    );
+    const photo = page.locator(".ti-object img");
+    await photo.evaluate((img) => img.decode());
+    assert.ok(await photo.isVisible());
+    assert.deepEqual(
+      await page.locator(".ti-caption a").evaluateAll((links) => links.map((a) => a.search)),
+      ids[i].map((id) => "?id=TI-" + id),
+    );
+    const nav = await page.locator(".ti-nav").boundingBox();
+    assert.ok(nav.y > 0 && nav.y + nav.height <= 844);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(() => {
+    const pin = document.querySelector(".ti-pin");
+    return pin.parentElement.clientHeight === pin.offsetHeight &&
+      document.querySelector(".ti-foot span").hidden;
+  });
+  const beforeClick = await page.evaluate(() => scrollY);
+  await controls.nth(4).click();
+  await page.waitForSelector('.ti-caption a[href$="TI-WIRE-001"]');
+  assert.equal(await page.evaluate(() => scrollY), beforeClick);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -376,7 +429,7 @@ test("daylight application images and CTA photos load without retired imagery or
     );
     assert.equal(
       await page.locator(".ti-object img").getAttribute("src"),
-      "images/ti-render.png",
+      "images/ti-render.png?v=journey1",
     );
     for (const file of [
       "index.html",
@@ -444,7 +497,7 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
       );
       assert.equal(
         await page.locator(".ti-object img").getAttribute("src"),
-        "images/ti-render.png",
+        "images/ti-render.png?v=journey1",
       );
       assert.equal(
         await page
