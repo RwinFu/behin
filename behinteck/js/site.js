@@ -1242,6 +1242,7 @@
 
   function headerHTML() {
     var path = location.pathname.split("/").pop() || "index.html";
+    var caret = '<svg class="caret" aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>';
     var links = navItems.map(function (n) {
       var active = path === n.href || (n.match && n.match.indexOf(path) >= 0);
       if (n.key === "toolDownloads") {
@@ -1256,7 +1257,7 @@
         downloads += '<a href="' + hp("calculator.html") + '">' + t("calc3dTitle") + '</a>';
         downloads += '<a href="' + hp("compare.html") + '">' + t("toolCompare") + '</a>';
         return '<details class="nav-item downloads-nav' + (active ? ' active' : '') + '"><summary>' + t("toolDownloads") +
-          ' <span class="caret" aria-hidden="true">\u25BE</span></summary><div class="nav-drop">' + downloads + '</div></details>';
+          caret + '</summary><div class="nav-drop">' + downloads + '</div></details>';
       }
       if (!n.children) {
         return '<a href="' + hp(n.href) + '"' + (active ? ' class="active"' : "") + ">" + t(n.key) + "</a>";
@@ -1264,17 +1265,21 @@
       var kids = n.children.map(function (c) {
         return '<a href="' + hp(c.href) + '"' + (path === c.href.split("#")[0] ? ' class="active"' : "") + ">" + t(c.key) + "</a>";
       }).join("");
-      return '<div class="nav-item' + (active ? " active" : "") + '"><a href="' + hp(n.href) + '">' + t(n.key) + ' <span class="caret">\u25BE</span></a><div class="nav-drop">' + kids + "</div></div>";
+      return '<div class="nav-item' + (active ? " active" : "") + '"><a href="' + hp(n.href) + '">' + t(n.key) + caret + '</a><div class="nav-drop">' + kids + "</div></div>";
     }).join("");
     var next = lang === "fa" ? "EN" : "\u0641\u0627\u0631\u0633\u06CC";
     return '<header class="site-header"><div class="wrap header-inner">' +
-      '<a class="brand" href="' + hp("index.html") + '"><span class="brand-mark"><span>B</span></span>' +
-      '<span class="brand-text"><span class="brand-name">BEHINTECH</span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
-      '<nav class="main-nav" id="mainNav">' + links + "</nav>" +
+      '<a class="brand" href="' + hp("index.html") + '"><span class="brand-mark" aria-hidden="true">' +
+      '<svg viewBox="0 0 48 52" fill="none"><defs><linearGradient id="bh-metal" x2="0.82" y2="1"><stop stop-color="#f8fcff"/><stop offset=".35" stop-color="#acc7e0"/><stop offset=".53" stop-color="#fff"/><stop offset="1" stop-color="#8ba9ca"/></linearGradient></defs>' +
+      '<path d="M24 2 45 14v24L24 50 3 38V14Z" stroke="url(#bh-metal)" stroke-width="2"/>' +
+      '<path d="M13 14h15c9 0 11 8 5 12 7 3 4 12-5 12H13l2-5h12c4 0 4-5 0-5h-8l2-4h6c4 0 4-5 0-5H11Z" fill="url(#bh-metal)"/>' +
+      '<path d="m12 22 6 0-4 9H8Z" fill="#79caff"/></svg></span>' +
+      '<span class="brand-text"><span class="brand-name" dir="ltr">BEHIN<span>TECH</span></span><span class="brand-sub" data-i18n="brandSub">تیتانیوم و آلیاژهای خاص</span></span></a>' +
+      '<nav class="main-nav" id="mainNav" aria-label="' + (lang === "fa" ? "منوی اصلی" : "Main navigation") + '">' + links + "</nav>" +
       '<div class="header-tools">' +
-      '<a class="hdr-search" href="' + hp("grades-standards.html") + '" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>' +
-      '<button class="lang-toggle" id="langToggle" type="button"><span class="lt-arrow">\u21C4</span>' + next + "</button>" +
-      '<a class="btn btn-gold btn-sm btn-rfq" href="' + hp("rfq.html") + '">' + t("getQuote") + ' <span class="arrow">\u2192</span></a>' +
+      '<a class="hdr-search" href="' + hp("grades-standards.html") + '" aria-label="' + (lang === "fa" ? "جستجوی گرید و استاندارد" : "Search grades and standards") + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m21 21-5-5"/></svg></a>' +
+      '<button class="lang-toggle" id="langToggle" type="button" aria-label="' + (lang === "fa" ? "English" : "فارسی") + '"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>' + next + "</button>" +
+      '<a class="btn btn-gold btn-sm btn-rfq" href="' + hp("rfq.html") + '">' + t("getQuote") + '<span class="quote-arrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>' +
       '<button class="menu-btn" id="menuBtn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menu"><span></span></button>' +
       "</div></div></header>";
   }
@@ -1315,11 +1320,41 @@
       '</div></div></footer>';
   }
 
+  function initNavHighlight(nav) {
+    var desktop = matchMedia("(min-width: 1181px)");
+    function highlight(item) {
+      if (!desktop.matches || !item) {
+        nav.classList.remove("highlighted");
+        return;
+      }
+      nav.style.setProperty("--nav-x", item.offsetLeft + "px");
+      nav.style.setProperty("--nav-width", item.offsetWidth + "px");
+      nav.classList.add("highlighted");
+    }
+    function restore() {
+      highlight(nav.querySelector(":scope > :focus-within") || nav.querySelector(":scope > .active"));
+    }
+    Array.from(nav.children).forEach(function (item) {
+      item.addEventListener("pointerenter", function (event) {
+        if (event.pointerType === "mouse") highlight(item);
+      });
+      item.addEventListener("focusin", function () { highlight(item); });
+    });
+    nav.addEventListener("pointerleave", restore);
+    nav.addEventListener("focusout", function (event) {
+      if (!nav.contains(event.relatedTarget)) highlight(nav.querySelector(":scope > .active"));
+    });
+    if (window.ResizeObserver) new ResizeObserver(restore).observe(nav);
+    restore();
+  }
+
   function injectLayout() {
     var headSlot = document.getElementById("header-slot");
     var footSlot = document.getElementById("footer-slot");
     if (headSlot) headSlot.outerHTML = headerHTML();
     if (footSlot) footSlot.outerHTML = footerHTML();
+    var nav = document.getElementById("mainNav");
+    if (nav) initNavHighlight(nav);
 
     var toggle = document.getElementById("langToggle");
     if (toggle) toggle.addEventListener("click", function () {
