@@ -41,7 +41,10 @@ test("reject invalid geometry, non-positive or non-finite values and fractional 
     { shape: "tube", thickness: 10 },
     { shape: "tube", thickness: 12 },
     { shape: "sheet", width: 0 },
-    { shape: "square" },
+    { shape: "unsupported" },
+    { shape: "box", width: 20, thickness: 10 },
+    { shape: "hex", width: 0 },
+    { quantity: Number.MAX_SAFE_INTEGER + 1 },
     { length: 1e300, density: 1e300 },
   ]) {
     assert.equal(
@@ -50,6 +53,26 @@ test("reject invalid geometry, non-positive or non-finite values and fractional 
       JSON.stringify(values),
     );
   }
+});
+test("square, hex across flats, and square tube use net area and total volume", async () => {
+  const square = await calculate({
+    shape: "square",
+    width: 20,
+    length: 2,
+    quantity: 3,
+  });
+  assert.equal(square.area, 400);
+  assert.equal(square.volume, 2400);
+  assert.ok(Math.abs(square.total - 10.824) < 1e-10);
+  assert.ok(
+    Math.abs(
+      (await calculate({ shape: "hex", width: 20 })).area - 346.41016151377545,
+    ) < 1e-10,
+  );
+  assert.equal(
+    (await calculate({ shape: "box", width: 20, thickness: 2 })).area,
+    20 ** 2 - 16 ** 2,
+  );
 });
 test("ignore inactive dimensions and preserve tiny valid weights", async () => {
   assert.equal((await calculate({ thickness: 0, width: NaN })).valid, true);

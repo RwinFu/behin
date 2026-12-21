@@ -8,18 +8,18 @@
     </title>
     <meta
       name="description"
-      content="Interactive 3D alloy weight calculator for round bars, plates and tubes. BEHINTECH."
+      content="Interactive 3D alloy weight calculator for plates, solid and hollow sections. BEHINTECH."
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/catalog-tools.css" />
+    <link rel="stylesheet" href="css/catalog-tools.css?v=lab2" />
 <link rel="stylesheet" href="css/header.css?v=metal1"/>
-    <link rel="stylesheet" href="css/calculator-3d.css" />
+    <link rel="stylesheet" href="css/calculator-3d.css?v=lab2" />
     <script defer src="js/public-api.js"></script>
 <script defer src="js/data.js"></script>
     <script defer src="js/datasets.js"></script>
     <script defer src="js/site.js?v=metal1"></script>
-    <script defer src="js/catalog-tools.js"></script>
-    <script type="module" src="js/calculator-3d.js"></script>
+    <script defer src="js/catalog-tools.js?v=lab2"></script>
+    <script type="module" src="js/calculator-3d.js?v=lab2"></script>
   </head>
   <body>
     <a class="skip-content" href="#content">رفتن به محتوا / Skip to content</a>
@@ -41,53 +41,6 @@
             role="group"
             aria-label="Cross-section"
           >
-            <button type="button" data-shape="round" aria-pressed="true">
-              <svg viewBox="0 0 76 48" aria-hidden="true">
-                <path d="M16 34 57 13 65 23 24 44Z" />
-                <ellipse
-                  cx="20"
-                  cy="38"
-                  rx="7"
-                  ry="9"
-                  transform="rotate(-35 20 38)"
-                />
-                <path d="m16 30 40-20c7-3 16 9 9 14" /></svg
-              ><span
-                ><b data-i18n="toolRound">میلگرد گرد</b
-                ><small>01 / SOLID</small></span
-              ><i aria-hidden="true">↗</i>
-            </button>
-            <button type="button" data-shape="sheet" aria-pressed="false">
-              <svg viewBox="0 0 76 48" aria-hidden="true">
-                <path d="m9 27 42-20 20 13-42 20Z" />
-                <path d="M9 27v5l20 13 42-20v-5M29 40v5" /></svg
-              ><span
-                ><b data-i18n="toolSheetShape">ورق</b
-                ><small>02 / PLATE</small></span
-              ><i aria-hidden="true">↗</i>
-            </button>
-            <button type="button" data-shape="tube" aria-pressed="false">
-              <svg viewBox="0 0 76 48" aria-hidden="true">
-                <path d="m17 28 39-20c9-5 20 12 11 17L28 45" />
-                <ellipse
-                  cx="22"
-                  cy="36"
-                  rx="10"
-                  ry="13"
-                  transform="rotate(-35 22 36)"
-                />
-                <ellipse
-                  cx="22"
-                  cy="36"
-                  rx="5"
-                  ry="7"
-                  transform="rotate(-35 22 36)"
-                /></svg
-              ><span
-                ><b data-i18n="toolTubeShape">لوله</b
-                ><small>03 / HOLLOW</small></span
-              ><i aria-hidden="true">↗</i>
-            </button>
           </div>
           <div class="weight-layout">
             <form id="modelForm" class="weight-panel" novalidate>
@@ -96,29 +49,11 @@
                 <h2 data-i18n="calc3dInputs">شکل و ابعاد قطعه</h2>
               </div>
               <label for="modelShape" data-i18n="toolShape">شکل مقطع</label>
-              <select id="modelShape" name="shape">
-                <option value="round" data-i18n="toolRound">میلگرد گرد</option>
-                <option value="sheet" data-i18n="toolSheetShape">ورق</option>
-                <option value="tube" data-i18n="toolTubeShape">لوله</option>
-              </select>
+              <select id="modelShape" name="shape"></select>
               <label for="modelAlloy" data-i18n="calc3dAlloy"
                 >چگالی مرجع آلیاژ</label
               >
-              <select id="modelAlloy">
-                <option value="4.51" data-i18n="calc3dTitanium">
-                  تیتانیوم خالص — 4.51
-                </option>
-                <option value="4.43">Ti-6Al-4V — 4.43</option>
-                <option value="7.85" data-i18n="calc3dSteel">
-                  فولاد کربنی — 7.85
-                </option>
-                <option value="2.7" data-i18n="calc3dAluminum">
-                  آلومینیوم — 2.70
-                </option>
-                <option value="custom" data-i18n="calc3dCustom">
-                  چگالی دلخواه
-                </option>
-              </select>
+              <select id="modelAlloy"></select>
               <p class="weight-help" data-i18n="calc3dDensityNote">
                 چگالی‌ها تقریبی‌اند؛ مقدار گرید سفارش را تأیید کنید.
               </p>
@@ -171,9 +106,10 @@
                     inputmode="decimal"
                     required
                 /></label>
-                <label data-field="length"
-                  ><span data-i18n="calc3dLength">طول L (m)</span
-                  ><input
+                <div class="length-field">
+                  <div><label for="modelLength" id="lengthTitle"></label>
+                  <select id="lengthUnit" dir="ltr"><option>m</option><option>mm</option></select></div>
+                  <input
                     id="modelLength"
                     name="length"
                     type="number"
@@ -182,7 +118,7 @@
                     value="1"
                     inputmode="decimal"
                     required
-                /></label>
+                /></div>
                 <label data-field="quantity"
                   ><span data-i18n="toolQuantity">تعداد</span
                   ><input
@@ -196,18 +132,19 @@
                     required
                 /></label>
               </div>
-              <div class="weight-live-note">
-                <span aria-hidden="true"></span
-                ><span data-i18n="calcProLive"
-                  >محاسبهٔ زنده · بدون نیاز به ارسال</span
-                >
-              </div>
               <p
                 id="modelError"
                 class="weight-error"
                 role="status"
                 aria-live="polite"
               ></p>
+              <div class="piece-metrics">
+                <div class="mobile-piece-total" aria-hidden="true"><span data-i18n="calc3dTotal"></span><b id="mobileMass" dir="ltr"></b></div>
+                <div><span id="areaLabel"></span><b id="modelArea" dir="ltr"></b></div>
+                <div><span id="volumeLabel"></span><b id="modelVolume" dir="ltr"></b></div>
+                <div hidden><span id="boreLabel"></span><b id="modelBore" dir="ltr"></b></div>
+              </div>
+              <button type="button" id="addLine" class="btn btn-primary"></button>
               <button
                 type="reset"
                 class="btn btn-outline"
@@ -220,8 +157,8 @@
               <div class="weight-stage" id="modelStage">
                 <div class="weight-stage-top">
                   <span class="weight-stage-badge"
-                    ><i aria-hidden="true"></i> LIVE STUDIO
-                    <span class="weight-stage-version">/ 01</span></span
+                    ><i aria-hidden="true"></i> BEHINTECH &nbsp; / &nbsp; 3D
+                    </span
                   ><span id="modelShapeName"></span>
                 </div>
                 <div class="weight-studio-toolbar">
@@ -267,18 +204,10 @@
                   aria-label="نمای سه‌بعدی قطعه"
                 >
                   <div id="modelAnnotations" aria-hidden="true"></div>
-                  <div class="weight-axis" aria-hidden="true">
-                    <span>X</span><span>Y</span><span>Z</span>
+                  <div class="weight-fallback" id="modelFallback" hidden>
+                    <div class="weight-fallback-icon"></div>
+                    <p data-i18n="calc3dFallback"></p>
                   </div>
-                </div>
-                <div class="weight-fallback" id="modelFallback" hidden>
-                  <span class="weight-fallback-icon" aria-hidden="true"
-                    >3D</span
-                  >
-                  <p data-i18n="calc3dFallback">
-                    نمایش سه‌بعدی در این مرورگر در دسترس نیست. محاسبهٔ وزن همچنان
-                    فعال است.
-                  </p>
                 </div>
                 <div
                   id="modelDimensions"
@@ -290,6 +219,7 @@
                   role="group"
                   aria-label="3D view controls"
                 >
+                  <button id="modelPlay" type="button" aria-pressed="false"></button>
                   <button
                     type="button"
                     id="modelRotate"
@@ -369,6 +299,14 @@
               </div>
             </div>
           </div>
+          <div id="orderList" hidden>
+            <div class="list-head"><h2 id="listTitle"></h2><strong id="listSum" dir="ltr" aria-live="polite"></strong></div>
+            <ol id="orderRows"></ol>
+            <div class="list-actions">
+              <button type="button" class="btn btn-outline" id="orderExport"></button>
+              <a class="btn btn-primary" id="orderQuote" href="rfq.html"></a>
+            </div>
+          </div>
           <div class="weight-session-summary">
             <span class="weight-session-badge">Σ</span>
             <div>
@@ -383,6 +321,7 @@
             <div>
               <h2 data-i18n="calc3dMethod">روش محاسبه</h2>
               <p id="modelFormula" dir="ltr"></p>
+              <p id="cornerNote"></p>
             </div>
             <p data-i18n="calc3dNote">
               وزن نظری بر پایهٔ حجم × چگالی است؛ تلرانس ابعادی، پوشش و پرت لحاظ
@@ -390,7 +329,7 @@
               خوانایی تنظیم می‌شوند و در محاسبهٔ وزن به کار نمی‌روند. این ابزار
               جایگزین وزن‌کشی یا گواهی آلیاژ نیست.
             </p>
-            <a class="btn btn-outline" href="rfq.html" data-i18n="rfq"
+            <a class="btn btn-outline" id="pieceQuote" href="rfq.html" data-i18n="rfq"
               >استعلام قیمت</a
             >
           </div>

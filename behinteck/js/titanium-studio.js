@@ -18,7 +18,7 @@ function stamp() {
 
 // Each material samples the same virtual studio. The grain follows the
 // machining direction and the dark bands reflect the gaps between lights.
-function titanium(mark, finish) {
+export function titanium(mark, finish) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
     uniforms: {
@@ -61,6 +61,11 @@ function titanium(mark, finish) {
         vec2 uv=local.xy;
         if(finish==1.) uv=vec2(local.y,atan(local.z,local.x));
         if(finish==2.) uv=local.xz;
+        if(finish==3.){
+          // Brushed stock: grain along the extrusion and across the cut face.
+          uv=abs(localNormal.x)>.95 ? local.zy :
+             (abs(localNormal.y)>.7 ? local.xz : local.xy);
+        }
         float grain=hash(floor(uv*vec2(12.,660.)))-.5;
         float speck=hash(floor(gl_FragCoord.xy))-.5;
         light+=.085*grain+.045*speck;
@@ -93,7 +98,7 @@ function mesh(parent, geometry, material) {
   parent.add(part);
   return part;
 }
-function turned(points) {
+export function turned(points) {
   const geo=new T.LatheGeometry(points.map(pair=>new T.Vector2(...pair)),112).toNonIndexed();
   // Keep the end faces flat at the transition into the turned bevel.
   const {position,normal}=geo.attributes;
@@ -104,7 +109,7 @@ function turned(points) {
   }
   return geo;
 }
-function slab(w,h,d,b) {
+export function slab(w,h,d,b) {
   const shape = new T.Shape();
   shape.moveTo(-w,-h);
   shape.lineTo(w,-h);

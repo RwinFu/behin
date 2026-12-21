@@ -19,11 +19,15 @@ export function previewGeometry(values) {
     values.shape === "tube"
       ? Math.pow((2 * values.thickness) / values.diameter, 0.7)
       : 0;
+  const boxWall = values.shape === "box"
+    ? width / 2 * ((2 * values.thickness) / values.width) ** 0.7
+    : 0;
   return {
     length,
     diameter,
     width,
     thickness,
+    boxWall,
     innerRadius: radius * (1 - wallFraction),
   };
 }

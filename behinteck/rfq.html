@@ -10,8 +10,9 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.css" rel="stylesheet"/>
-<link href="css/catalog-tools.css" rel="stylesheet"/>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
 <link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -117,7 +118,8 @@
 <script defer="" src="js/data.js"></script>
 <script defer="" src="js/datasets.js"></script>
 <script defer="" src="js/site.js?v=metal1"></script>
-<script>
+<script type="module">
+import {prepareQuote} from "./js/weight-order.mjs?v=lab2";
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (id) { return document.getElementById(id); };
   var cat = $('rfqCategory'), grade = $('rfqGrade'), qty = $('rfqQty'), unit = $('rfqUnit'),
@@ -222,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
         consent: $('rfqForm').elements.namedItem('consent').checked,
         website: $('rfqForm').elements.namedItem('website').value
       }, files, $('rfqForm'));
-      try { window.BEHINTECK_RFQ?.clear(); } catch {}
+      if (!fromCalculator) try { window.BEHINTECK_RFQ?.clear(); } catch {}
       try {
         sessionStorage.setItem('rfqSubmit', JSON.stringify({ref: result.reference, stored: true, ts: Date.now()}));
       } catch {
@@ -235,8 +237,9 @@ document.addEventListener('DOMContentLoaded', function () {
     finally { button.disabled = false; }
   });
 
-  loadDraft();
+  const fromCalculator=prepareQuote();
+  if (!fromCalculator) loadDraft();
 });
 </script>
-<script defer="True" src="js/catalog-tools.js"></script></body>
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
 </html>

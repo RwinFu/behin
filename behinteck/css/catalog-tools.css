@@ -1926,96 +1926,54 @@ html[data-theme="light"] .section.navy .eyebrow {
   font-weight: 600;
   line-height: 1.9;
 }
+/* Compact estimator */
 .floating-calculator {
-  position: fixed;
-  inset-inline-start: 20px;
-  bottom: 20px;
-  z-index: 160;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: max-content;
-  max-width: calc(100vw - 40px);
-  border: 1px solid #bacbdf;
-  border-radius: 13px;
-  box-shadow: 0 8px 28px #17345424;
-  background: #fff;
-  overflow: hidden;
-  color: #173454;
+  position:fixed;inset-inline-start:20px;bottom:20px;z-index:160;
+  margin:0!important;padding:0!important;width:max-content;max-width:calc(100vw - 40px);
+  border:1px solid #c2d1e4;border-radius:20px;box-shadow:0 12px 38px #12375930;
+  background:#fff;color:#173454;overflow:hidden;
 }
 .floating-calculator > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  list-style: none;
-  padding: 15px 19px;
-  min-height: 52px;
-  background: #173454;
-  color: white;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+  display:flex;align-items:center;gap:12px;list-style:none;padding:12px 18px;
+  min-height:52px;background:linear-gradient(115deg,#102b49,#204977);color:white;
+  font-size:14px;font-weight:700;cursor:pointer;
 }
-.floating-calculator > summary::-webkit-details-marker {
-  display: none;
-}
-.floating-calculator > summary::after {
-  content: "+";
-  font-size: 22px;
-  line-height: 1;
-  font-family: var(--ff-en);
-}
-.floating-calculator[open] > summary::after {
-  content: "×";
-}
-.floating-calculator > summary:focus-visible {
-  outline: 3px solid #9bc2fb;
-  outline-offset: -4px;
-}
-.floating-calculator[open] {
-  width: 410px;
-  max-height: calc(100dvh - 120px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.floating-calculator[open] > summary {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
+.floating-calculator > summary::-webkit-details-marker{display:none}
+.floating-calculator > summary::after{content:"+";margin-inline-start:auto;font:22px/1 var(--ff-en)}
+.floating-calculator[open] > summary::after{content:"×"}
+.floating-calculator > summary:focus-visible{outline:3px solid #9bc2fb;outline-offset:-4px}
+.calculator-3d-badge{display:flex;color:#baddff}
+.calculator-3d-badge svg{width:24px;height:24px}
+.floating-calculator[open]{width:418px;max-height:calc(100dvh - 118px);overflow-y:auto;overscroll-behavior:contain}
+.floating-calculator[open] > summary{position:sticky;top:0;z-index:1}
 .floating-calculator .calculator-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 18px;
-  margin: 0;
-  gap: 13px;
+  grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 18px;margin:0;gap:10px 12px;
 }
-.floating-calculator .calculator-grid label {
-  font-size: 11px;
-  gap: 6px;
+.floating-calculator .calculator-grid label{font-size:12px;gap:4px;justify-content:end;min-width:0}
+.floating-calculator .calculator-grid :is(input,select) {
+  padding:8px 10px;min-height:40px;border-radius:10px;border-color:#c8d6e5;font-size:14px;
+  background:#f7faff;font-variant-numeric:tabular-nums;
 }
-.floating-calculator .calculator-grid input,
-.floating-calculator .calculator-grid select {
-  padding: 9px;
-  min-height: 40px;
+.floating-calculator input[aria-invalid=true]{border-color:#b23737;background:#fff2f0}
+.floating-calculator :is(input,select):focus{outline:2px solid #2362af;outline-offset:1px;background:white}
+.quick-report{display:flex;align-items:center;gap:18px;padding:12px 18px;background:linear-gradient(135deg,#ebf2fc,#f7faff);border-bottom:1px solid #dce5ef}
+.quick-section{width:78px;flex-shrink:0;color:#255681}
+.quick-section svg{width:100%;display:block}
+.quick-report small,.quick-piece{font-size:12px;font-weight:600;color:#425b74}
+.quick-report output{margin:0;line-height:1.4;font-size:26px;direction:ltr;text-align:start;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[dir=rtl] .quick-report output{text-align:right}
+.quick-report .quick-invalid{font-size:13px;color:#942430;direction:inherit}
+.quick-actions{display:flex;align-items:stretch;gap:8px;margin:0 18px}
+.floating-calculator .calculator-open-3d,.floating-calculator .calculator-close{
+  border-radius:12px;padding:10px;font-size:13px;letter-spacing:normal;white-space:normal;
 }
-.floating-calculator > output {
-  font-size: 19px;
-  background: #edf3fc;
-  border-radius: 7px;
-  padding: 12px;
-  margin: 0 18px;
-  line-height: 1.8;
-}
-.floating-calculator > p {
-  padding: 0 18px;
-  margin-block: 12px;
-  font-size: 11px;
-}
-.floating-calculator .calculator-open-3d,
-.floating-calculator .calculator-close {
-  margin: 0 18px 18px;
-  padding: 8px 12px;
-  font-size: 11px;
+.floating-calculator .calculator-open-3d{flex:1;background:#173454;border-color:#173454;color:#fff}
+.floating-calculator .calculator-open-3d:hover{background:#0f2438;color:#fff}
+.calculator-open-3d[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.floating-calculator > p{padding:0 18px;margin-block:10px 14px;font-size:11px}
+@media (prefers-reduced-motion:no-preference){
+ .floating-calculator[open] .quick-section svg{animation:sectionIn .36s ease-out}
+ @keyframes sectionIn{from{transform:translateY(4px) scale(.88);opacity:.35}}
 }
 body:has(.floating-calculator) .back-to-top {
   bottom: 100px;
@@ -2032,7 +1990,8 @@ body:has(.floating-calculator) .back-to-top {
     min-height: 46px;
   }
   .floating-calculator[open] {
-    max-height: calc(100dvh - 225px);
+    bottom: 70px;
+    max-height: calc(100dvh - 150px);
   }
   body:has(.floating-calculator) .back-to-top {
     bottom: 205px;
@@ -2085,9 +2044,7 @@ html[data-theme="light"] .principles-section .plate {
 }
 /* Make the full 3D workspace discoverable, rather than burying its link below
    the compact legacy estimator's inputs. */
-.calculator-3d-badge { border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-inline-start: 6px; font: 700 10px var(--ff-mono); }
-.floating-calculator .calculator-open-3d { display: flex; justify-content: center; margin: 16px 18px 0; padding: 12px 14px; background: #173454; border-color: #173454; color: #fff; font-weight: 700; }
-.floating-calculator .calculator-open-3d:hover { background: #0f2438; color: #fff; }
+
 /* Explicit consent and honest asynchronous form feedback. */
 .api-consent { display: flex; align-items: flex-start; gap: 8px; margin-block: 16px; font-size: 12px; font-weight: 500; line-height: 1.9; }
 .api-consent input[type=checkbox] { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 4px; accent-color: #173454; }

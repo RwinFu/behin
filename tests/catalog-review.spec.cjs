@@ -1281,3 +1281,56 @@ test('3D calculator entry is navy with white text in both languages and on mobil
   }
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('quick estimate carries dimensions through unit changes, order CSV and RFQ draft', async () => {
+  const { ctx, page, errors } = await open({viewport:{width:390,height:900}});
+  try {
+    await ctx.addInitScript(() => {
+      const original=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args) {
+        return type.includes("webgl") ? null : original.call(this,type,...args);
+      };
+      localStorage.setItem("bh-lang","fa");
+    });
+    await page.goto(BASE + '/products.html');
+    await page.click('#floatingCalculator summary');
+    await page.selectOption('#weightShape','tube');
+    await page.selectOption('#weightAlloy','4.43');
+    await page.fill('#weightLength','2500');
+    await page.fill('#weightQuantity','4');
+    await page.click('.calculator-open-3d');
+    await page.waitForSelector('#modelFallback svg');
+    assert.equal(await page.inputValue('#modelAlloy'),'4.43');
+    assert.equal(await page.inputValue('#modelLength'),'2.5');
+    const total = await page.innerText('#modelTotal');
+    await page.selectOption('#lengthUnit','mm');
+    assert.equal(await page.inputValue('#modelLength'),'2500');
+    assert.equal(await page.innerText('#modelTotal'),total);
+    await page.click('#addLine');
+    await page.click('[data-shape="box"]');
+    await page.fill('#modelWidth','50');
+    await page.fill('#modelThickness','25');
+    assert.ok(await page.isDisabled('#addLine'));
+    assert.ok(await page.isHidden('#pieceQuote'));
+    await page.fill('#modelThickness','4');
+    await page.click('#addLine');
+    await page.reload();
+    await page.waitForSelector('#orderRows li');
+    assert.equal(await page.locator('#orderRows li').count(),2);
+    const [download] = await Promise.all([page.waitForEvent('download'),page.click('#orderExport')]);
+    const csv=fs.readFileSync(await download.path(),'utf8').trim().split(/\r?\n/);
+    assert.equal(csv.length,4);
+    assert.match(csv[1],/L = 2.5 m/);
+    const kg=Number(csv[3].split(',').pop().replaceAll('"',''));
+    assert.ok(Math.abs(kg-(Math.PI*19+736)*4.43*10/1000)<1e-8);
+    await page.click('#orderQuote');
+    await page.waitForFunction(()=>document.querySelector('#rfqQty')?.value==='8');
+    assert.equal(await page.inputValue('#rfqCategory'),'ti');
+    assert.equal(await page.inputValue('#rfqGrade'),'Ti-6Al-4V');
+    assert.match(await page.inputValue('#rfqDetails'),/W = 50 mm/);
+    await page.goBack();
+    await page.locator('#orderRows button').last().click();
+    assert.equal(await page.locator('#orderRows li').count(),1);
+    assert.deepEqual(errors,[]);
+  } finally { await ctx.close(); }
+});
