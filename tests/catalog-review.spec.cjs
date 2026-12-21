@@ -406,6 +406,50 @@ test("titanium journey follows scroll in both directions and keeps every product
   await ctx.close();
 });
 
+test("application assemblies work in both languages with motion and WebGL unavailable", async () => {
+  const { ctx, page, errors } = await open({ viewport: { width: 390, height: 844 } });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      return type === "webgl2" ? null : original.call(this, type, ...args);
+    };
+  });
+  try {
+    for (const lang of ["fa", "en"]) {
+      await page.goto(BASE + "/index.html");
+      await page.evaluate((v) => localStorage.setItem("bh-lang", v), lang);
+      await page.reload();
+      const tabs = page.locator(".app-options button");
+      const photo = page.locator(".app-stage img");
+      const product = page.locator(".app-info a");
+      assert.equal(await tabs.count(), 3);
+      assert.equal(await page.locator("#app-title").innerText(),
+        lang === "fa" ? "تیتانیوم در عمل" : "Titanium in action");
+      for (const [i, id] of ["FORG-002", "POW-001", "FAST-001"].entries()) {
+        await tabs.nth(i).click();
+        assert.equal(await product.getAttribute("href"), "product.html?id=TI-" + id);
+        for (const [step,state] of [1, 0, 1].entries()) {
+          if (step) await page.locator(".app-toggle").click();
+          await photo.evaluate((img) => img.decode());
+          assert.equal(await photo.getAttribute("src"), `images/action-${i}-${state}.webp`);
+          assert.equal(await page.locator(".app-pins").isVisible(), Boolean(state));
+        }
+        const descriptions = new Set();
+        for (let k=0; k<3; k++) {
+          await page.locator(".app-pins button").nth(k).click();
+          assert.equal(await page.locator(".app-parts button").nth(k).getAttribute("aria-pressed"), "true");
+          descriptions.add(await page.locator(".app-info p").innerText());
+        }
+        assert.equal(descriptions.size, 3);
+      }
+      assert.equal(await product.getAttribute("href"), "product.html?id=TI-FAST-002");
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+  }
+});
+
 test("daylight application images and CTA photos load without retired imagery or dark placeholders", async () => {
   const { ctx, page, errors } = await open();
   for (const lang of ["fa", "en"]) {
