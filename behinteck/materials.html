@@ -19,6 +19,22 @@
 <link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
 <link rel="stylesheet" href="css/header.css?v=metal1"/>
 <script type="module" src="js/weight-quick.js?v=lab2"></script>
+<style>
+.family-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start}
+.family-grades details{border:1px solid #cbd9e9;background:#fff;border-radius:14px;color:#153657;overflow:hidden}
+.family-grades details[open]{border-color:#6391c2;box-shadow:0 10px 24px -16px #16385850}
+.family-grades summary{padding:16px;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+.family-grades summary::-webkit-details-marker{display:none}
+.family-grades summary:after{content:"+";font:22px Arial;color:#1658ab}
+.family-grades details[open] summary:after{content:"−"}
+.family-grades summary:hover{background:#edf5ff}
+.family-grades summary:focus-visible{outline:2px solid #1658ab;outline-offset:-3px}
+.family-grades small{margin-inline-start:auto;color:#45617e;font:12px var(--ff-mono)}
+.family-grades p{padding:0 16px 16px;color:#354c65;line-height:1.9}
+.family-grades a{display:block;color:#1153a3;font-weight:bold;margin-top:8px}
+html[lang=fa] .family-grades [lang=en],html[lang=en] .family-grades [lang=fa]{display:none}
+#titanium,#aluminium,#nickel{scroll-margin-top:74px}
+</style>
 </head>
 <body>
 <div class="scroll-progress"></div>
@@ -59,7 +75,18 @@
 <h2 class="mt-2" data-i18n="matTi">تیتانیوم</h2>
 <p class="lead mt-2" data-i18n="matTiDesc">تیتانیوم خالص و آلیاژهای آن؛ عرضه به شکل میلگرد، ورق، لوله و فرم‌های ویژه با مشخصات موردنیاز سفارش.</p>
 </div>
-<div class="hero-cta mt-3"><a class="btn btn-primary" href="material-titanium.html"><span data-i18n="mtiHead">تیتانیوم</span> <span class="arrow">→</span></a><a class="btn btn-outline" href="grade.html?id=GRD-002">Gr.2 <span class="arrow">→</span></a></div>
+<div class="family-grades">
+<details><summary><strong dir="ltr">Gr. 1</strong><small dir="ltr">UNS R50250</small></summary><p><span lang="fa">مبدل‌های صفحه‌ای، ورق شکل‌دهی عمیق، بستر آند، تجهیزات دریایی</span><span lang="en">Plate heat exchangers, deep-drawn sheet forming, anode substrates, marine equipment</span><a href="grade.html?id=GRD-001"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 1</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 2</strong><small dir="ltr">UNS R50400</small></summary><p><span lang="fa">ساخت قطعات عمومی و تجهیزات؛ انتخاب نهایی طبق الزامات کاربرد تأیید شود.</span><span lang="en">General components and equipment; final selection subject to application-specific verification.</span><a href="grade.html?id=GRD-002"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 2</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 3</strong><small dir="ltr">UNS R50550</small></summary><p><span lang="fa">تجهیزات فرآیندی شیمیایی، مخازن فشاری، قطعات دریایی</span><span lang="en">Chemical processing equipment, pressure vessels, marine components</span><a href="grade.html?id=GRD-003"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 3</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 4</strong><small dir="ltr">UNS R50700</small></summary><p><span lang="fa">فیکسچر ایمپلنت‌های دندانی، ابزارهای جراحی، تجهیزات استحکام‌بالای شیمیایی</span><span lang="en">Dental implant fixtures, surgical instruments, high-strength chemical equipment</span><a href="grade.html?id=GRD-004"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 4</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 5 · Ti-6Al-4V</strong><small dir="ltr">UNS R56400</small></summary><p><span lang="fa">ساخت قطعات عمومی و تجهیزات؛ انتخاب نهایی طبق الزامات کاربرد تأیید شود.</span><span lang="en">General components and equipment; final selection subject to application-specific verification.</span><a href="grade.html?id=GRD-005"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 5</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 7 · Ti-0.2Pd</strong><small dir="ltr">UNS R52400</small></summary><p><span lang="fa">محیط‌های فوق‌اسیدی شیمیایی، صنعت کلرآلکالی، تجهیزات محیط‌های ترش</span><span lang="en">Highly acidic chemical environments, chlor-alkali industry, sour-service equipment</span><a href="grade.html?id=GRD-006"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 7</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 9 · Ti-3Al-2.5V</strong><small dir="ltr">UNS R56320</small></summary><p><span lang="fa">ساخت قطعات عمومی و تجهیزات؛ انتخاب نهایی طبق الزامات کاربرد تأیید شود.</span><span lang="en">General components and equipment; final selection subject to application-specific verification.</span><a href="grade.html?id=GRD-007"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 9</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 12 · Ti-0.3Mo-0.8Ni</strong><small dir="ltr">UNS R53400</small></summary><p><span lang="fa">مبدل‌های دمای بالا، کاربردی‌های مقاوم‌به‌خوردگی شکافی، جایگزین اقتصادی گرید ۷</span><span lang="en">High-temperature heat exchangers, crevice-corrosion-resistant service, economical Gr.7 substitute</span><a href="grade.html?id=GRD-008"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 12</bdi></a></p></details>
+<details><summary><strong dir="ltr">Gr. 23 · Ti-6Al-4V ELI</strong><small dir="ltr">UNS R56401</small></summary><p><span lang="fa">ایمپلنت ارتوپدی، پلاک جمجمه، دیسک دندانی CAD/CAM، ابزارهای جراحی</span><span lang="en">Orthopedic implants, cranial plaques, CAD/CAM dental discs, surgical devices</span><a href="grade.html?id=GRD-009"><span lang="fa">مشخصات فنی</span><span lang="en">Technical details</span> · <bdi>Grade 23</bdi></a></p></details>
+</div>
+<div class="hero-cta mt-3"><a class="btn btn-primary" href="material-titanium.html"><span data-i18n="mtiHead">تیتانیوم</span> <span class="arrow">→</span></a></div>
 </div>
 </section><section class="section" id="aluminium">
 <div class="wrap">
@@ -68,7 +95,13 @@
 <h2 class="mt-2" data-i18n="matAl">آلومینیوم</h2>
 <p class="lead mt-2" data-i18n="matAlDesc">آلیاژهای آلومینیوم ۶xxx و ۷xxx با استحکام بالا برای ساختار و حمل‌ونقل.</p>
 </div>
-<div class="hero-cta mt-3"><a class="btn btn-outline" href="grades.html"><span data-i18n="grades">گریدها</span> <span class="arrow">→</span></a><a class="btn btn-outline" href="products.html"><span data-i18n="products">محصولات</span> <span class="arrow">→</span></a></div>
+<div class="family-grades">
+<details><summary><strong dir="ltr">AA 6061</strong><small dir="ltr">UNS A96061</small></summary><p><span lang="fa">آلیاژ سری ۶۰۰۰ با قابلیت ماشین‌کاری و جوشکاری خوب، برای قاب و قطعات عمومی.</span><span lang="en">A machinable, weldable 6000-series alloy for frames and general components.</span></p></details>
+<details><summary><strong dir="ltr">AA 6063</strong><small dir="ltr">UNS A96063</small></summary><p><span lang="fa">مناسب اکستروژن پروفیل‌های معماری با کیفیت سطح بالا.</span><span lang="en">Suited to architectural extrusions with a high-quality surface finish.</span></p></details>
+<details><summary><strong dir="ltr">AA 6082</strong><small dir="ltr">UNS A96082</small></summary><p><span lang="fa">برای اعضای سازه‌ای و قطعات ماشین‌کاری‌شده. وضعیت عملیات حرارتی را در سفارش مشخص کنید.</span><span lang="en">Used for structural members and machined parts. Specify the temper when ordering.</span></p></details>
+<details><summary><strong dir="ltr">AA 7075</strong><small dir="ltr">UNS A97075</small></summary><p><span lang="fa">آلیاژ پر‌استحکام سری ۷۰۰۰ برای قطعات تحت بار. انتخاب بین T6 و T73 به نیاز استحکام و مقاومت در برابر خوردگی تنشی بستگی دارد.</span><span lang="en">High-strength alloy for loaded parts. Select T6 or T73 according to strength and stress corrosion requirements.</span></p></details>
+</div>
+<div class="hero-cta mt-3"><a class="btn btn-outline" href="rfq.html" data-i18n="requestQuote">درخواست استعلام</a></div>
 </div>
 </section><section class="section white" id="nickel">
 <div class="wrap">
@@ -77,7 +110,15 @@
 <h2 class="mt-2" data-i18n="matNi">آلیاژهای نیکل</h2>
 <p class="lead mt-2" data-i18n="matNiDesc">اینکانل، هاستلی و مونل برای محیط‌های خورنده و دمای بالا.</p>
 </div>
-<div class="hero-cta mt-3"><a class="btn btn-outline" href="grades.html"><span data-i18n="grades">گریدها</span> <span class="arrow">→</span></a><a class="btn btn-outline" href="products.html"><span data-i18n="products">محصولات</span> <span class="arrow">→</span></a></div>
+<div class="family-grades">
+<details><summary><strong dir="ltr">Nickel 200</strong><small dir="ltr">UNS N02200</small></summary><p><span lang="fa">نیکل خالص تجاری برای مخازن و خطوط انتقال محلول‌های قلیایی.</span><span lang="en">Commercially pure nickel for tanks and piping handling alkaline solutions.</span></p></details>
+<details><summary><strong dir="ltr">Inconel 600</strong><small dir="ltr">UNS N06600</small></summary><p><span lang="fa">آلیاژ نیکل، کروم و آهن برای قطعات کوره و تجهیزات عملیات حرارتی.</span><span lang="en">Nickel-chromium-iron alloy for furnace parts and heat treatment equipment.</span></p></details>
+<details><summary><strong dir="ltr">Inconel 625</strong><small dir="ltr">UNS N06625</small></summary><p><span lang="fa">مقاوم به خوردگی در بسیاری از محیط‌های دریایی و شیمیایی.</span><span lang="en">Corrosion resistant in many marine and chemical environments.</span></p></details>
+<details><summary><strong dir="ltr">Inconel 718</strong><small dir="ltr">UNS N07718</small></summary><p><span lang="fa">آلیاژ رسوب‌سخت‌شونده برای پیچ و قطعات پُرتنش در دمای بالا.</span><span lang="en">Precipitation-hardenable alloy for fasteners and highly stressed parts at elevated temperatures.</span></p></details>
+<details><summary><strong dir="ltr">Hastelloy C-276</strong><small dir="ltr">UNS N10276</small></summary><p><span lang="fa">آلیاژ نیکل، مولیبدن و کروم برای تجهیزات فرایندی در محیط‌های خورنده.</span><span lang="en">Nickel-molybdenum-chromium alloy for process equipment in corrosive media.</span></p></details>
+<details><summary><strong dir="ltr">Monel 400</strong><small dir="ltr">UNS N04400</small></summary><p><span lang="fa">آلیاژ نیکل و مس برای شیرآلات و تجهیزات در تماس با آب دریای جاری.</span><span lang="en">Nickel-copper alloy for valves and equipment exposed to flowing seawater.</span></p></details>
+</div>
+<div class="hero-cta mt-3"><a class="btn btn-outline" href="rfq.html" data-i18n="requestQuote">درخواست استعلام</a></div>
 </div>
 </section><section class="section" id="stainless">
 <div class="wrap">

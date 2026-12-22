@@ -173,7 +173,7 @@ window.BEHINTECK = {
       "code": "Grade 23",
       "fa": "گرید ۲۳",
       "designation": "Ti-6Al-4V ELI",
-      "uns": "UNS R56740",
+      "uns": "UNS R56401",
       "type": "Alpha-Beta (α+β) — ELI",
       "density": 4.43,
       "uts": 860,
