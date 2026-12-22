@@ -1334,3 +1334,82 @@ test('quick estimate carries dimensions through unit changes, order CSV and RFQ 
     assert.deepEqual(errors,[]);
   } finally { await ctx.close(); }
 });
+
+test("alloy samples compare equal-size plates and retain family links without WebGL", async () => {
+  const { ctx, page, errors } = await open({
+    viewport: { width: 390, height: 844 },
+  });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes("webgl") ? null : original.call(this, type, ...args);
+    };
+  });
+  const links = [
+    "material-titanium.html",
+    "materials.html#aluminium",
+    "materials.html#nickel",
+    "materials.html#stainless",
+  ];
+  try {
+    for (const lang of ["fa", "en"]) {
+      await page.goto(BASE + "/index.html#materials");
+      await page.evaluate(
+        (value) => localStorage.setItem("bh-lang", value),
+        lang,
+      );
+      await page.reload();
+      const keys = page.locator(".alloy-keys button");
+      await page.waitForSelector(".alloy-proofs > div.picked");
+      assert.equal(await keys.count(), 4);
+      assert.equal(
+        await page.locator(".alloy-head a").getAttribute("href"),
+        "materials.html",
+      );
+      for (const [i, href] of links.entries()) {
+        await keys.nth(i).click();
+        assert.equal(
+          await page.locator(".alloy-detail").getAttribute("href"),
+          href,
+        );
+        assert.equal(await keys.nth(i).getAttribute("aria-pressed"), "true");
+        assert.equal(
+          await page.locator(".alloy-profile h3").innerText(),
+          await keys.nth(i).locator("span").innerText(),
+        );
+      }
+      await page.keyboard.press(lang === "fa" ? "ArrowLeft" : "ArrowRight");
+      assert.equal(await keys.nth(0).getAttribute("aria-pressed"), "true");
+      await page.locator("#alloy-thickness").press("End");
+      if (lang === "en")
+        assert.deepEqual(await keys.locator("b").allInnerTexts(), [
+          "398.7 g",
+          "243 g",
+          "801 g",
+          "718.2 g",
+        ]);
+      await keys.nth(2).click();
+      for (const width of [320, 390, 840, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth,
+          ),
+          false,
+        );
+      }
+      await page.locator(".alloy-calc").click();
+      await page.waitForSelector("#modelFallback svg");
+      assert.equal(await page.inputValue("#modelShape"), "sheet");
+      assert.equal(await page.inputValue("#modelWidth"), "50");
+      assert.equal(await page.inputValue("#modelThickness"), "18");
+      assert.equal(await page.inputValue("#modelLength"), "0.1");
+      assert.equal(await page.inputValue("#modelDensity"), "8.9");
+      if (lang === "en")
+        assert.equal(await page.innerText("#modelTotal"), "0.801");
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await ctx.close();
+  }
+});
